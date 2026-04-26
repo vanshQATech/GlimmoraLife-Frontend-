@@ -285,13 +285,7 @@ export default function LoginPage() {
 
   const handlePhoneLogin = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    setError("");
-    if (!phone) {
-      setError("Please enter a phone number");
-      return;
-    }
-    setMode("otp");
-    setSuccess(`OTP sent to ${phone}`);
+    setError("Phone login is not available yet — please sign up with email.");
   };
 
   const handleVerifyOtp = async (e: React.SyntheticEvent) => {
@@ -303,7 +297,7 @@ export default function LoginPage() {
       return;
     }
     if (!forgotEmail) {
-      router.push(roles[0].path);
+      setError("Please request a code first");
       return;
     }
     setIsLoading(true);
@@ -315,7 +309,7 @@ export default function LoginPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error ?? "Invalid code");
+        setError(data.message ?? "Invalid code");
         return;
       }
       setMode("reset");
