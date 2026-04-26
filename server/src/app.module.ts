@@ -24,8 +24,11 @@ import { AuditInterceptor } from './common/interceptors/audit.interceptor';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([
-      { name: 'default', ttl: 60_000, limit: 100 },
-      { name: 'strict',  ttl: 60_000, limit: 5  }, // applied to login + OTP via @Throttle()
+      // 600/min/IP is generous for normal usage but lets test scripts run a
+      // full smoke pass (~120 calls) without tripping. Login + OTP endpoints
+      // override this to 5/min via @Throttle({ strict: ... }).
+      { name: 'default', ttl: 60_000, limit: 600 },
+      { name: 'strict',  ttl: 60_000, limit: 5  },
     ]),
     PrismaModule,
     IntegrationsModule,

@@ -31,6 +31,10 @@ export class MailerService {
         port: test.smtp.port,
         secure: test.smtp.secure,
         auth: { user: test.user, pass: test.pass },
+        // Some corporate networks / antivirus inject a self-signed cert into
+        // outgoing TLS handshakes. Ethereal is for local dev only, so accepting
+        // any cert here is acceptable — never do this for real SMTP creds.
+        tls: { rejectUnauthorized: false },
       });
       this.provider = 'ethereal';
       this.logger.log('Using Ethereal test SMTP — preview URLs will be returned');

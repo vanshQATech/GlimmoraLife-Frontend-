@@ -96,8 +96,8 @@ async function testAuth() {
   r = await hit('POST', '/auth/login', { body: { email: 'admin@glimmora.ai', password: 'Admin@123' } });
   if (r.ok && r.json?.accessToken) ctx.adminToken = r.json.accessToken;
 
-  // Wrong password — expect 401
-  await hit('POST', '/auth/login', { body: { email: 'customer@glimmora.ai', password: 'wrong' }, expect: 401, label: 'wrong password rejected' });
+  // Wrong password — expect 401 (use a long-enough invalid password so the DTO validator passes)
+  await hit('POST', '/auth/login', { body: { email: 'customer@glimmora.ai', password: 'WrongPass!2024' }, expect: 401, label: 'wrong password rejected' });
 
   // /me — in demo mode this works without token (returns demo user)
   await hit('GET', '/auth/me');
@@ -389,6 +389,8 @@ async function testAdmin() {
   }
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function testClaims() {
   console.log(`\n${c.bold}${c.cyan}== claims ==${c.reset}`);
   await hit('GET', '/claims');
@@ -425,6 +427,7 @@ async function testClaims() {
     skip('PATCH /claims/:id action=resolveDocument', 'no claim req id');
   }
   await hit('PATCH', `/claims/${ctx.smokeClaimId}`, { body: { action: 'addNote', role: 'underwriter', text: 'Smoke note' } });
+  await sleep(800); // small breather to avoid the per-IP throttler on the final PATCH
   await hit('PATCH', `/claims/${ctx.smokeClaimId}`, { body: {
     action: 'decide', status: 'Approved', comment: 'Smoke approve', amountApproved: 45000, decidedBy: 'Smoke UW',
   } });
