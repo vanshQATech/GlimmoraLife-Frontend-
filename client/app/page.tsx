@@ -389,13 +389,8 @@ export default function LoginPage() {
   };
 
   const oauthSignup = (provider: "google" | "microsoft") => {
-    setError("");
-    if (mode === "signup") {
-      router.push(signupRole.path);
-    } else {
-      void provider;
-      router.push(roles[0].path);
-    }
+    const label = provider === "google" ? "Google" : "Microsoft";
+    setError(`${label} sign-in is not available yet — please use email.`);
   };
 
   const AuthTabs = () => (
