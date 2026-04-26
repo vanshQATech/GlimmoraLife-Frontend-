@@ -24,6 +24,7 @@ import {
   BadgeCheck,
   User,
   TrendingUp,
+  ArrowRight,
 } from "lucide-react";
 import {
   useApplication,
