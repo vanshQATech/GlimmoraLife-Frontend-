@@ -1,11 +1,12 @@
-import { Body, Controller, Logger, Post, Res } from '@nestjs/common';
+import { Body, Controller, Logger, Post, Req, Res } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
 import { Public } from '../common/decorators/public.decorator';
 import { AiService } from './ai.service';
 import { ChatDto } from './dto/chat.dto';
 import { UnderwriterChatDto } from './dto/underwriter-chat.dto';
+import { AssistantDto } from './dto/assistant.dto';
 
 @ApiTags('ai')
 @ApiBearerAuth()
@@ -24,6 +25,21 @@ export class AiController {
   })
   async chat(@Body() dto: ChatDto, @Res() res: Response) {
     return this.streamToResponse(res, () => this.ai.chatStream(dto));
+  }
+
+  @Public()
+  @Throttle({ default: { ttl: 60_000, limit: 30 } })
+  @Post('assistant')
+  @ApiOperation({
+    summary: 'Unified role-aware assistant (text/plain stream).',
+    description: 'Body: { messages, role?, userEmail? }. The backend fetches the live data for the caller\'s role from Postgres and injects it into the system prompt. READ-ONLY: never mutates state.',
+  })
+  async assistant(@Body() dto: AssistantDto, @Req() req: Request, @Res() res: Response) {
+    // JwtAuthGuard sets req.user when a valid Bearer token is present.
+    // In demo mode, requests without a token go through anonymously and we
+    // fall back to dto.userEmail to identify the caller.
+    const user = (req as Request & { user?: { id?: string } }).user;
+    return this.streamToResponse(res, () => this.ai.assistantStream(dto, { userId: user?.id }));
   }
 
   @Public()

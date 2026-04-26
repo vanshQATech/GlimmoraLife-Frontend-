@@ -4,9 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Bot, X, Send, Sparkles, Minimize2, Maximize2, Mic, MicOff, Paperclip, RotateCw, ArrowRight, Shield, HeartHandshake, CreditCard, FileText, Upload, User as UserIcon, Calendar, FilePlus, Volume2, VolumeX, Square } from "lucide-react";
 import { getAll as getAllApps, type Application } from "@/app/lib/applicationsStore";
-import { getAllClaims } from "@/app/lib/claimsStore";
-import { getAllPlansSync } from "@/app/lib/plansStore";
-import { buildCaseContext } from "@/app/lib/caseContext";
 import { usePathname } from "next/navigation";
 
 type PlanCard = {
@@ -594,21 +591,31 @@ export default function AIChat() {
       }
     } catch {}
 
-    let caseContext = "";
+    // The unified /api/ai/assistant endpoint pulls live data per role from
+    // Postgres on the backend, so the client-built caseContext is no longer
+    // needed. We still pass userEmail (when known) so the backend can scope
+    // "your" data correctly under demo mode without a JWT.
+    let userEmail: string | undefined;
     try {
-      caseContext = buildCaseContext({
-        role,
-        applications: getAllApps(),
-        claims: getAllClaims(),
-        plans: getAllPlansSync(),
-      });
+      if (typeof window !== "undefined") {
+        const raw = window.localStorage.getItem("auth.user");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.email) userEmail = parsed.email;
+        }
+      }
     } catch {}
 
+    const accessToken = typeof window !== "undefined" ? window.localStorage.getItem("auth.accessToken") : null;
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
+
     try {
-      const res = await fetch("/api/ai/chat", {
+      const res = await fetch("/api/ai/assistant", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history, caseContext, role }),
+        headers,
+        credentials: "include",
+        body: JSON.stringify({ messages: history, role, userEmail }),
       });
 
       if (!res.ok || !res.body) throw new Error("ai api error");

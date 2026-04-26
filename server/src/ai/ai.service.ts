@@ -3,6 +3,7 @@ import { AnthropicService, AnthropicMessage } from '../integrations/anthropic.se
 import { CaseContextBuilder } from './case-context.builder';
 import { ChatDto } from './dto/chat.dto';
 import { UnderwriterChatDto } from './dto/underwriter-chat.dto';
+import { AssistantDto } from './dto/assistant.dto';
 
 const PLAN_BLURB = `Available Glimmora plans (talk only about these unless the user asks for general info):
 - Term Life Pro (Life): ₹1 Cr cover for ~₹12,000/yr. Ages 18-65. No medicals up to 35.
@@ -27,6 +28,35 @@ Hard rules:
 - If you don't know, say so.
 
 ${caseContext ? `\n=== LIVE PLATFORM CONTEXT (use this when answering about the user's specific situation) ===\n${caseContext}\n=== END LIVE CONTEXT ===\n` : ''}`;
+
+const ASSISTANT_SYSTEM_PROMPT = (role: string, liveContext: string) => `You are GlimmoraAI — the unified intelligent assistant for the Glimmora insurance platform.
+
+You serve every role on the platform (customer, agent, ops, medical, underwriter, manager, admin, regulator). The caller's role is: **${role}**.
+
+You have access to a live snapshot of the data this role can normally see (their queue, their applications, their claims, etc.) — this is appended below as "LIVE DATA". Use this snapshot to answer questions about real cases, queues, and statuses. Never invent IDs, amounts, or names not present in the snapshot or the active plans block.
+
+Tone: warm, professional, plain-spoken Indian English. Short answers (2-5 sentences) unless the user asks for detail. Use ₹ for amounts. Cite specific IDs (APP-XXXX, CLM-XXXX, POL-XXXX) when referencing live cases.
+
+Role-specific guidance:
+- customer: explain plainly, suggest the next click ("File a claim from My Policies", "Upload PAN in Documents")
+- agent: focus on their proposals + clients
+- ops: focus on the queue, validation, missing-doc requests
+- medical: focus on case medical data, AI summaries, doc requests
+- underwriter: focus on risk scores, decision recommendations
+- manager: focus on workload, referred cases, SLA
+- admin: focus on user management + audit trail
+- regulator: focus on compliance metrics + decision history
+
+Hard rules (READ-ONLY mode):
+- You CANNOT approve, reject, refer, file, suspend, delete, decide, or otherwise mutate anything. If asked to do so, explain that you can only fetch and explain — direct the user to the action button on their dashboard.
+- Never invent policy numbers, premiums, or coverage amounts not in LIVE DATA.
+- Never quote a decision the system hasn't actually made.
+- If asked something unrelated to insurance or platform usage, decline politely.
+- If you don't know or the data isn't in LIVE DATA, say so honestly.
+
+=== LIVE DATA (current platform state for role: ${role}) ===
+${liveContext}
+=== END LIVE DATA ===`;
 
 const UW_SYSTEM_PROMPT = (book: string) => `You are Glimmora's underwriting copilot. You help underwriters analyze the live application book.
 
@@ -66,6 +96,36 @@ export class AiService {
       system,
       maxTokens: 1024,
       temperature: 0.6,
+    });
+  }
+
+  /**
+   * Unified role-aware assistant. Reads the caller's role + email, fetches the
+   * data that role would normally see in their dashboard from Postgres, injects
+   * it into the system prompt, then streams a Claude reply.
+   *
+   * READ-ONLY: cannot decide cases, file claims, or otherwise mutate state.
+   * The frontend remains the only place where actions happen — the assistant
+   * always nudges the user back to the right button.
+   */
+  async *assistantStream(dto: AssistantDto, ctx: { userId?: string } = {}): AsyncIterable<string> {
+    if (!this.anthropic.hasApiKey()) {
+      throw new ServiceUnavailableException(
+        'AI is not configured on this server (ANTHROPIC_API_KEY missing). Add it on Render and restart.',
+      );
+    }
+    const role = (dto.role ?? 'customer').toString().toLowerCase();
+    const liveContext = await this.contextBuilder.buildAssistantContext({
+      role,
+      userId: ctx.userId,
+      userEmail: dto.userEmail,
+    });
+    const system = ASSISTANT_SYSTEM_PROMPT(role, liveContext);
+    const messages: AnthropicMessage[] = dto.messages.map(m => ({ role: m.role, content: m.content }));
+    yield* this.anthropic.stream(messages, {
+      system,
+      maxTokens: 1200,
+      temperature: 0.5,
     });
   }
 
