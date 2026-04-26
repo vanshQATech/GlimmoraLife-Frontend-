@@ -65,7 +65,7 @@ export default function ClaimDetailPage({ params }: { params: Promise<{ id: stri
         verified: true,
       });
     }
-    addClaimDocuments(claim.id, docs);
+    await addClaimDocuments(claim.id, docs);
     setUploading(false);
   }
 
