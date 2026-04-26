@@ -6,9 +6,6 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
-  turbopack: {
-    root: ".",
-  },
 
   /**
    * Proxy paths that the new NestJS backend owns to http://localhost:3001
