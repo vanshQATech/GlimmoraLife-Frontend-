@@ -186,7 +186,7 @@ export default function PartnerExchangePage() {
           at: stamp,
           endpoint: ep.name,
           direction: ep.direction,
-          ok: newStatus !== "down",
+          ok: true,
           message: `Test call ${ep.method} ${ep.path} → ${newLatency}ms`,
         },
         ...prev,
