@@ -144,8 +144,7 @@ export default function LoginPage() {
       router.push(match.path);
       return;
     }
-    const fallback = roles.find((r) => email.toLowerCase().includes(r.id));
-    router.push((fallback ?? roles[0]).path);
+    setError("Invalid email or password");
   };
 
   const handleSignup = async (e: React.SyntheticEvent) => {
