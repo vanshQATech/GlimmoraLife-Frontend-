@@ -101,9 +101,11 @@ textarea {
   .h-screen     { height: 100dvh; }
 }
 
-html, body {
-  overflow-x: hidden;
-}
+/* Note: we deliberately do NOT set `overflow-x: hidden` on html/body.
+   When `overflow-x` is set on either axis, the browser implicitly turns
+   the element into a scroll container, which breaks `position: sticky`
+   for any descendant (sidebar, header). If a specific page has horizontal
+   overflow, fix it locally with `min-w-0` on flex children. */
 
 /* Animated gradient background for login */
 @keyframes gradientShift {

@@ -96,8 +96,9 @@ export default function RoleLayout({
 
     return (
       <div className="min-h-screen flex bg-[#eceff3] p-3 gap-3">
-        {/* Light Sidebar */}
-        <aside className="hidden lg:flex w-64 shrink-0 flex-col sticky top-3 h-[calc(100vh-1.5rem)] bg-white rounded-3xl shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)]">
+        {/* Light Sidebar — self-start prevents the flex parent from stretching
+            it to match the (longer) main column, which would defeat sticky. */}
+        <aside className="hidden lg:flex w-64 shrink-0 flex-col sticky top-3 self-start h-[calc(100vh-1.5rem)] bg-white rounded-3xl shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)]">
           <div className="px-5 py-5">
             <Link href={basePath} className="inline-flex items-center" aria-label="Go to dashboard">
               <GlimmoraLogo size={44} showText textSize="default" nameColor="#000000" subColor="#000000" />
@@ -216,8 +217,9 @@ export default function RoleLayout({
 
   return (
     <div className="min-h-screen flex bg-[#030712]">
-      {/* Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-[#0a0f1e] border-r border-white/5 sticky top-0 h-screen">
+      {/* Sidebar — self-start prevents the flex parent from stretching it
+          to match the (longer) main column, which would defeat sticky. */}
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-[#0a0f1e] border-r border-white/5 sticky top-0 self-start h-screen">
         <div className="px-5 py-5 border-b border-white/5">
           <Link href={basePath} className="flex items-center gap-2 mb-3">
             <GlimmoraLogo size={38} showText={true} textSize="small" />
