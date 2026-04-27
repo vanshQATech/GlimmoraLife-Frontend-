@@ -267,6 +267,76 @@ function timestamp() {
   return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 }
 
+/**
+ * For a given role and a case ID prefix (APP / CLM / POL), return the
+ * route this user should land on when they click the ID inside an AI reply.
+ * Falls back to a sensible default if the role doesn't have a dedicated
+ * detail page for that entity.
+ */
+function detailHrefFor(role: string, idType: "APP" | "CLM" | "POL", id: string): string {
+  if (idType === "APP") {
+    switch (role) {
+      case "customer":    return `/customer/applications/${id}`;
+      case "medical":     return `/medical/cases/${id}`;
+      case "underwriter": return `/underwriter/cases/${id}`;
+      case "manager":     return `/manager/queue`;
+      case "admin":       return `/admin/audit`;
+      case "regulator":   return `/regulator/access`;
+      case "ops":         return `/ops`;
+      case "agent":       return `/agent/proposals`;
+      default:            return `/customer/applications/${id}`;
+    }
+  }
+  if (idType === "CLM") {
+    switch (role) {
+      case "customer": return `/customer/claims/${id}`;
+      case "manager":
+      case "admin":
+      case "underwriter":
+      case "regulator": return `/dashboard/claims/${id}`;
+      default:          return `/customer/claims/${id}`;
+    }
+  }
+  // POL — only customers have a policies page right now
+  return `/customer/policies`;
+}
+
+/**
+ * Tokenise an AI message into renderable parts. We do two things in one pass:
+ *  1. Recognise **bold** spans.
+ *  2. Recognise case IDs (APP-XXXX, CLM-XXXX, POL-XXXX) and emit them as
+ *     clickable links scoped to the caller's role.
+ */
+type AiToken =
+  | { kind: "text"; value: string }
+  | { kind: "bold"; value: string }
+  | { kind: "link"; idType: "APP" | "CLM" | "POL"; id: string; label: string };
+
+function tokenizeAiText(text: string): AiToken[] {
+  const pattern = /\*\*([\s\S]+?)\*\*|\b(APP|CLM|POL)-([A-Z0-9-]+)\b/g;
+  const tokens: AiToken[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      tokens.push({ kind: "text", value: text.slice(lastIndex, match.index) });
+    }
+    if (match[1] !== undefined) {
+      tokens.push({ kind: "bold", value: match[1] });
+    } else if (match[2] && match[3]) {
+      const idType = match[2] as "APP" | "CLM" | "POL";
+      const id = `${idType}-${match[3]}`;
+      tokens.push({ kind: "link", idType, id, label: id });
+    }
+    lastIndex = pattern.lastIndex;
+  }
+  if (lastIndex < text.length) {
+    tokens.push({ kind: "text", value: text.slice(lastIndex) });
+  }
+  return tokens;
+}
+
 function stripMarkdownForSpeech(s: string): string {
   return s
     .replace(/```[\s\S]*?```/g, " ")
@@ -809,13 +879,47 @@ export default function AIChat() {
                   ) : (
                     <>
                       <p className={`text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "text-white" : "text-slate-300"}`}>
-                        {msg.text.split("**").map((part, i) =>
-                          i % 2 === 1 ? (
-                            <strong key={i} className="text-white font-semibold">{part}</strong>
-                          ) : (
-                            <span key={i}>{part}</span>
-                          )
-                        )}
+                        {(() => {
+                          if (msg.role === "user") {
+                            // User messages — keep simple bold-only rendering.
+                            return msg.text.split("**").map((part, i) =>
+                              i % 2 === 1 ? (
+                                <strong key={i} className="text-white font-semibold">{part}</strong>
+                              ) : (
+                                <span key={i}>{part}</span>
+                              )
+                            );
+                          }
+                          // AI messages — tokenise so case IDs become role-scoped
+                          // links the user can click to jump straight to detail.
+                          const role = (() => {
+                            try {
+                              const seg = pathname?.split("/").filter(Boolean)[0] ?? "customer";
+                              if (["customer", "agent", "ops", "medical", "underwriter", "manager", "admin", "regulator"].includes(seg)) {
+                                return seg;
+                              }
+                            } catch {}
+                            return "customer";
+                          })();
+                          return tokenizeAiText(msg.text).map((tok, i) => {
+                            if (tok.kind === "bold") {
+                              return <strong key={i} className="text-white font-semibold">{tok.value}</strong>;
+                            }
+                            if (tok.kind === "link") {
+                              return (
+                                <Link
+                                  key={i}
+                                  href={detailHrefFor(role, tok.idType, tok.id)}
+                                  onClick={() => setOpen(false)}
+                                  className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded-md bg-[#C4956A]/15 border border-[#C4956A]/30 text-[#D4A574] hover:bg-[#C4956A]/25 hover:text-white font-mono text-[11px] transition-all"
+                                >
+                                  {tok.label}
+                                </Link>
+                              );
+                            }
+                            return <span key={i}>{tok.value}</span>;
+                          });
+                        })()}
                       </p>
                       {msg.claimableApps && msg.claimableApps.length > 0 && (
                         <div className="mt-3 space-y-2">
