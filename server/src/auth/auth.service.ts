@@ -64,19 +64,32 @@ export class AuthService {
     password: string;
     fullName: string;
     role: Role;
+    phone?: string;
     profile?: Record<string, unknown>;
   }) {
     const existing = await this.prisma.user.findUnique({ where: { email: input.email } });
     if (existing) throw new ConflictException('Account already exists for this email');
 
     const verified = await this.otp.isVerified(input.email);
+
+    // Promote first-class fields out of `profile` so they live in their own
+    // top-level columns and show up in publicUser() / login responses. The
+    // remaining role-specific keys (license, employeeId, etc.) stay in JSON.
+    // Top-level `input.phone` wins over `input.profile.phone` if both are set.
+    const { phone: profilePhone, ...restProfile } = (input.profile ?? {}) as { phone?: unknown } & Record<string, unknown>;
+    const rawPhone = input.phone ?? profilePhone;
+    const normalizedPhone = typeof rawPhone === 'string' && rawPhone.trim() ? rawPhone.trim() : null;
+
     const user = await this.prisma.user.create({
       data: {
         email: input.email,
         passwordHash: await bcrypt.hash(input.password, 10),
         fullName: input.fullName,
         role: input.role,
-        profile: (input.profile ?? undefined) as Prisma.InputJsonValue | undefined,
+        phone: normalizedPhone,
+        profile: Object.keys(restProfile).length
+          ? (restProfile as Prisma.InputJsonValue)
+          : Prisma.JsonNull,
         emailVerified: verified,
       },
     });
@@ -170,6 +183,7 @@ export class AuthService {
       role: user.role,
       fullName: user.fullName,
       phone: user.phone,
+      profile: user.profile ?? null,
       emailVerified: user.emailVerified,
     };
   }
