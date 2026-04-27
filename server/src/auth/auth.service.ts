@@ -177,12 +177,20 @@ export class AuthService {
   }
 
   publicUser(user: User) {
+    // Fall back to profile.phone for users created before phone was promoted
+    // to a top-level column. New users have user.phone populated and so the
+    // fallback is a no-op.
+    const profileObj = (user.profile && typeof user.profile === 'object' && !Array.isArray(user.profile))
+      ? (user.profile as Record<string, unknown>)
+      : null;
+    const profilePhone = typeof profileObj?.phone === 'string' ? profileObj.phone : null;
+
     return {
       id: user.id,
       email: user.email,
       role: user.role,
       fullName: user.fullName,
-      phone: user.phone,
+      phone: user.phone ?? profilePhone,
       profile: user.profile ?? null,
       emailVerified: user.emailVerified,
     };

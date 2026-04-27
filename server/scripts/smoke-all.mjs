@@ -96,7 +96,9 @@ async function testAuth() {
   r = await hit('POST', '/auth/login', { body: { email: 'admin@glimmora.ai', password: 'Admin@123' } });
   if (r.ok && r.json?.accessToken) ctx.adminToken = r.json.accessToken;
 
-  // Wrong password — expect 401 (use a long-enough invalid password so the DTO validator passes)
+  // Wrong password — expect 401. Use a 14-char placeholder so the password
+  // passes the DTO @MinLength(8) and the login logic actually runs (otherwise
+  // we get a 400 from validation, not the 401 we want to test).
   await hit('POST', '/auth/login', { body: { email: 'customer@glimmora.ai', password: 'WrongPass!2024' }, expect: 401, label: 'wrong password rejected' });
 
   // /me — in demo mode this works without token (returns demo user)
