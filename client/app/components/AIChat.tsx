@@ -442,54 +442,71 @@ export default function AIChat() {
       return;
     }
     const clean = stripMarkdownForSpeech(text);
-    if (!clean) return;
+    if (!clean) {
+      setVoiceError("Nothing to read aloud.");
+      return;
+    }
 
     const synth = window.speechSynthesis;
+
+    // Stop any current speech and clear the resume-keepalive timer.
     synth.cancel();
     if (resumeTimerRef.current) {
       clearInterval(resumeTimerRef.current);
       resumeTimerRef.current = null;
     }
 
-    const doSpeak = () => {
-      const u = new SpeechSynthesisUtterance(clean);
-      const voice = pickVoice();
-      if (voice) {
-        u.voice = voice;
-        u.lang = voice.lang || "en-US";
-      } else {
-        u.lang = "en-US";
-      }
-      u.rate = 1;
-      u.pitch = 1;
-      u.volume = 1;
-      u.onstart = () => setSpeakingId(id);
-      u.onend = () => {
-        setSpeakingId((curr) => (curr === id ? null : curr));
-        utteranceRef.current = null;
-        if (resumeTimerRef.current) {
-          clearInterval(resumeTimerRef.current);
-          resumeTimerRef.current = null;
-        }
-      };
-      u.onerror = (e) => {
-        setSpeakingId((curr) => (curr === id ? null : curr));
-        utteranceRef.current = null;
-        if (resumeTimerRef.current) {
-          clearInterval(resumeTimerRef.current);
-          resumeTimerRef.current = null;
-        }
-        const err = (e as SpeechSynthesisErrorEvent).error;
-        if (err && err !== "canceled" && err !== "interrupted") {
-          setVoiceError(`Voice playback failed: ${err}`);
-        }
-      };
-      // Keep a live reference so Chrome doesn't garbage-collect the utterance
-      utteranceRef.current = u;
-      setSpeakingId(id);
-      synth.speak(u);
+    // Build the utterance immediately. We attach a voice if we have one but
+    // never block on voice loading — the browser's default voice is the most
+    // reliable path. Trying to wait for "voiceschanged" introduces races on
+    // Chrome where speak() ends up muted.
+    const u = new SpeechSynthesisUtterance(clean);
+    const voice = pickVoice();
+    if (voice) u.voice = voice;
+    u.lang = voice?.lang || "en-US";
+    u.rate = 1;
+    u.pitch = 1;
+    u.volume = 1;
 
-      // Work around Chrome's ~15 s auto-pause bug: ping resume() periodically
+    u.onstart = () => setSpeakingId(id);
+    u.onend = () => {
+      setSpeakingId((curr) => (curr === id ? null : curr));
+      utteranceRef.current = null;
+      if (resumeTimerRef.current) {
+        clearInterval(resumeTimerRef.current);
+        resumeTimerRef.current = null;
+      }
+    };
+    u.onerror = (e) => {
+      setSpeakingId((curr) => (curr === id ? null : curr));
+      utteranceRef.current = null;
+      if (resumeTimerRef.current) {
+        clearInterval(resumeTimerRef.current);
+        resumeTimerRef.current = null;
+      }
+      const err = (e as SpeechSynthesisErrorEvent).error;
+      // "canceled" / "interrupted" fire on every cancel() call — not a real
+      // failure, so don't surface them to the user.
+      if (err && err !== "canceled" && err !== "interrupted") {
+        setVoiceError(`Voice playback: ${err}. Check that your browser tab isn't muted.`);
+      }
+    };
+
+    // Hold a live reference so Chrome doesn't GC the utterance mid-speech.
+    utteranceRef.current = u;
+
+    // Chrome needs a beat after cancel() before speak() actually runs. 200ms
+    // is the smallest delay that's consistently reliable across versions.
+    window.setTimeout(() => {
+      try {
+        synth.speak(u);
+      } catch (err) {
+        setVoiceError(`Voice failed to start: ${(err as Error).message}`);
+        return;
+      }
+
+      // Chrome pauses speech after ~15 s. Ping resume() every 4 s to keep
+      // going. The interval clears itself once speaking ends.
       resumeTimerRef.current = setInterval(() => {
         if (!synth.speaking) {
           if (resumeTimerRef.current) {
@@ -500,34 +517,7 @@ export default function AIChat() {
         }
         if (synth.paused) synth.resume();
       }, 4000);
-    };
-
-    // If voices haven't loaded yet, wait briefly for voiceschanged before speaking
-    if (!voicesRef.current.length) {
-      const preload = synth.getVoices();
-      if (preload.length) {
-        voicesRef.current = preload;
-        // Small delay avoids Chrome queue race after cancel()
-        setTimeout(doSpeak, 60);
-      } else {
-        const handler = () => {
-          voicesRef.current = synth.getVoices();
-          synth.removeEventListener?.("voiceschanged", handler);
-          setTimeout(doSpeak, 60);
-        };
-        synth.addEventListener?.("voiceschanged", handler);
-        // Fallback in case the event never fires
-        setTimeout(() => {
-          if (!utteranceRef.current) {
-            voicesRef.current = synth.getVoices();
-            doSpeak();
-          }
-        }, 500);
-      }
-      return;
-    }
-
-    setTimeout(doSpeak, 60);
+    }, 200);
   };
 
   const stopSpeaking = () => {
