@@ -206,7 +206,7 @@ function getPlansForQuery(lower: string): PlanCard[] | undefined {
   return undefined;
 }
 
-function getAIResponse(input: string): { text: string; plans?: PlanCard[]; claimableApps?: Application[]; navActions?: NavAction[] } {
+function getAIResponse(input: string, role: string = "customer"): { text: string; plans?: PlanCard[]; claimableApps?: Application[]; navActions?: NavAction[] } {
   const lower = input.toLowerCase();
   const plans = getPlansForQuery(lower);
   const navActions = getNavActionsForQuery(lower);
@@ -242,29 +242,183 @@ function getAIResponse(input: string): { text: string; plans?: PlanCard[]; claim
     return { text: "Here are my top picks — click any card to apply instantly:", plans };
   }
 
-  const fallbackActions: NavAction[] = [
-    { label: "My policies", href: "/customer/policies", icon: "shield" },
-    { label: "Pay premium", href: "/customer/payments", icon: "pay" },
-    { label: "File a claim", href: "/customer/claims/new", icon: "claim" },
-    { label: "Start new application", href: "/customer/apply", icon: "apply" },
-  ];
-
-  // Smart fallback — try to be helpful
-  if (lower.includes("?")) {
-    return {
-      text: "That's a great question! While I search for the best answer, here are some things I can definitely help you with:\n\n• **\"Best term insurance\"** — AI-powered plan recommendations\n• **\"How much cover do I need\"** — personalized calculation\n• **\"Compare plans\"** — side-by-side comparison\n• **\"File a claim\"** — step-by-step guide\n• **\"My policies\"** — view your portfolio\n• **\"Tax benefits\"** — save money on taxes\n\nOr jump straight in:",
-      navActions: fallbackActions,
-    };
-  }
-
+  // Role-aware fallback. Each role has its own default text + navActions
+  // so a medical reviewer doesn't see "File a claim" suggestions and a
+  // customer doesn't see "Review queue" suggestions.
+  const defaults = getRoleDefaults(role);
   return {
-    text: "I'm **GlimmoraAI**, your intelligent insurance assistant. I can help you with:\n\n🛡️ **\"Best term insurance\"** — AI recommendations\n🏥 **\"Health insurance\"** — find the right plan\n📋 **\"File a claim\"** — step-by-step guide\n💰 **\"Premium payment\"** — dues & payment\n📊 **\"My policies\"** — view your portfolio\n🧮 **\"Tax benefits\"** — maximize savings\n\nOr jump straight in:",
-    navActions: fallbackActions,
+    text: defaults.fallbackText,
+    navActions: defaults.fallbackNavActions,
   };
 }
 
 function timestamp() {
   return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+}
+
+/**
+ * Per-role defaults for the assistant: welcome message, suggested prompts
+ * shown above the input, and fallback nav actions surfaced when the AI
+ * can't fulfil a request. Each role's data reflects what THAT role can
+ * actually do on the platform — a medical reviewer never wants a "File a
+ * claim" button; a customer never wants a "Review queue" link.
+ */
+type RoleDefaults = {
+  welcomeText: string;
+  quickPrompts: string[];
+  fallbackNavActions: NavAction[];
+  fallbackText: string;
+};
+
+const ROLE_DEFAULTS: Record<string, RoleDefaults> = {
+  customer: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your personal insurance assistant.\n\nI can help you with:\n• Finding the **best insurance plans**\n• **Filing claims** & tracking status\n• **Premium payments** & tax benefits\n• **Comparing plans** & getting quotes\n• Any insurance question you have!\n\nJust type your question below 👇",
+    quickPrompts: [
+      "Suggest best plan for me",
+      "What's my latest application status?",
+      "How do I file a claim?",
+      "Compare term vs whole life",
+      "Tax benefits I qualify for",
+    ],
+    fallbackNavActions: [
+      { label: "My policies", href: "/customer/policies", icon: "shield" },
+      { label: "Pay premium", href: "/customer/payments", icon: "pay" },
+      { label: "File a claim", href: "/customer/claims/new", icon: "claim" },
+      { label: "Start new application", href: "/customer/apply", icon: "apply" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your insurance assistant. Try one of these:\n\n• **Best term insurance** — AI recommendations\n• **My policies** — your active coverage\n• **File a claim** — step-by-step\n• **Premium payment** — dues & next renewal\n\nOr jump straight in:",
+  },
+  agent: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your agent copilot.\n\nI can help you with:\n• **Your active proposals** & their status\n• **Customer book** insights\n• **Conversion analysis** & next-best-actions\n• Plan recommendations to pitch clients\n\nWhat do you want to look at first?",
+    quickPrompts: [
+      "Show my active proposals",
+      "Which clients need follow-up?",
+      "My conversion rate this month",
+      "Best plan to pitch a 35-yr-old",
+    ],
+    fallbackNavActions: [
+      { label: "My proposals", href: "/agent/proposals", icon: "file" },
+      { label: "My clients", href: "/agent/clients", icon: "user" },
+      { label: "New proposal", href: "/agent/proposals", icon: "apply" },
+      { label: "Partner exchange", href: "/agent/exchange", icon: "shield" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your agent copilot. Try:\n\n• **Show my proposals** — active pipeline\n• **My clients** — book overview\n• **Pitch a plan** — recommendations by profile\n\nOr jump straight in:",
+  },
+  ops: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your ops copilot.\n\nI can help you with:\n• **Your validation queue** & SLA breaches\n• **Missing-doc requests** to send\n• **Routing rules** to medical/UW\n• Quick lookups by application id\n\nWhat do you need?",
+    quickPrompts: [
+      "What's in my queue right now?",
+      "Show SLA breaches",
+      "Cases stuck without docs",
+      "How do I route to medical?",
+    ],
+    fallbackNavActions: [
+      { label: "Open queue", href: "/ops", icon: "file" },
+      { label: "SLA tracker", href: "/ops/sla", icon: "calendar" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your ops copilot. Try:\n\n• **Show my queue** — pending validation\n• **SLA breaches** — what's overdue\n• **Missing docs** — open requests\n\nOr jump straight in:",
+  },
+  medical: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your medical reviewer copilot.\n\nI can help you with:\n• **Cases pending medical review** in your queue\n• **High-risk profiles** flagged for attention\n• **Contradictions** in customer history\n• **Generating medical summaries** with AI\n\nWhat do you want to look at first?",
+    quickPrompts: [
+      "How many cases are pending medical review?",
+      "Show high-risk cases",
+      "List recent lab values out of range",
+      "What contradictions exist in this case?",
+    ],
+    fallbackNavActions: [
+      { label: "Review queue", href: "/medical/cases", icon: "file" },
+      { label: "Risk alerts", href: "/medical/cases?view=high_risk", icon: "user" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your medical copilot. Try:\n\n• **Cases pending medical review** — your queue\n• **High-risk cases** — what to prioritise\n• **Contradictions** — flagged history conflicts\n\nOr jump straight in:",
+  },
+  underwriter: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your underwriting copilot.\n\nI can help you with:\n• **Your case queue** — risk-banded\n• **Auto-approve candidates** vs senior-review\n• **Decline-recommended** cases & rationale\n• Decision tier suggestions on a specific case\n\nReady when you are.",
+    quickPrompts: [
+      "Which cases are auto-approve candidates?",
+      "Show high-risk cases needing senior review",
+      "What's the recommendation for case [APP-XXX]?",
+      "Decline-recommended this week?",
+    ],
+    fallbackNavActions: [
+      { label: "Case queue", href: "/underwriter/cases", icon: "file" },
+      { label: "Auto-approve view", href: "/underwriter/cases?view=auto_approve", icon: "shield" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your UW copilot. Try:\n\n• **Auto-approve candidates** — clean profiles\n• **High-risk cases** — senior review needed\n• **Recommendation for an APP-id** — full analysis\n\nOr jump straight in:",
+  },
+  manager: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your manager copilot.\n\nI can help you with:\n• **Workload overview** by reviewer\n• **SLA bottlenecks** & where cases are stuck\n• **Referred cases** awaiting your decision\n• Decision velocity & override stats\n\nWhat would you like to see?",
+    quickPrompts: [
+      "Show team workload",
+      "Where are SLA bottlenecks?",
+      "How many cases are referred to me?",
+      "Override rate this month",
+    ],
+    fallbackNavActions: [
+      { label: "Workload", href: "/manager/workload", icon: "user" },
+      { label: "Queue", href: "/manager/queue", icon: "file" },
+      { label: "Exceptions", href: "/manager/exceptions", icon: "shield" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your manager copilot. Try:\n\n• **Team workload** — load by reviewer\n• **SLA bottlenecks** — where it's slow\n• **Referred cases** — your decisions pending\n\nOr jump straight in:",
+  },
+  admin: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your admin copilot.\n\nI can help you with:\n• **User counts & recent activity**\n• **Audit log** lookups\n• **RBAC permission** queries\n• Suspended accounts & policy changes\n\nWhat do you need?",
+    quickPrompts: [
+      "How many users do we have?",
+      "Recent audit events",
+      "Suspended accounts list",
+      "Permissions for the underwriter role",
+    ],
+    fallbackNavActions: [
+      { label: "Users", href: "/admin/users", icon: "user" },
+      { label: "Permissions", href: "/admin/access", icon: "shield" },
+      { label: "Audit log", href: "/admin/audit", icon: "file" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your admin copilot. Try:\n\n• **User stats** — counts by role\n• **Audit events** — recent system changes\n• **RBAC** — permission lookups\n\nOr jump straight in:",
+  },
+  regulator: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your compliance assistant.\n\nI can help you with:\n• **Decision metrics** — approve/reject rates\n• **Override frequency** by manager\n• **Audit trail** lookups for any case\n• Regulatory reports summaries\n\nReady to assist.",
+    quickPrompts: [
+      "Decision approval rate this quarter",
+      "Override frequency by manager",
+      "Audit trail for a specific case",
+      "Recent rejected applications",
+    ],
+    fallbackNavActions: [
+      { label: "Compliance access", href: "/regulator/access", icon: "shield" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your compliance assistant. Try:\n\n• **Decision metrics** — approval/rejection rates\n• **Override frequency** — manager overrides\n• **Audit trail** — full case history\n\nOr jump straight in:",
+  },
+};
+
+function getRoleDefaults(role: string): RoleDefaults {
+  return ROLE_DEFAULTS[role] ?? ROLE_DEFAULTS.customer;
+}
+
+function detectRoleFromPathname(pathname: string | null | undefined): string {
+  try {
+    const seg = pathname?.split("/").filter(Boolean)[0] ?? "customer";
+    if (["customer", "agent", "ops", "medical", "underwriter", "manager", "admin", "regulator"].includes(seg)) {
+      return seg;
+    }
+  } catch {}
+  return "customer";
 }
 
 /**
@@ -352,6 +506,8 @@ function stripMarkdownForSpeech(s: string): string {
 
 export default function AIChat() {
   const pathname = usePathname();
+  const currentRole = detectRoleFromPathname(pathname);
+  const roleDefaults = getRoleDefaults(currentRole);
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [input, setInput] = useState("");
@@ -359,8 +515,9 @@ export default function AIChat() {
     {
       id: "welcome",
       role: "ai",
-      text: "Hi! I'm **GlimmoraAI** — your personal insurance assistant powered by AI.\n\nI can help you with:\n• Finding the **best insurance plans**\n• **Filing claims** & tracking status\n• **Premium payments** & tax benefits\n• **Comparing plans** & getting quotes\n• Any insurance question you have!\n\nJust type your question below 👇",
+      text: roleDefaults.welcomeText,
       time: timestamp(),
+      navActions: roleDefaults.fallbackNavActions,
     },
   ]);
   const [listening, setListening] = useState(false);
@@ -659,7 +816,7 @@ export default function AIChat() {
 
     // Always compute the rule-based response too — its plans/claimableApps
     // attach to the live-streamed Claude reply so cards still appear.
-    const ruleBased = getAIResponse(text);
+    const ruleBased = getAIResponse(text, currentRole);
 
     // Build conversation history for Claude (exclude typing + welcome)
     const history = messages
@@ -667,13 +824,7 @@ export default function AIChat() {
       .map((m) => ({ role: m.role === "ai" ? "assistant" : "user", content: m.text }));
     history.push({ role: "user", content: text });
 
-    let role = "customer";
-    try {
-      const seg = pathname?.split("/").filter(Boolean)[0] ?? "customer";
-      if (["customer","agent","ops","medical","underwriter","manager","admin","regulator","bank","hospital"].includes(seg)) {
-        role = seg;
-      }
-    } catch {}
+    const role = currentRole;
 
     // The unified /api/ai/assistant endpoint pulls live data per role from
     // Postgres on the backend, so the client-built caseContext is no longer
@@ -758,15 +909,10 @@ export default function AIChat() {
     }
   };
 
-  const quickActions = [
-    "Suggest best plan",
-    "Check my coverage",
-    "Start a claim",
-    "I want to claim my insurance",
-    "Best term insurance",
-    "Health insurance",
-    "Tax benefits",
-  ];
+  // Quick-prompt chips below the input — sourced from per-role defaults so a
+  // medical reviewer doesn't see "Tax benefits" and a customer doesn't see
+  // "Cases pending medical review".
+  const quickActions = roleDefaults.quickPrompts;
 
   return (
     <>
