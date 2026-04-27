@@ -1,5 +1,6 @@
-import { Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { AnthropicService, AnthropicMessage } from '../integrations/anthropic.service';
+import { GroqService } from '../integrations/groq.service';
 import { CaseContextBuilder } from './case-context.builder';
 import { ChatDto } from './dto/chat.dto';
 import { UnderwriterChatDto } from './dto/underwriter-chat.dto';
@@ -77,22 +78,50 @@ Reasoning hints:
 
 @Injectable()
 export class AiService {
+  private readonly logger = new Logger('AiService');
+
   constructor(
     private readonly anthropic: AnthropicService,
+    private readonly groq: GroqService,
     private readonly contextBuilder: CaseContextBuilder,
   ) {}
 
+  /**
+   * Pick a provider that has a working API key. Groq is preferred when both
+   * are configured because it's free and very fast. Throws 503 if neither
+   * key is set so the controller can return a clear error.
+   */
+  private pickProvider(): 'groq' | 'anthropic' {
+    if (this.groq.hasApiKey()) return 'groq';
+    if (this.anthropic.hasApiKey()) return 'anthropic';
+    throw new ServiceUnavailableException(
+      'AI is not configured on this server. Set GROQ_API_KEY (free, recommended) or ANTHROPIC_API_KEY on Render and restart.',
+    );
+  }
+
+  /**
+   * Stream from the chosen provider with shared options. Both Groq and
+   * Anthropic implement the same {role, content}[] + {system, maxTokens,
+   * temperature} contract, so we forward without any per-provider branching.
+   */
+  private async *streamFromProvider(
+    messages: AnthropicMessage[],
+    opts: { system: string; maxTokens: number; temperature: number },
+  ): AsyncIterable<string> {
+    const provider = this.pickProvider();
+    if (provider === 'groq') {
+      yield* this.groq.stream(messages, opts);
+    } else {
+      yield* this.anthropic.stream(messages, opts);
+    }
+  }
+
   /** Stream a customer/agent chat reply. */
   async *chatStream(dto: ChatDto): AsyncIterable<string> {
-    if (!this.anthropic.hasApiKey()) {
-      throw new ServiceUnavailableException(
-        'AI is not configured on this server (ANTHROPIC_API_KEY missing). Add it to server/.env and restart.',
-      );
-    }
     const role = (dto.role ?? 'customer').toString();
     const system = CHAT_SYSTEM_PROMPT(role, dto.caseContext);
     const messages: AnthropicMessage[] = dto.messages.map(m => ({ role: m.role, content: m.content }));
-    yield* this.anthropic.stream(messages, {
+    yield* this.streamFromProvider(messages, {
       system,
       maxTokens: 1024,
       temperature: 0.6,
@@ -100,20 +129,16 @@ export class AiService {
   }
 
   /**
-   * Unified role-aware assistant. Reads the caller's role + email, fetches the
-   * data that role would normally see in their dashboard from Postgres, injects
-   * it into the system prompt, then streams a Claude reply.
+   * Unified role-aware assistant. Reads the caller's role + email, fetches
+   * the data that role would normally see in their dashboard from Postgres,
+   * injects it into the system prompt, then streams a reply from whichever
+   * LLM provider is configured (Groq preferred, Anthropic fallback).
    *
    * READ-ONLY: cannot decide cases, file claims, or otherwise mutate state.
    * The frontend remains the only place where actions happen — the assistant
    * always nudges the user back to the right button.
    */
   async *assistantStream(dto: AssistantDto, ctx: { userId?: string } = {}): AsyncIterable<string> {
-    if (!this.anthropic.hasApiKey()) {
-      throw new ServiceUnavailableException(
-        'AI is not configured on this server (ANTHROPIC_API_KEY missing). Add it on Render and restart.',
-      );
-    }
     const role = (dto.role ?? 'customer').toString().toLowerCase();
     const liveContext = await this.contextBuilder.buildAssistantContext({
       role,
@@ -122,7 +147,7 @@ export class AiService {
     });
     const system = ASSISTANT_SYSTEM_PROMPT(role, liveContext);
     const messages: AnthropicMessage[] = dto.messages.map(m => ({ role: m.role, content: m.content }));
-    yield* this.anthropic.stream(messages, {
+    yield* this.streamFromProvider(messages, {
       system,
       maxTokens: 1200,
       temperature: 0.5,
@@ -131,15 +156,10 @@ export class AiService {
 
   /** Stream an underwriter chat reply with the live application book auto-injected. */
   async *underwriterStream(dto: UnderwriterChatDto): AsyncIterable<string> {
-    if (!this.anthropic.hasApiKey()) {
-      throw new ServiceUnavailableException(
-        'AI is not configured on this server (ANTHROPIC_API_KEY missing). Add it to server/.env and restart.',
-      );
-    }
     const book = await this.contextBuilder.buildUnderwriterContext({ limit: 50 });
     const system = UW_SYSTEM_PROMPT(book);
     const messages: AnthropicMessage[] = dto.messages.map(m => ({ role: m.role, content: m.content }));
-    yield* this.anthropic.stream(messages, {
+    yield* this.streamFromProvider(messages, {
       system,
       maxTokens: 1200,
       temperature: 0.4,

@@ -309,9 +309,33 @@ export default function AIChat() {
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   useEffect(() => {
     autoSpeakRef.current = autoSpeak;
-    if (!autoSpeak && typeof window !== "undefined" && window.speechSynthesis) {
+    if (typeof window === "undefined" || !window.speechSynthesis) return;
+
+    if (!autoSpeak) {
+      // User turned voice off — stop any in-progress speech.
       window.speechSynthesis.cancel();
       setSpeakingId(null);
+      return;
+    }
+
+    // User just turned voice ON. Speak a short confirmation immediately.
+    // This serves two purposes:
+    //   1. Confirms to the user that audio is reaching their device (loudest
+    //      complaint is "I toggled it on but heard nothing").
+    //   2. Counts as a direct user-gesture invocation of speak(), which some
+    //      browsers require to "unlock" subsequent speech (Chrome's autoplay
+    //      policy treats the bare `synth.speak()` from inside an async
+    //      stream completion as not-user-initiated and may silently mute it).
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance("Voice enabled");
+      u.lang = "en-US";
+      u.volume = 1;
+      u.rate = 1;
+      window.speechSynthesis.speak(u);
+    } catch {
+      // Speech synthesis can throw if disabled at OS level; the proper UI
+      // error surfaces from the next real speakMessage() call.
     }
   }, [autoSpeak]);
 
