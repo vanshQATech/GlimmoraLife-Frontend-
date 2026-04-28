@@ -71,25 +71,22 @@ export default function RoleLayout({
         <Link
           key={item.href}
           href={item.href}
-          className={`group relative flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+          className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition-colors ${
             active
-              ? "bg-blue-50 text-blue-700 font-semibold"
-              : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
+              ? "bg-blue-600 text-white font-semibold shadow-sm shadow-blue-900/40"
+              : "text-slate-300 hover:bg-white/5 hover:text-white font-medium"
           }`}
         >
-          {active && (
-            <span className="absolute -left-3 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-blue-600" />
-          )}
-          <Icon className={`w-[18px] h-[18px] shrink-0 ${active ? "text-blue-600" : "text-slate-400 group-hover:text-slate-700"}`} />
+          <Icon className={`w-[18px] h-[18px] shrink-0 ${active ? "text-white" : "text-slate-400 group-hover:text-white"}`} />
           <span className="flex-1 truncate">{item.label}</span>
           {item.badge !== undefined && (
             <span
               className={`shrink-0 text-[10px] font-semibold rounded-full px-1.5 py-0.5 ${
                 tone === "gold"
-                  ? "bg-amber-50 text-amber-700"
+                  ? "bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/20"
                   : active
-                    ? "bg-white text-blue-700 ring-1 ring-blue-100"
-                    : "bg-slate-100 text-slate-600"
+                    ? "bg-white/20 text-white ring-1 ring-white/20"
+                    : "bg-white/5 text-slate-400 ring-1 ring-white/10"
               }`}
             >
               {item.badge}
@@ -101,31 +98,32 @@ export default function RoleLayout({
 
     return (
       <div className="min-h-screen flex bg-[#f6f8fb]">
-        {/* Light Sidebar — self-start prevents the flex parent from stretching
-            it to match the (longer) main column, which would defeat sticky. */}
-        <aside className="hidden lg:flex w-[260px] shrink-0 flex-col sticky top-0 self-start h-screen bg-white border-r border-slate-200/70">
-          <div className="px-5 h-16 flex items-center border-b border-slate-100">
+        {/* Dark navy sidebar (FinCorp-style) — self-start prevents the flex
+            parent from stretching it to match the main column, which would
+            defeat sticky. */}
+        <aside className="dark-sidebar hidden lg:flex w-[260px] shrink-0 flex-col sticky top-0 self-start h-screen bg-[#0c1828] border-r border-white/5">
+          <div className="px-5 h-16 flex items-center border-b border-white/5">
             <Link href={basePath} className="inline-flex items-center" aria-label="Go to dashboard">
-              <GlimmoraLogo size={36} showText textSize="small" nameColor="#0f172a" subColor="#475569" />
+              <GlimmoraLogo size={36} showText textSize="small" nameColor="#ffffff" subColor="#94a3b8" />
             </Link>
           </div>
 
           <div className="px-5 pt-4 pb-3">
-            <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-blue-50 ring-1 ring-blue-100">
-              <RoleIcon className="w-3 h-3 text-blue-600" />
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-700">{roleName}</span>
+            <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-blue-500/15 ring-1 ring-blue-400/30">
+              <RoleIcon className="w-3 h-3 text-blue-300" />
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-200">{roleName}</span>
             </div>
           </div>
 
           <nav className="flex-1 px-4 space-y-0.5 overflow-y-auto pb-4">
-            <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-widest px-3 mb-2">
+            <div className="text-[10px] text-slate-500 font-semibold uppercase tracking-widest px-3 mb-2">
               {navSectionTitle}
             </div>
             {primaryItems.map(renderItem)}
 
             {secondaryItems.length > 0 && (
               <>
-                <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-widest px-3 pt-5 pb-2">
+                <div className="text-[10px] text-slate-500 font-semibold uppercase tracking-widest px-3 pt-5 pb-2">
                   Main
                 </div>
                 {secondaryItems.map(renderItem)}
@@ -133,29 +131,29 @@ export default function RoleLayout({
             )}
           </nav>
 
-          <div className="p-3 border-t border-slate-100">
+          <div className="p-3 border-t border-white/5">
             <Link
               href={`${basePath}/profile`}
               className={`group block rounded-xl p-2.5 mb-2 transition-colors ${
-                pathname.startsWith(`${basePath}/profile`) ? "bg-blue-50 ring-1 ring-blue-100" : "hover:bg-slate-50"
+                pathname.startsWith(`${basePath}/profile`) ? "bg-blue-500/12 ring-1 ring-blue-400/25" : "hover:bg-white/5"
               }`}
               title="Open profile"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] flex items-center justify-center text-[11px] font-bold text-white ring-2 ring-white shadow-sm">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] flex items-center justify-center text-[11px] font-bold text-white ring-2 ring-white/10 shadow-sm">
                   {roleShort}
                 </div>
                 <div className="text-left min-w-0 flex-1">
-                  <div className="text-[13px] font-semibold text-slate-900 leading-tight truncate">{roleName}</div>
-                  <div className="text-[11px] text-slate-500 truncate">{roleSubtitle}</div>
+                  <div className="text-[13px] font-semibold text-white leading-tight truncate">{roleName}</div>
+                  <div className="text-[11px] text-slate-400 truncate">{roleSubtitle}</div>
                 </div>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
               </div>
             </Link>
 
             <Link
               href="/"
-              className="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
+              className="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" /> Sign out
             </Link>

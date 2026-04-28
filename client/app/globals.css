@@ -332,7 +332,7 @@ html, body {
 }
 
 /* ── Sidebar ── */
-[data-theme="light"] aside {
+[data-theme="light"] aside:not(.dark-sidebar) {
   background: rgba(255, 255, 255, 0.97) !important;
   border-right-color: rgba(0, 0, 0, 0.06) !important;
 }
@@ -345,6 +345,25 @@ html, body {
   background: var(--brand-primary-soft) !important;
   color: var(--brand-primary-hover) !important;
 }
+
+/* ── Dark sidebar (FinCorp-style) — opt-out of light-mode color overrides ── */
+[data-theme="light"] .dark-sidebar {
+  background: #0c1828 !important;
+  border-right-color: rgba(255, 255, 255, 0.05) !important;
+}
+[data-theme="light"] .dark-sidebar .text-white,
+[data-theme="light"] .dark-sidebar .group:hover .group-hover\:text-white,
+[data-theme="light"] .dark-sidebar .hover\:text-white:hover {
+  color: #ffffff !important;
+}
+[data-theme="light"] .dark-sidebar .text-slate-300 { color: #cbd5e1 !important; }
+[data-theme="light"] .dark-sidebar .text-slate-400 { color: #94a3b8 !important; }
+[data-theme="light"] .dark-sidebar .text-slate-500 { color: #64748b !important; }
+[data-theme="light"] .dark-sidebar [class*="bg-white/5"] { background: rgba(255, 255, 255, 0.05) !important; }
+[data-theme="light"] .dark-sidebar [class*="bg-white/10"] { background: rgba(255, 255, 255, 0.10) !important; }
+[data-theme="light"] .dark-sidebar [class*="border-white/5"] { border-color: rgba(255, 255, 255, 0.05) !important; }
+[data-theme="light"] .dark-sidebar [class*="border-white/10"] { border-color: rgba(255, 255, 255, 0.10) !important; }
+[data-theme="light"] .dark-sidebar .hover\:bg-white\/5:hover { background: rgba(255, 255, 255, 0.05) !important; }
 
 /* Enterprise sidebar — used by RoleLayout (light shell) */
 [data-theme="light"] .ent-sidebar-link {
