@@ -1,16 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ShieldCheck,
-  ShieldAlert,
-  CreditCard,
-  FileText,
-  Clock,
-  CalendarDays,
-  AlertCircle,
-  CheckSquare,
-} from "lucide-react";
+import { Clock } from "lucide-react";
 import DashboardShell from "../components/DashboardShell";
 import { HBarChart, DonutChart, CHART_PALETTE } from "../components/DashboardCharts";
 import { cardCls, Badge } from "../components/CustomerUI";
@@ -48,17 +39,6 @@ export default function CustomerDashboard() {
       actionLabel="New Application"
       actionHref="/customer/apply"
       dateRange="14 Apr 2026 – 30 Apr 2026"
-      railStats={[
-        { icon: CalendarDays,  label: "Policies expiring",   value: 2 },
-        { icon: CreditCard,    label: "Premium due",         value: "₹37,800" },
-        { icon: ShieldAlert,   label: "Open claims",         value: 1 },
-        { icon: FileText,      label: "Documents pending",   value: 5 },
-      ]}
-      approvals={[
-        { title: "Sign Term Shield 1Cr proposal",  hint: "Customer e-consent · expires in 4 days",       href: "/customer/applications" },
-        { title: "Confirm nominee details",        hint: "Required to release APP-CTL-091",              href: "/customer/documents" },
-        { title: "Approve KYC re-verification",    hint: "Annual refresh · 2 docs to re-upload",         href: "/customer/documents" },
-      ]}
     >
       {/* ─── Top charts row ──────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -84,12 +64,12 @@ export default function CustomerDashboard() {
           <DonutChart slices={policySlices} />
           <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
             <div>
-              <div className="text-[10.5px] uppercase tracking-wider text-slate-500">Total cover</div>
-              <div className="text-[18px] font-bold text-slate-900 tabular-nums">₹1.5 Cr</div>
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">Total cover</div>
+              <div className="text-[18px] font-semibold text-slate-900 tabular-nums tracking-tight">₹1.5 Cr</div>
             </div>
             <div className="text-right">
-              <div className="text-[10.5px] uppercase tracking-wider text-slate-500">Annual premium</div>
-              <div className="text-[18px] font-bold text-slate-900 tabular-nums">₹40,300</div>
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">Annual premium</div>
+              <div className="text-[18px] font-semibold text-slate-900 tabular-nums tracking-tight">₹40,300</div>
             </div>
           </div>
         </div>
@@ -107,13 +87,13 @@ export default function CustomerDashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="bg-slate-50/70 border-y border-slate-100">
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Reference</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Product</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Current stage</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5 hidden md:table-cell">Submitted</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">SLA</th>
-                <th className="text-right text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Action</th>
+              <tr className="bg-[#FAFBFC] border-y border-slate-200/70">
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Reference</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Product</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Current stage</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3 hidden md:table-cell">Submitted</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">SLA</th>
+                <th className="text-right text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Action</th>
               </tr>
             </thead>
             <tbody>

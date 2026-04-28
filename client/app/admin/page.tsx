@@ -1,15 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Users,
-  Shield,
-  ScrollText,
-  Plug,
-  Activity,
-  Settings,
-  Clock,
-} from "lucide-react";
+import { ScrollText, Clock } from "lucide-react";
 import DashboardShell from "../components/DashboardShell";
 import { HBarChart, DonutChart, CHART_PALETTE } from "../components/DashboardCharts";
 import { cardCls, Badge } from "../components/CustomerUI";
@@ -47,18 +39,6 @@ export default function AdminDashboard() {
       actionLabel="Add user"
       actionHref="/admin/users"
       dateRange="14 Apr 2026 – 30 Apr 2026"
-      railStats={[
-        { icon: Users,           label: "Active users",       value: 1428 },
-        { icon: Activity,        label: "Audit events / 24h", value: 482 },
-        { icon: Plug,            label: "Integrations live",  value: 7 },
-        { icon: Settings,        label: "Pending changes",    value: 3 },
-      ]}
-      approvalsHeading="Pending changes"
-      approvals={[
-        { title: "Approve rule v18 — auto-approve threshold",  hint: "Risk score lowered 24 → 22 · 14 cases impacted",  href: "/admin/rules" },
-        { title: "Sign off integration: Setu KYC",             hint: "API key rotation · staging tests passed",          href: "/admin/integrations" },
-        { title: "Promote underwriter aarti.m to senior",      hint: "Permission elevation · audit logged",              href: "/admin/permissions" },
-      ]}
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className={`${cardCls} p-5`}>
@@ -80,12 +60,12 @@ export default function AdminDashboard() {
           <DonutChart slices={auditMix} />
           <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
             <div>
-              <div className="text-[10.5px] uppercase tracking-wider text-slate-500">Events / 24h</div>
-              <div className="text-[18px] font-bold text-slate-900 tabular-nums">482</div>
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">Events / 24h</div>
+              <div className="text-[18px] font-semibold text-slate-900 tabular-nums tracking-tight">482</div>
             </div>
             <div className="text-right">
-              <div className="text-[10.5px] uppercase tracking-wider text-slate-500">Anomalies flagged</div>
-              <div className="text-[18px] font-bold text-slate-900 tabular-nums">2</div>
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">Anomalies flagged</div>
+              <div className="text-[18px] font-semibold text-slate-900 tabular-nums tracking-tight">2</div>
             </div>
           </div>
         </div>
@@ -102,13 +82,13 @@ export default function AdminDashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="bg-slate-50/70 border-y border-slate-100">
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Event</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Action</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5 hidden md:table-cell">Actor</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Severity</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">When</th>
-                <th className="text-right text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Action</th>
+              <tr className="bg-[#FAFBFC] border-y border-slate-200/70">
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Event</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Action</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3 hidden md:table-cell">Actor</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Severity</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">When</th>
+                <th className="text-right text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Action</th>
               </tr>
             </thead>
             <tbody>

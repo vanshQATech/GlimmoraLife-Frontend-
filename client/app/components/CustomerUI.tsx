@@ -4,11 +4,13 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ChevronRight, ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 
+// Premium card shadow — single hairline ring + a barely-there drop, so
+// cards feel layered but not heavy. Aligns with the reference dashboard.
 const softShadow =
-  "shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_24px_rgba(15,23,42,0.06)]";
+  "shadow-[0_1px_2px_rgba(15,23,42,0.04),0_2px_6px_rgba(15,23,42,0.04)]";
 
-export const cardCls = `bg-white rounded-2xl ring-1 ring-slate-200 ${softShadow}`;
-export const innerCardCls = `bg-white rounded-xl ring-1 ring-slate-200 ${softShadow}`;
+export const cardCls = `bg-white rounded-xl ring-1 ring-slate-200/80 ${softShadow}`;
+export const innerCardCls = `bg-white rounded-lg ring-1 ring-slate-200/80 ${softShadow}`;
 
 export function SectionCard({
   children,

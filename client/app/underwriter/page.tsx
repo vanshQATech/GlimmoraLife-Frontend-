@@ -1,14 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Gavel,
-  Inbox,
-  CheckCircle2,
-  AlertOctagon,
-  Clock,
-  Sparkles,
-} from "lucide-react";
+import { Gavel, Clock } from "lucide-react";
 import DashboardShell from "../components/DashboardShell";
 import { HBarChart, DonutChart, CHART_PALETTE } from "../components/DashboardCharts";
 import { cardCls, Badge } from "../components/CustomerUI";
@@ -44,18 +37,6 @@ export default function UnderwriterDashboard() {
       actionLabel="Decision next"
       actionHref="/underwriter/cases"
       dateRange="14 Apr 2026 – 30 Apr 2026"
-      railStats={[
-        { icon: Inbox,           label: "Cases in queue",     value: 41 },
-        { icon: CheckCircle2,    label: "Decided today",      value: 14 },
-        { icon: AlertOctagon,    label: "High-risk pending",  value: 3 },
-        { icon: Sparkles,        label: "Auto-approve",       value: 11 },
-      ]}
-      approvalsHeading="Pending decisions"
-      approvals={[
-        { title: "APP-NM-066 · Health Shield+",   hint: "Risk 73 · BMI flag · 2h to SLA",                href: "/underwriter/cases" },
-        { title: "APP-VK-077 · Wealth Builder",    hint: "Risk 56 · senior review · 6h to SLA",            href: "/underwriter/cases" },
-        { title: "APP-DEEP-007 · Term Life Pro",   hint: "Pre-existing condition · medical pending",       href: "/underwriter/cases" },
-      ]}
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className={`${cardCls} p-5`}>
@@ -77,12 +58,12 @@ export default function UnderwriterDashboard() {
           <DonutChart slices={outcomes} />
           <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
             <div>
-              <div className="text-[10.5px] uppercase tracking-wider text-slate-500">Approval rate</div>
-              <div className="text-[18px] font-bold text-slate-900 tabular-nums">62%</div>
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">Approval rate</div>
+              <div className="text-[18px] font-semibold text-slate-900 tabular-nums tracking-tight">62%</div>
             </div>
             <div className="text-right">
-              <div className="text-[10.5px] uppercase tracking-wider text-slate-500">Avg TAT</div>
-              <div className="text-[18px] font-bold text-slate-900 tabular-nums">3.8 h</div>
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">Avg TAT</div>
+              <div className="text-[18px] font-semibold text-slate-900 tabular-nums tracking-tight">3.8 h</div>
             </div>
           </div>
         </div>
@@ -99,13 +80,13 @@ export default function UnderwriterDashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="bg-slate-50/70 border-y border-slate-100">
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Case</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Customer</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5 hidden md:table-cell">Plan</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Risk</th>
-                <th className="text-left text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">SLA left</th>
-                <th className="text-right text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-2.5">Action</th>
+              <tr className="bg-[#FAFBFC] border-y border-slate-200/70">
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Case</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Customer</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3 hidden md:table-cell">Plan</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Risk</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">SLA left</th>
+                <th className="text-right text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Action</th>
               </tr>
             </thead>
             <tbody>

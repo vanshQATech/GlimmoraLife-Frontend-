@@ -65,19 +65,20 @@ export default function SidebarLight({
         key={item.href}
         href={item.href}
         data-tour-item={item.href}
-        className={`relative flex items-center gap-2.5 pl-5 pr-3 py-[7px] text-[12.5px] transition-colors ${
+        className={`relative flex items-center gap-2.5 pl-5 pr-3 py-[6px] text-[12px] tracking-[-0.005em] transition-colors ${
           isActive
-            ? "bg-[#E6F2F3]/55 text-[#0F6C74] font-semibold"
+            ? "bg-[#E6F2F3]/60 text-[#0F6C74] font-semibold"
             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
         }`}
       >
         {isActive && (
-          <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-sm bg-[#0F6C74]" />
+          <span className="absolute left-0 top-[6px] bottom-[6px] w-[2.5px] rounded-r bg-[#0F6C74]" />
         )}
         <Icon
-          className={`w-4 h-4 shrink-0 ${isActive ? "text-[#0F6C74]" : "text-slate-400"}`}
+          className={`w-[15px] h-[15px] shrink-0 ${isActive ? "text-[#0F6C74]" : "text-slate-400"}`}
+          strokeWidth={isActive ? 2.25 : 1.85}
         />
-        <span className="flex-1 truncate">{item.label}</span>
+        <span className="flex-1 truncate leading-tight">{item.label}</span>
         {item.badge !== undefined && (
           <span
             className={`shrink-0 text-[9px] font-bold uppercase tracking-wider rounded-full px-1.5 py-[1px] leading-none ${
@@ -85,7 +86,7 @@ export default function SidebarLight({
                 ? "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
                 : isActive
                   ? "bg-[#0F6C74] text-white"
-                  : "bg-slate-100 text-slate-600 ring-1 ring-slate-200"
+                  : "bg-slate-100 text-slate-500"
             }`}
           >
             {item.badge}
@@ -96,27 +97,27 @@ export default function SidebarLight({
   };
 
   return (
-    <aside className="hidden lg:flex w-[220px] shrink-0 flex-col sticky top-0 self-start h-screen bg-white border-r border-slate-200/70">
-      {/* Logo + caption */}
+    <aside className="hidden lg:flex w-[212px] shrink-0 flex-col sticky top-0 self-start h-screen bg-white border-r border-slate-200/60">
+      {/* Logo + caption — tighter than before */}
       <div className="px-5 h-16 flex flex-col justify-center border-b border-slate-100">
         <Link href={basePath} aria-label="Go to dashboard" className="inline-flex items-center">
-          <GlimmoraLogo size={26} showText textSize="small" nameColor="#0F6C74" subColor="#64748b" />
+          <GlimmoraLogo size={24} showText textSize="small" nameColor="#0F6C74" subColor="#64748b" />
         </Link>
-        <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+        <span className="mt-[1px] text-[8.5px] font-semibold uppercase tracking-[0.22em] text-slate-400">
           Insurance Portal
         </span>
       </div>
 
       {/* Nav body */}
-      <nav className="flex-1 overflow-y-auto py-4">
-        <div className="px-5 mb-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-slate-400">
+      <nav className="flex-1 overflow-y-auto py-3.5">
+        <div className="px-5 mb-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
           {navSectionTitle}
         </div>
         <div>{primary.map(Row)}</div>
 
         {secondary.length > 0 && (
           <>
-            <div className="px-5 mt-5 mb-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-slate-400">
+            <div className="px-5 mt-4 mb-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
               {secondarySectionTitle}
             </div>
             <div>{secondary.map(Row)}</div>
@@ -125,10 +126,10 @@ export default function SidebarLight({
       </nav>
 
       {/* Compact footer — no profile card, just sign-out */}
-      <div className="border-t border-slate-100 py-2.5 px-5">
+      <div className="border-t border-slate-100 py-2 px-5">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500 hover:text-red-600 transition-colors"
+          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-red-600 transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" /> Sign out
         </Link>
