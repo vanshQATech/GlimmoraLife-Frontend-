@@ -225,7 +225,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in">
           <div className="w-[440px] max-w-[92vw] bg-white rounded-2xl shadow-2xl ring-1 ring-slate-200 p-7 animate-slide-up">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-md shadow-blue-900/30">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#138a91] to-[#0F6C74] flex items-center justify-center shadow-md shadow-teal-900/30">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -241,7 +241,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
               <button
                 type="button"
                 onClick={startTour}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-gradient-to-b from-blue-600 to-blue-700 shadow-sm hover:from-blue-500 hover:to-blue-700 transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-sm hover:from-[#16a0a8] hover:to-[#0F6C74] transition-all"
               >
                 <Play className="w-3.5 h-3.5" /> Start tour
               </button>
@@ -282,8 +282,8 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
                 left: rect.left - 2,
                 width: rect.width + 4,
                 height: rect.height + 4,
-                border: "2px solid rgba(59, 130, 246, 0.85)",
-                boxShadow: "0 0 24px rgba(59, 130, 246, 0.55)",
+                border: "2px solid rgba(15, 108, 116, 0.92)",
+                boxShadow: "0 0 24px rgba(15, 108, 116, 0.55)",
                 transition: "top 0.4s cubic-bezier(0.4,0,0.2,1), left 0.4s cubic-bezier(0.4,0,0.2,1), width 0.4s cubic-bezier(0.4,0,0.2,1), height 0.4s cubic-bezier(0.4,0,0.2,1)",
               }}
             />
@@ -299,7 +299,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
             style={cardStyle}
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="text-[10px] font-semibold uppercase tracking-widest text-blue-600">
+              <div className="text-[10px] font-semibold uppercase tracking-widest text-[#0F6C74]">
                 Step {stepIdx + 1} of {totalSteps}
               </div>
               <div className="flex items-center gap-1">
@@ -316,7 +316,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
                     }
                     setMuted((m) => !m);
                   }}
-                  className={`p-1.5 rounded-md transition-colors ${muted ? "text-blue-700 bg-blue-50 hover:bg-blue-100" : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"}`}
+                  className={`p-1.5 rounded-md transition-colors ${muted ? "text-[#0F6C74] bg-[#E6F2F3] hover:bg-[#D2EAEC]" : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"}`}
                   title={muted ? "Voice muted — click to unmute" : "Mute voice"}
                   aria-label={muted ? "Unmute voice" : "Mute voice"}
                   aria-pressed={muted}
@@ -339,7 +339,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
                 <h3 className="text-[18px] font-bold text-slate-900 tracking-tight mb-1">
                   {currentStep.title}
                 </h3>
-                <div className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider mb-3">
+                <div className="text-[11px] font-semibold text-[#0F6C74] uppercase tracking-wider mb-3">
                   {currentStep.audience}
                 </div>
                 <p className="text-[13.5px] text-slate-700 leading-relaxed mb-5">
@@ -350,7 +350,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
             {/* Progress bar */}
             <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden mb-4">
               <div
-                className="h-full bg-gradient-to-r from-blue-500 to-blue-700 transition-all duration-500"
+                className="h-full bg-gradient-to-r from-[#138a91] to-[#0F6C74] transition-all duration-500"
                 style={{ width: `${((stepIdx + 1) / totalSteps) * 100}%` }}
               />
             </div>
@@ -366,7 +366,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
               <button
                 type="button"
                 onClick={next}
-                className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg text-[12px] font-semibold text-white bg-gradient-to-b from-blue-600 to-blue-700 shadow-sm hover:from-blue-500 hover:to-blue-700 transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg text-[12px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-sm hover:from-[#16a0a8] hover:to-[#0F6C74] transition-all"
               >
                 {stepIdx >= totalSteps - 1 ? "Finish" : "Next"} <ChevronRight className="w-3.5 h-3.5" />
               </button>

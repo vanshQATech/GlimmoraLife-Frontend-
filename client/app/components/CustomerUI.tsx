@@ -103,7 +103,7 @@ export function StatusPill({ tone, children }: { tone: "ok" | "warn" | "err" | "
     ok: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100",
     warn: "bg-amber-50 text-amber-700 ring-1 ring-amber-100",
     err: "bg-red-50 text-red-700 ring-1 ring-red-100",
-    info: "bg-blue-50 text-blue-700 ring-1 ring-blue-100",
+    info: "bg-[#E6F2F3] text-[#0F6C74] ring-1 ring-[#0F6C74]/15",
     neutral: "bg-slate-50 text-slate-700 ring-1 ring-slate-200",
   };
   return <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold ${map[tone]}`}>{children}</span>;
@@ -132,7 +132,7 @@ export function PrimaryButton({
   href?: string;
   type?: "button" | "submit";
 }) {
-  const cls = `inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-gradient-to-b from-blue-600 to-blue-700 shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_1px_2px_rgba(29,78,216,0.3)] hover:from-blue-500 hover:to-blue-700 hover:shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_4px_12px_rgba(29,78,216,0.32)] transition-all`;
+  const cls = `inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_1px_2px_rgba(15,108,116,0.3)] hover:from-[#16a0a8] hover:to-[#0F6C74] hover:shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_4px_12px_rgba(15,108,116,0.32)] transition-all`;
   if (href) return <Link href={href} className={cls}>{children}</Link>;
   return (
     <button type={type} onClick={onClick} className={cls}>{children}</button>
@@ -204,7 +204,7 @@ export function SectionHeader({
     <div className="flex items-end justify-between gap-4 mb-4">
       <div>
         {eyebrow && (
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-blue-600 mb-1">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-[#0F6C74] mb-1">
             {eyebrow}
           </div>
         )}
@@ -234,7 +234,7 @@ export function StatCard({
 }) {
   const accent = {
     default: "bg-slate-100 text-slate-700",
-    blue: "bg-blue-50 text-blue-700",
+    blue: "bg-[#E6F2F3] text-[#0F6C74]",
     emerald: "bg-emerald-50 text-emerald-700",
     amber: "bg-amber-50 text-amber-700",
     red: "bg-red-50 text-red-700",
@@ -322,12 +322,12 @@ export function Timeline({ nodes }: { nodes: TimelineNode[] }) {
           n.state === "done"
             ? "bg-emerald-500 ring-emerald-100"
             : n.state === "current"
-              ? "bg-blue-600 ring-blue-100 animate-pulse"
+              ? "bg-[#0F6C74] ring-[#E6F2F3] animate-pulse"
               : n.state === "rejected"
                 ? "bg-red-500 ring-red-100"
                 : "bg-slate-300 ring-slate-100";
         const lineCls =
-          n.state === "done" ? "bg-emerald-200" : n.state === "current" ? "bg-blue-200" : "bg-slate-200";
+          n.state === "done" ? "bg-emerald-200" : n.state === "current" ? "bg-[#A7DADF]" : "bg-slate-200";
         return (
           <li key={i} className="relative pl-8 pb-5 last:pb-0">
             {!isLast && <span className={`absolute left-[7px] top-4 bottom-0 w-0.5 ${lineCls}`} />}
@@ -363,13 +363,13 @@ export function ProgressSteps({
                   done
                     ? "bg-emerald-500 text-white ring-emerald-100"
                     : current
-                      ? "bg-blue-600 text-white ring-blue-100"
+                      ? "bg-[#0F6C74] text-white ring-[#E6F2F3]"
                       : "bg-white text-slate-400 ring-slate-100 border border-slate-200"
                 }`}
               >
                 {done ? "✓" : i + 1}
               </div>
-              <div className={`text-[11px] font-semibold tracking-wide ${current ? "text-blue-700" : done ? "text-slate-700" : "text-slate-400"}`}>
+              <div className={`text-[11px] font-semibold tracking-wide ${current ? "text-[#0F6C74]" : done ? "text-slate-700" : "text-slate-400"}`}>
                 {s}
               </div>
             </div>
@@ -407,7 +407,7 @@ export function Tabs<T extends string>({
             type="button"
             onClick={() => onChange(t.id)}
             className={`relative px-4 py-2.5 text-[13px] font-semibold transition-colors ${
-              isActive ? "text-blue-700" : "text-slate-600 hover:text-slate-900"
+              isActive ? "text-[#0F6C74]" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <span className="inline-flex items-center gap-2">
@@ -415,14 +415,14 @@ export function Tabs<T extends string>({
               {t.count !== undefined && (
                 <span
                   className={`text-[10px] font-bold rounded-full px-1.5 py-0.5 ${
-                    isActive ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-600"
+                    isActive ? "bg-[#E6F2F3] text-[#0F6C74]" : "bg-slate-100 text-slate-600"
                   }`}
                 >
                   {t.count}
                 </span>
               )}
             </span>
-            {isActive && <span className="absolute left-2 right-2 -bottom-px h-0.5 bg-blue-600 rounded-full" />}
+            {isActive && <span className="absolute left-2 right-2 -bottom-px h-0.5 bg-[#0F6C74] rounded-full" />}
           </button>
         );
       })}
@@ -465,7 +465,7 @@ export function Breadcrumbs({
       {items.map((it, i) => (
         <span key={i} className="inline-flex items-center gap-1.5">
           {it.href ? (
-            <Link href={it.href} className="hover:text-blue-700 transition-colors">
+            <Link href={it.href} className="hover:text-[#0F6C74] transition-colors">
               {it.label}
             </Link>
           ) : (
@@ -500,7 +500,7 @@ export function Badge({
   dot?: boolean;
 }) {
   const map = {
-    blue: { bg: "bg-blue-50 text-blue-700 ring-blue-100", dot: "bg-blue-500" },
+    blue: { bg: "bg-[#E6F2F3] text-[#0F6C74] ring-[#0F6C74]/15", dot: "bg-[#0F6C74]" },
     green: { bg: "bg-emerald-50 text-emerald-700 ring-emerald-100", dot: "bg-emerald-500" },
     amber: { bg: "bg-amber-50 text-amber-700 ring-amber-100", dot: "bg-amber-500" },
     red: { bg: "bg-red-50 text-red-700 ring-red-100", dot: "bg-red-500" },

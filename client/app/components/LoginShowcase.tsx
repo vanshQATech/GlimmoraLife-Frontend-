@@ -14,10 +14,11 @@ import { useEffect, useState } from "react";
    Palette: enterprise blue + emerald for trust.
    ───────────────────────────────────────────── */
 
-const ACCENT = "#3b82f6";       // blue-500
-const ACCENT_DEEP = "#1d4ed8";  // blue-700
-const ACCENT_SOFT = "#60a5fa";  // blue-400
-const GREEN = "#10b981";        // emerald-500
+const ACCENT = "#0F6C74";       // teal-700 — primary brand
+const ACCENT_DEEP = "#0a4f55";  // teal-800
+const ACCENT_SOFT = "#138a91";  // teal-600
+const ACCENT_BRIGHT = "#34b3bb"; // teal-400 ish — used for highlights
+const GREEN = "#2E7D32";        // status-success
 
 // ─── Scene 1: Family Protection Shield ────────────────────────────────────
 function Scene_FamilyShield({ visible }: { visible: boolean }) {
@@ -31,7 +32,7 @@ function Scene_FamilyShield({ visible }: { visible: boolean }) {
   return (
     <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 ${visible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
       <div className="text-center mb-6">
-        <div className="text-[10px] uppercase tracking-[0.3em] text-blue-300 mb-2">Built for the people you love</div>
+        <div className="text-[10px] uppercase tracking-[0.3em] text-teal-300 mb-2">Built for the people you love</div>
         <div className="text-2xl font-bold text-white">Family Protection, Always On</div>
       </div>
 
@@ -149,7 +150,7 @@ function Scene_FamilyShield({ visible }: { visible: boolean }) {
 
       <div className="mt-2 text-center">
         <div className="text-[11px] text-slate-300">Term Life · Health · Critical Illness</div>
-        <div className="text-[10px] text-blue-300 mt-1">12 lakh families covered</div>
+        <div className="text-[10px] text-teal-300 mt-1">12 lakh families covered</div>
       </div>
     </div>
   );
@@ -175,7 +176,7 @@ function Scene_CoverageGrowth({ visible }: { visible: boolean }) {
   return (
     <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 ${visible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
       <div className="text-center mb-6">
-        <div className="text-[10px] uppercase tracking-[0.3em] text-blue-300 mb-2">Compounded over time</div>
+        <div className="text-[10px] uppercase tracking-[0.3em] text-teal-300 mb-2">Compounded over time</div>
         <div className="text-2xl font-bold text-white">Your Cover Grows With You</div>
       </div>
 
@@ -194,7 +195,7 @@ function Scene_CoverageGrowth({ visible }: { visible: boolean }) {
           {bars.map((b, i) => (
             <div key={b.year} className="flex-1 flex flex-col items-center justify-end h-full">
               <div
-                className="text-[10px] font-bold text-blue-200 mb-1"
+                className="text-[10px] font-bold text-teal-200 mb-1"
                 style={{
                   opacity: grown ? 1 : 0,
                   transition: `opacity 0.5s ease ${0.4 + i * 0.18}s`,
@@ -262,7 +263,7 @@ function Scene_Heartbeat({ visible }: { visible: boolean }) {
   return (
     <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 ${visible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
       <div className="text-center mb-6">
-        <div className="text-[10px] uppercase tracking-[0.3em] text-blue-300 mb-2">Live longer · Pay less</div>
+        <div className="text-[10px] uppercase tracking-[0.3em] text-teal-300 mb-2">Live longer · Pay less</div>
         <div className="text-2xl font-bold text-white">Health-Linked Premium</div>
       </div>
 
@@ -348,7 +349,7 @@ function Scene_ClaimSettled({ visible }: { visible: boolean }) {
   return (
     <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 ${visible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
       <div className="text-center mb-5">
-        <div className="text-[10px] uppercase tracking-[0.3em] text-blue-300 mb-2">When it matters most</div>
+        <div className="text-[10px] uppercase tracking-[0.3em] text-teal-300 mb-2">When it matters most</div>
         <div className="text-2xl font-bold text-white">Claims Paid in Hours</div>
       </div>
 
@@ -486,7 +487,7 @@ function Scene_PlanUniverse({ visible }: { visible: boolean }) {
   return (
     <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 ${visible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
       <div className="text-center mb-5">
-        <div className="text-[10px] uppercase tracking-[0.3em] text-blue-300 mb-2">One platform · Every cover</div>
+        <div className="text-[10px] uppercase tracking-[0.3em] text-teal-300 mb-2">One platform · Every cover</div>
         <div className="text-2xl font-bold text-white">Plans That Fit Your Life Stage</div>
       </div>
 
@@ -572,7 +573,7 @@ function Scene_TrustNumbers({ visible }: { visible: boolean }) {
   return (
     <div className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 ${visible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
       <div className="text-center mb-6">
-        <div className="text-[10px] uppercase tracking-[0.3em] text-blue-300 mb-2">Fifteen years · Two million customers</div>
+        <div className="text-[10px] uppercase tracking-[0.3em] text-teal-300 mb-2">Fifteen years · Two million customers</div>
         <div className="text-2xl font-bold text-white">Trust, Measured</div>
       </div>
 
@@ -652,13 +653,13 @@ export default function LoginShowcase() {
             <div
               className={`h-1 rounded-full transition-all duration-500 ${
                 i === currentScene
-                  ? "w-10 bg-blue-400"
+                  ? "w-10 bg-teal-400"
                   : "w-3 bg-white/10 group-hover:bg-white/20"
               }`}
             />
             <span
               className={`text-[8px] uppercase tracking-wider transition-all duration-300 ${
-                i === currentScene ? "text-blue-300 opacity-100" : "text-slate-600 opacity-0 group-hover:opacity-100"
+                i === currentScene ? "text-teal-300 opacity-100" : "text-slate-600 opacity-0 group-hover:opacity-100"
               }`}
             >
               {label}

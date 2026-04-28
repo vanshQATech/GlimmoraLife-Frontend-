@@ -23,40 +23,43 @@
   --sidebar-bg: rgba(10, 15, 30, 0.95);
   --header-bg: rgba(10, 15, 30, 0.8);
 
-  /* Enterprise brand tokens — interaction accent (blue) + brand mark (gold) */
-  --brand-primary: #2563eb;
-  --brand-primary-hover: #1d4ed8;
-  --brand-primary-soft: rgba(37, 99, 235, 0.16);
+  /* Enterprise brand tokens — interaction accent (teal) + brand mark (gold) */
+  --brand-primary: #0F6C74;
+  --brand-primary-hover: #0a4f55;
+  --brand-primary-soft: rgba(15, 108, 116, 0.14);
   --brand-mark: #C4956A;
 }
 
 /* ── LIGHT MODE ── */
 [data-theme="light"] {
-  --background: #eef2f7;
-  --foreground: #0f172a;
-  --accent: #2563eb;
+  --background: #F6F8FB;
+  --foreground: #1F2937;
+  --accent: #0F6C74;
   --accent-2: #7c3aed;
-  --accent-3: #059669;
-  --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --border: #e5e9f2;
-  --muted: #64748b;
+  --accent-3: #2E7D32;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --border: #E5E9F2;
+  --muted: #6B7280;
   --card-bg: rgba(255, 255, 255, 0.96);
   --card-border: rgba(226, 232, 240, 0.9);
-  --input-bg: #ffffff;
-  --input-border: #e2e8f0;
+  --input-bg: #FFFFFF;
+  --input-border: #E2E8F0;
   --hover-bg: rgba(15, 23, 42, 0.03);
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --sidebar-bg: #ffffff;
+  --text-primary: #1F2937;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+  --sidebar-bg: #FFFFFF;
   --header-bg: rgba(255, 255, 255, 0.92);
 
-  /* Enterprise brand tokens — primary blue, brand mark gold, calmer body bg */
-  --brand-primary: #1d4ed8;
-  --brand-primary-hover: #1e40af;
-  --brand-primary-soft: #eff4ff;
+  /* Enterprise brand tokens — primary teal #0F6C74, brand mark gold */
+  --brand-primary: #0F6C74;
+  --brand-primary-hover: #0a4f55;
+  --brand-primary-soft: #E6F2F3;
   --brand-mark: #C4956A;
+  --status-success: #2E7D32;
+  --status-warning: #B7791F;
+  --status-error: #C0392B;
   --enterprise-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
   --enterprise-shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.05);
   --enterprise-shadow-lg: 0 1px 3px rgba(15, 23, 42, 0.05), 0 12px 32px rgba(15, 23, 42, 0.07);
@@ -111,8 +114,8 @@ body {
 }
 
 [data-theme="light"] body {
-  /* Clean flat light slate — gives the white cards real definition */
-  background: #eef2f7;
+  /* Modern Teal direction — calm neutral so white cards have real definition */
+  background: #F6F8FB;
 }
 
 /* Tighter heading rhythm for an enterprise feel */
@@ -410,7 +413,7 @@ html, body {
   box-shadow: var(--enterprise-shadow-md);
 }
 
-/* Enterprise primary button (blue) */
+/* Enterprise primary button (teal — modern teal direction) */
 .ent-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -420,13 +423,13 @@ html, body {
   font-size: 13px;
   font-weight: 600;
   color: #ffffff;
-  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 1px 2px rgba(29, 78, 216, 0.3);
+  background: linear-gradient(180deg, #138a91 0%, #0F6C74 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 1px 2px rgba(15, 108, 116, 0.32);
   transition: filter 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 .ent-btn-primary:hover {
-  filter: brightness(1.06);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 4px 12px rgba(29, 78, 216, 0.32);
+  filter: brightness(1.05);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 4px 12px rgba(15, 108, 116, 0.32);
 }
 .ent-btn-primary:active { transform: translateY(0.5px); }
 
@@ -469,9 +472,9 @@ html, body {
   border-bottom: 1px solid #f1f5f9;
 }
 [data-theme="light"] .ent-table tbody tr:last-child td { border-bottom: none; }
-[data-theme="light"] .ent-table tbody tr:hover td { background: #fafbff; }
+[data-theme="light"] .ent-table tbody tr:hover td { background: #f8fafa; }
 
-/* Status badge */
+/* Status chips — Draft / Pending / In Review / Approved / Issued / Rejected */
 .ent-badge {
   display: inline-flex;
   align-items: center;
@@ -482,11 +485,13 @@ html, body {
   font-weight: 600;
   line-height: 1.4;
 }
-.ent-badge-blue { background: #eff4ff; color: #1d4ed8; }
-.ent-badge-green { background: #ecfdf5; color: #047857; }
-.ent-badge-amber { background: #fffbeb; color: #b45309; }
-.ent-badge-red { background: #fef2f2; color: #b91c1c; }
-.ent-badge-slate { background: #f1f5f9; color: #334155; }
+.ent-badge-teal { background: #E6F2F3; color: #0F6C74; }
+.ent-badge-blue { background: #E6F2F3; color: #0F6C74; }   /* alias → teal */
+.ent-badge-green { background: #E8F5E9; color: #2E7D32; }
+.ent-badge-amber { background: #FEF3C7; color: #B7791F; }
+.ent-badge-red { background: #FDECEA; color: #C0392B; }
+.ent-badge-slate { background: #F3F4F6; color: #374151; }
+.ent-badge-violet { background: #EDE9FE; color: #5B21B6; }
 
 /* Section heading helper */
 .ent-section-title {
@@ -497,7 +502,7 @@ html, body {
   color: #94a3b8;
 }
 
-/* Enterprise input — crisp white, slate ring, blue focus halo */
+/* Enterprise input — crisp white, slate ring, teal focus halo */
 [data-theme="light"] .ent-input {
   width: 100%;
   background: #ffffff !important;
@@ -505,14 +510,14 @@ html, body {
   border-radius: 10px !important;
   padding: 10px 14px !important;
   font-size: 13px !important;
-  color: #0f172a !important;
+  color: #1F2937 !important;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-[data-theme="light"] .ent-input::placeholder { color: #94a3b8 !important; }
+[data-theme="light"] .ent-input::placeholder { color: #9CA3AF !important; }
 [data-theme="light"] .ent-input:focus {
   outline: none !important;
-  border-color: #3b82f6 !important;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14) !important;
+  border-color: #0F6C74 !important;
+  box-shadow: 0 0 0 3px rgba(15, 108, 116, 0.14) !important;
 }
 
 /* Quiet card — subtler than ent-card, for list rows */
@@ -524,7 +529,7 @@ html, body {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 [data-theme="light"] .ent-row:hover {
-  border-color: #c7d2fe;
+  border-color: rgba(15, 108, 116, 0.3);
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
@@ -565,8 +570,8 @@ html, body {
 [data-theme="light"] input:focus,
 [data-theme="light"] select:focus,
 [data-theme="light"] textarea:focus {
-  border-color: rgba(37, 99, 235, 0.55) !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+  border-color: rgba(15, 108, 116, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(15, 108, 116, 0.14) !important;
   outline: none !important;
 }
 
