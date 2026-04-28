@@ -21,6 +21,7 @@ import {
   AvatarStack,
   COLORS,
 } from "../components/CustomerUI";
+import InsuranceHeroArt from "../components/InsuranceHeroArt";
 import Link from "next/link";
 
 type Slice = { label: string; value: number; color: string };
@@ -86,8 +87,12 @@ export default function CustomerDashboard() {
 
       {/* Hero + quick action tiles */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
-        <div className={`${cardCls} p-7 lg:col-span-2 flex flex-col justify-between`}>
-          <div>
+        <div className={`${cardCls} relative overflow-hidden p-7 lg:col-span-2 flex flex-col justify-between`}>
+          {/* Decorative animated insurance art — positioned bottom-right, low opacity so the heading still reads */}
+          <div className="pointer-events-none absolute -right-6 -bottom-4 w-[230px] opacity-90 hidden md:block">
+            <InsuranceHeroArt />
+          </div>
+          <div className="relative">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 text-red-600 text-[11px] font-semibold mb-4">
               Action • Complete profile
             </div>
@@ -96,9 +101,9 @@ export default function CustomerDashboard() {
               Buy plans, track applications, upload documents and file claims — all in one place.
             </p>
           </div>
-          <div className="flex items-center gap-3 mt-6">
+          <div className="relative flex items-center gap-3 mt-6">
             <PrimaryButton href="/customer/apply">Start application</PrimaryButton>
-            <Link href="/customer/policies" className="text-sm font-medium text-slate-700 hover:text-[#8B6247]">View policies →</Link>
+            <Link href="/customer/policies" className="text-sm font-medium text-slate-700 hover:text-blue-700">View policies →</Link>
           </div>
         </div>
         <div className="lg:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-4">
