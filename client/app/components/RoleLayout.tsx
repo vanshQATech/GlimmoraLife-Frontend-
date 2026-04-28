@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogOut, Bell, Search, User, ChevronDown, type LucideIcon } from "lucide-react";
+import { LogOut, Bell, Search, User, ChevronDown, Sparkles, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import GlimmoraLogo from "./GlimmoraLogo";
 import ThemeToggle from "./ThemeToggle";
 
 const AIChat = dynamic(() => import("./AIChat"), { ssr: false });
+const RoleTour = dynamic(() => import("./tour/RoleTour"), { ssr: false });
 
 export interface NavItem {
   label: string;
@@ -71,6 +72,7 @@ export default function RoleLayout({
         <Link
           key={item.href}
           href={item.href}
+          data-tour-item={item.href}
           className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition-colors ${
             active
               ? "bg-blue-600 text-white font-semibold shadow-sm shadow-blue-900/40"
@@ -97,11 +99,11 @@ export default function RoleLayout({
     };
 
     return (
-      <div className="min-h-screen flex bg-[#f6f8fb]">
+      <div className="min-h-screen flex bg-[#eef2f7]">
         {/* Dark navy sidebar (FinCorp-style) — self-start prevents the flex
             parent from stretching it to match the main column, which would
             defeat sticky. */}
-        <aside className="dark-sidebar hidden lg:flex w-[260px] shrink-0 flex-col sticky top-0 self-start h-screen bg-[#0c1828] border-r border-white/5">
+        <aside className="dark-sidebar hidden lg:flex w-[260px] shrink-0 flex-col sticky top-0 self-start h-screen bg-[#0a1628] border-r-0 shadow-[1px_0_0_rgba(15,23,42,0.08),4px_0_24px_rgba(15,23,42,0.04)]">
           <div className="px-5 h-16 flex items-center border-b border-white/5">
             <Link href={basePath} className="inline-flex items-center" aria-label="Go to dashboard">
               <GlimmoraLogo size={36} showText textSize="small" nameColor="#ffffff" subColor="#94a3b8" />
@@ -162,7 +164,7 @@ export default function RoleLayout({
 
         {/* Main content */}
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
+          <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <div className="px-4 sm:px-8">
               <div className="flex items-center justify-between h-16 gap-4">
                 <Link href={basePath} className="lg:hidden flex items-center gap-2">
@@ -179,6 +181,15 @@ export default function RoleLayout({
                 </div>
                 <div className="flex items-center gap-1.5">
                   <ThemeToggle />
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent("glimmora:replay-tour"))}
+                    title="Replay onboarding tour"
+                    aria-label="Replay onboarding tour"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 ring-1 ring-blue-100 transition-colors"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" /> Tour
+                  </button>
                   <span className="hidden sm:block w-px h-6 bg-slate-200 mx-1" />
                   <Link
                     href={`${basePath}/notifications`}
@@ -225,6 +236,7 @@ export default function RoleLayout({
           <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 text-slate-800 w-full">{children}</main>
         </div>
         <AIChat />
+        <RoleTour basePath={basePath} roleName={roleName} navItems={navItems.map((n) => ({ href: n.href, label: n.label }))} />
       </div>
     );
   }
@@ -257,6 +269,7 @@ export default function RoleLayout({
               <Link
                 key={item.href}
                 href={item.href}
+                data-tour-item={item.href}
                 className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   active
                     ? "text-[#C4956A] bg-[#C4956A]/10"
@@ -386,6 +399,7 @@ export default function RoleLayout({
         <main className={`max-w-7xl mx-auto px-4 sm:px-6 py-6 ${light ? "text-slate-800" : ""}`}>{children}</main>
       </div>
       <AIChat />
+      <RoleTour basePath={basePath} roleName={roleName} navItems={navItems.map((n) => ({ href: n.href, label: n.label }))} />
     </div>
   );
 }

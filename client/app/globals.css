@@ -32,7 +32,7 @@
 
 /* ── LIGHT MODE ── */
 [data-theme="light"] {
-  --background: #f6f8fb;
+  --background: #eef2f7;
   --foreground: #0f172a;
   --accent: #2563eb;
   --accent-2: #7c3aed;
@@ -111,11 +111,8 @@ body {
 }
 
 [data-theme="light"] body {
-  /* Subtle radial wash so the dashboard doesn't feel flat */
-  background:
-    radial-gradient(1200px 600px at 100% -10%, rgba(37, 99, 235, 0.04), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(99, 102, 241, 0.03), transparent 60%),
-    var(--background);
+  /* Clean flat light slate — gives the white cards real definition */
+  background: #eef2f7;
 }
 
 /* Tighter heading rhythm for an enterprise feel */
@@ -348,8 +345,8 @@ html, body {
 
 /* ── Dark sidebar (FinCorp-style) — opt-out of light-mode color overrides ── */
 [data-theme="light"] .dark-sidebar {
-  background: #0c1828 !important;
-  border-right-color: rgba(255, 255, 255, 0.05) !important;
+  background: #0a1628 !important;
+  border-right-color: transparent !important;
 }
 [data-theme="light"] .dark-sidebar .text-white,
 [data-theme="light"] .dark-sidebar .group:hover .group-hover\:text-white,

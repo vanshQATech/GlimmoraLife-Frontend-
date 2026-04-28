@@ -4,10 +4,10 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 
 const softShadow =
-  "shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_14px_rgba(15,23,42,0.04)]";
+  "shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_24px_rgba(15,23,42,0.06)]";
 
-export const cardCls = `bg-white rounded-2xl ring-1 ring-slate-200/70 ${softShadow}`;
-export const innerCardCls = `bg-white rounded-xl ring-1 ring-slate-200/70 ${softShadow}`;
+export const cardCls = `bg-white rounded-2xl ring-1 ring-slate-200 ${softShadow}`;
+export const innerCardCls = `bg-white rounded-xl ring-1 ring-slate-200 ${softShadow}`;
 
 export function SectionCard({
   children,
