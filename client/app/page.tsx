@@ -132,20 +132,38 @@ export default function LoginPage() {
   );
   const router = useRouter();
 
-  const handleLogin = (e: React.SyntheticEvent) => {
+  const handleLogin = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     setError("");
     if (!email || !password) {
       setError("Please enter valid credentials");
       return;
     }
-    const match = roles.find((r) => r.email.toLowerCase() === email.trim().toLowerCase());
-    if (match && match.password === password) {
-      router.push(match.path);
-      return;
+    setIsLoading(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.message ?? "Invalid email or password");
+        return;
+      }
+      if (typeof window !== "undefined") {
+        localStorage.setItem("auth.accessToken", data.accessToken);
+        localStorage.setItem("auth.user", JSON.stringify(data.user));
+      }
+      const role = data.user?.role as RoleId | undefined;
+      const target = roles.find((r) => r.id === role) ?? roles[0];
+      router.push(target.path);
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
-    const fallback = roles.find((r) => email.toLowerCase().includes(r.id));
-    router.push((fallback ?? roles[0]).path);
   };
 
   const handleSignup = async (e: React.SyntheticEvent) => {
@@ -202,15 +220,36 @@ export default function LoginPage() {
     }
     setIsLoading(true);
     try {
-      const res = await fetch("/api/auth/verify-otp", {
+      const verifyRes = await fetch("/api/auth/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, code: otp }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error ?? "Invalid code");
+      const verifyData = await verifyRes.json();
+      if (!verifyRes.ok) {
+        setError(verifyData.message ?? "Invalid code");
         return;
+      }
+      const signupRes = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          email: email.trim(),
+          password: signupPassword,
+          fullName,
+          role: signupRole.id,
+          profile: extra,
+        }),
+      });
+      const signupData = await signupRes.json();
+      if (!signupRes.ok) {
+        setError(signupData.message ?? "Failed to create account");
+        return;
+      }
+      if (typeof window !== "undefined") {
+        localStorage.setItem("auth.accessToken", signupData.accessToken);
+        localStorage.setItem("auth.user", JSON.stringify(signupData.user));
       }
       router.push(signupRole.path);
     } catch {
@@ -246,13 +285,7 @@ export default function LoginPage() {
 
   const handlePhoneLogin = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    setError("");
-    if (!phone) {
-      setError("Please enter a phone number");
-      return;
-    }
-    setMode("otp");
-    setSuccess(`OTP sent to ${phone}`);
+    setError("Phone login is not available yet — please sign up with email.");
   };
 
   const handleVerifyOtp = async (e: React.SyntheticEvent) => {
@@ -264,7 +297,7 @@ export default function LoginPage() {
       return;
     }
     if (!forgotEmail) {
-      router.push(roles[0].path);
+      setError("Please request a code first");
       return;
     }
     setIsLoading(true);
@@ -276,7 +309,7 @@ export default function LoginPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error ?? "Invalid code");
+        setError(data.message ?? "Invalid code");
         return;
       }
       setMode("reset");
@@ -356,13 +389,8 @@ export default function LoginPage() {
   };
 
   const oauthSignup = (provider: "google" | "microsoft") => {
-    setError("");
-    if (mode === "signup") {
-      router.push(signupRole.path);
-    } else {
-      void provider;
-      router.push(roles[0].path);
-    }
+    const label = provider === "google" ? "Google" : "Microsoft";
+    setError(`${label} sign-in is not available yet — please use email.`);
   };
 
   const AuthTabs = () => (

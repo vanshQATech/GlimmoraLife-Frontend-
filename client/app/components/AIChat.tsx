@@ -4,9 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Bot, X, Send, Sparkles, Minimize2, Maximize2, Mic, MicOff, Paperclip, RotateCw, ArrowRight, Shield, HeartHandshake, CreditCard, FileText, Upload, User as UserIcon, Calendar, FilePlus, Volume2, VolumeX, Square } from "lucide-react";
 import { getAll as getAllApps, type Application } from "@/app/lib/applicationsStore";
-import { getAllClaims } from "@/app/lib/claimsStore";
-import { getAllPlansSync } from "@/app/lib/plansStore";
-import { buildCaseContext } from "@/app/lib/caseContext";
 import { usePathname } from "next/navigation";
 
 type PlanCard = {
@@ -209,7 +206,7 @@ function getPlansForQuery(lower: string): PlanCard[] | undefined {
   return undefined;
 }
 
-function getAIResponse(input: string): { text: string; plans?: PlanCard[]; claimableApps?: Application[]; navActions?: NavAction[] } {
+function getAIResponse(input: string, role: string = "customer"): { text: string; plans?: PlanCard[]; claimableApps?: Application[]; navActions?: NavAction[] } {
   const lower = input.toLowerCase();
   const plans = getPlansForQuery(lower);
   const navActions = getNavActionsForQuery(lower);
@@ -245,29 +242,253 @@ function getAIResponse(input: string): { text: string; plans?: PlanCard[]; claim
     return { text: "Here are my top picks — click any card to apply instantly:", plans };
   }
 
-  const fallbackActions: NavAction[] = [
-    { label: "My policies", href: "/customer/policies", icon: "shield" },
-    { label: "Pay premium", href: "/customer/payments", icon: "pay" },
-    { label: "File a claim", href: "/customer/claims/new", icon: "claim" },
-    { label: "Start new application", href: "/customer/apply", icon: "apply" },
-  ];
-
-  // Smart fallback — try to be helpful
-  if (lower.includes("?")) {
-    return {
-      text: "That's a great question! While I search for the best answer, here are some things I can definitely help you with:\n\n• **\"Best term insurance\"** — AI-powered plan recommendations\n• **\"How much cover do I need\"** — personalized calculation\n• **\"Compare plans\"** — side-by-side comparison\n• **\"File a claim\"** — step-by-step guide\n• **\"My policies\"** — view your portfolio\n• **\"Tax benefits\"** — save money on taxes\n\nOr jump straight in:",
-      navActions: fallbackActions,
-    };
-  }
-
+  // Role-aware fallback. Each role has its own default text + navActions
+  // so a medical reviewer doesn't see "File a claim" suggestions and a
+  // customer doesn't see "Review queue" suggestions.
+  const defaults = getRoleDefaults(role);
   return {
-    text: "I'm **GlimmoraAI**, your intelligent insurance assistant. I can help you with:\n\n🛡️ **\"Best term insurance\"** — AI recommendations\n🏥 **\"Health insurance\"** — find the right plan\n📋 **\"File a claim\"** — step-by-step guide\n💰 **\"Premium payment\"** — dues & payment\n📊 **\"My policies\"** — view your portfolio\n🧮 **\"Tax benefits\"** — maximize savings\n\nOr jump straight in:",
-    navActions: fallbackActions,
+    text: defaults.fallbackText,
+    navActions: defaults.fallbackNavActions,
   };
 }
 
 function timestamp() {
   return new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+}
+
+/**
+ * Per-role defaults for the assistant: welcome message, suggested prompts
+ * shown above the input, and fallback nav actions surfaced when the AI
+ * can't fulfil a request. Each role's data reflects what THAT role can
+ * actually do on the platform — a medical reviewer never wants a "File a
+ * claim" button; a customer never wants a "Review queue" link.
+ */
+type RoleDefaults = {
+  welcomeText: string;
+  quickPrompts: string[];
+  fallbackNavActions: NavAction[];
+  fallbackText: string;
+};
+
+const ROLE_DEFAULTS: Record<string, RoleDefaults> = {
+  customer: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your personal insurance assistant.\n\nI can help you with:\n• Finding the **best insurance plans**\n• **Filing claims** & tracking status\n• **Premium payments** & tax benefits\n• **Comparing plans** & getting quotes\n• Any insurance question you have!\n\nJust type your question below 👇",
+    quickPrompts: [
+      "Suggest best plan for me",
+      "What's my latest application status?",
+      "How do I file a claim?",
+      "Compare term vs whole life",
+      "Tax benefits I qualify for",
+    ],
+    fallbackNavActions: [
+      { label: "My policies", href: "/customer/policies", icon: "shield" },
+      { label: "Pay premium", href: "/customer/payments", icon: "pay" },
+      { label: "File a claim", href: "/customer/claims/new", icon: "claim" },
+      { label: "Start new application", href: "/customer/apply", icon: "apply" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your insurance assistant. Try one of these:\n\n• **Best term insurance** — AI recommendations\n• **My policies** — your active coverage\n• **File a claim** — step-by-step\n• **Premium payment** — dues & next renewal\n\nOr jump straight in:",
+  },
+  agent: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your agent copilot.\n\nI can help you with:\n• **Your active proposals** & their status\n• **Customer book** insights\n• **Conversion analysis** & next-best-actions\n• Plan recommendations to pitch clients\n\nWhat do you want to look at first?",
+    quickPrompts: [
+      "Show my active proposals",
+      "Which clients need follow-up?",
+      "My conversion rate this month",
+      "Best plan to pitch a 35-yr-old",
+    ],
+    fallbackNavActions: [
+      { label: "My proposals", href: "/agent/proposals", icon: "file" },
+      { label: "My clients", href: "/agent/clients", icon: "user" },
+      { label: "New proposal", href: "/agent/proposals", icon: "apply" },
+      { label: "Partner exchange", href: "/agent/exchange", icon: "shield" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your agent copilot. Try:\n\n• **Show my proposals** — active pipeline\n• **My clients** — book overview\n• **Pitch a plan** — recommendations by profile\n\nOr jump straight in:",
+  },
+  ops: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your ops copilot.\n\nI can help you with:\n• **Your validation queue** & SLA breaches\n• **Missing-doc requests** to send\n• **Routing rules** to medical/UW\n• Quick lookups by application id\n\nWhat do you need?",
+    quickPrompts: [
+      "What's in my queue right now?",
+      "Show SLA breaches",
+      "Cases stuck without docs",
+      "How do I route to medical?",
+    ],
+    fallbackNavActions: [
+      { label: "Open queue", href: "/ops", icon: "file" },
+      { label: "SLA tracker", href: "/ops/sla", icon: "calendar" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your ops copilot. Try:\n\n• **Show my queue** — pending validation\n• **SLA breaches** — what's overdue\n• **Missing docs** — open requests\n\nOr jump straight in:",
+  },
+  medical: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your medical reviewer copilot.\n\nI can help you with:\n• **Cases pending medical review** in your queue\n• **High-risk profiles** flagged for attention\n• **Contradictions** in customer history\n• **Generating medical summaries** with AI\n\nWhat do you want to look at first?",
+    quickPrompts: [
+      "How many cases are pending medical review?",
+      "Show high-risk cases",
+      "List recent lab values out of range",
+      "What contradictions exist in this case?",
+    ],
+    fallbackNavActions: [
+      { label: "Review queue", href: "/medical/cases", icon: "file" },
+      { label: "Risk alerts", href: "/medical/cases?view=high_risk", icon: "user" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your medical copilot. Try:\n\n• **Cases pending medical review** — your queue\n• **High-risk cases** — what to prioritise\n• **Contradictions** — flagged history conflicts\n\nOr jump straight in:",
+  },
+  underwriter: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your underwriting copilot.\n\nI can help you with:\n• **Your case queue** — risk-banded\n• **Auto-approve candidates** vs senior-review\n• **Decline-recommended** cases & rationale\n• Decision tier suggestions on a specific case\n\nReady when you are.",
+    quickPrompts: [
+      "Which cases are auto-approve candidates?",
+      "Show high-risk cases needing senior review",
+      "What's the recommendation for case [APP-XXX]?",
+      "Decline-recommended this week?",
+    ],
+    fallbackNavActions: [
+      { label: "Case queue", href: "/underwriter/cases", icon: "file" },
+      { label: "Auto-approve view", href: "/underwriter/cases?view=auto_approve", icon: "shield" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your UW copilot. Try:\n\n• **Auto-approve candidates** — clean profiles\n• **High-risk cases** — senior review needed\n• **Recommendation for an APP-id** — full analysis\n\nOr jump straight in:",
+  },
+  manager: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your manager copilot.\n\nI can help you with:\n• **Workload overview** by reviewer\n• **SLA bottlenecks** & where cases are stuck\n• **Referred cases** awaiting your decision\n• Decision velocity & override stats\n\nWhat would you like to see?",
+    quickPrompts: [
+      "Show team workload",
+      "Where are SLA bottlenecks?",
+      "How many cases are referred to me?",
+      "Override rate this month",
+    ],
+    fallbackNavActions: [
+      { label: "Workload", href: "/manager/workload", icon: "user" },
+      { label: "Queue", href: "/manager/queue", icon: "file" },
+      { label: "Exceptions", href: "/manager/exceptions", icon: "shield" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your manager copilot. Try:\n\n• **Team workload** — load by reviewer\n• **SLA bottlenecks** — where it's slow\n• **Referred cases** — your decisions pending\n\nOr jump straight in:",
+  },
+  admin: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your admin copilot.\n\nI can help you with:\n• **User counts & recent activity**\n• **Audit log** lookups\n• **RBAC permission** queries\n• Suspended accounts & policy changes\n\nWhat do you need?",
+    quickPrompts: [
+      "How many users do we have?",
+      "Recent audit events",
+      "Suspended accounts list",
+      "Permissions for the underwriter role",
+    ],
+    fallbackNavActions: [
+      { label: "Users", href: "/admin/users", icon: "user" },
+      { label: "Permissions", href: "/admin/access", icon: "shield" },
+      { label: "Audit log", href: "/admin/audit", icon: "file" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your admin copilot. Try:\n\n• **User stats** — counts by role\n• **Audit events** — recent system changes\n• **RBAC** — permission lookups\n\nOr jump straight in:",
+  },
+  regulator: {
+    welcomeText:
+      "Hi! I'm **GlimmoraAI** — your compliance assistant.\n\nI can help you with:\n• **Decision metrics** — approve/reject rates\n• **Override frequency** by manager\n• **Audit trail** lookups for any case\n• Regulatory reports summaries\n\nReady to assist.",
+    quickPrompts: [
+      "Decision approval rate this quarter",
+      "Override frequency by manager",
+      "Audit trail for a specific case",
+      "Recent rejected applications",
+    ],
+    fallbackNavActions: [
+      { label: "Compliance access", href: "/regulator/access", icon: "shield" },
+    ],
+    fallbackText:
+      "I'm **GlimmoraAI**, your compliance assistant. Try:\n\n• **Decision metrics** — approval/rejection rates\n• **Override frequency** — manager overrides\n• **Audit trail** — full case history\n\nOr jump straight in:",
+  },
+};
+
+function getRoleDefaults(role: string): RoleDefaults {
+  return ROLE_DEFAULTS[role] ?? ROLE_DEFAULTS.customer;
+}
+
+function detectRoleFromPathname(pathname: string | null | undefined): string {
+  try {
+    const seg = pathname?.split("/").filter(Boolean)[0] ?? "customer";
+    if (["customer", "agent", "ops", "medical", "underwriter", "manager", "admin", "regulator"].includes(seg)) {
+      return seg;
+    }
+  } catch {}
+  return "customer";
+}
+
+/**
+ * For a given role and a case ID prefix (APP / CLM / POL), return the
+ * route this user should land on when they click the ID inside an AI reply.
+ * Falls back to a sensible default if the role doesn't have a dedicated
+ * detail page for that entity.
+ */
+function detailHrefFor(role: string, idType: "APP" | "CLM" | "POL", id: string): string {
+  if (idType === "APP") {
+    switch (role) {
+      case "customer":    return `/customer/applications/${id}`;
+      case "medical":     return `/medical/cases/${id}`;
+      case "underwriter": return `/underwriter/cases/${id}`;
+      case "manager":     return `/manager/queue`;
+      case "admin":       return `/admin/audit`;
+      case "regulator":   return `/regulator/access`;
+      case "ops":         return `/ops`;
+      case "agent":       return `/agent/proposals`;
+      default:            return `/customer/applications/${id}`;
+    }
+  }
+  if (idType === "CLM") {
+    switch (role) {
+      case "customer": return `/customer/claims/${id}`;
+      case "manager":
+      case "admin":
+      case "underwriter":
+      case "regulator": return `/dashboard/claims/${id}`;
+      default:          return `/customer/claims/${id}`;
+    }
+  }
+  // POL — only customers have a policies page right now
+  return `/customer/policies`;
+}
+
+/**
+ * Tokenise an AI message into renderable parts. We do two things in one pass:
+ *  1. Recognise **bold** spans.
+ *  2. Recognise case IDs (APP-XXXX, CLM-XXXX, POL-XXXX) and emit them as
+ *     clickable links scoped to the caller's role.
+ */
+type AiToken =
+  | { kind: "text"; value: string }
+  | { kind: "bold"; value: string }
+  | { kind: "link"; idType: "APP" | "CLM" | "POL"; id: string; label: string };
+
+function tokenizeAiText(text: string): AiToken[] {
+  const pattern = /\*\*([\s\S]+?)\*\*|\b(APP|CLM|POL)-([A-Z0-9-]+)\b/g;
+  const tokens: AiToken[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      tokens.push({ kind: "text", value: text.slice(lastIndex, match.index) });
+    }
+    if (match[1] !== undefined) {
+      tokens.push({ kind: "bold", value: match[1] });
+    } else if (match[2] && match[3]) {
+      const idType = match[2] as "APP" | "CLM" | "POL";
+      const id = `${idType}-${match[3]}`;
+      tokens.push({ kind: "link", idType, id, label: id });
+    }
+    lastIndex = pattern.lastIndex;
+  }
+  if (lastIndex < text.length) {
+    tokens.push({ kind: "text", value: text.slice(lastIndex) });
+  }
+  return tokens;
 }
 
 function stripMarkdownForSpeech(s: string): string {
@@ -285,6 +506,8 @@ function stripMarkdownForSpeech(s: string): string {
 
 export default function AIChat() {
   const pathname = usePathname();
+  const currentRole = detectRoleFromPathname(pathname);
+  const roleDefaults = getRoleDefaults(currentRole);
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [input, setInput] = useState("");
@@ -292,8 +515,9 @@ export default function AIChat() {
     {
       id: "welcome",
       role: "ai",
-      text: "Hi! I'm **GlimmoraAI** — your personal insurance assistant powered by AI.\n\nI can help you with:\n• Finding the **best insurance plans**\n• **Filing claims** & tracking status\n• **Premium payments** & tax benefits\n• **Comparing plans** & getting quotes\n• Any insurance question you have!\n\nJust type your question below 👇",
+      text: roleDefaults.welcomeText,
       time: timestamp(),
+      navActions: roleDefaults.fallbackNavActions,
     },
   ]);
   const [listening, setListening] = useState(false);
@@ -312,9 +536,33 @@ export default function AIChat() {
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   useEffect(() => {
     autoSpeakRef.current = autoSpeak;
-    if (!autoSpeak && typeof window !== "undefined" && window.speechSynthesis) {
+    if (typeof window === "undefined" || !window.speechSynthesis) return;
+
+    if (!autoSpeak) {
+      // User turned voice off — stop any in-progress speech.
       window.speechSynthesis.cancel();
       setSpeakingId(null);
+      return;
+    }
+
+    // User just turned voice ON. Speak a short confirmation immediately.
+    // This serves two purposes:
+    //   1. Confirms to the user that audio is reaching their device (loudest
+    //      complaint is "I toggled it on but heard nothing").
+    //   2. Counts as a direct user-gesture invocation of speak(), which some
+    //      browsers require to "unlock" subsequent speech (Chrome's autoplay
+    //      policy treats the bare `synth.speak()` from inside an async
+    //      stream completion as not-user-initiated and may silently mute it).
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance("Voice enabled");
+      u.lang = "en-US";
+      u.volume = 1;
+      u.rate = 1;
+      window.speechSynthesis.speak(u);
+    } catch {
+      // Speech synthesis can throw if disabled at OS level; the proper UI
+      // error surfaces from the next real speakMessage() call.
     }
   }, [autoSpeak]);
 
@@ -445,54 +693,71 @@ export default function AIChat() {
       return;
     }
     const clean = stripMarkdownForSpeech(text);
-    if (!clean) return;
+    if (!clean) {
+      setVoiceError("Nothing to read aloud.");
+      return;
+    }
 
     const synth = window.speechSynthesis;
+
+    // Stop any current speech and clear the resume-keepalive timer.
     synth.cancel();
     if (resumeTimerRef.current) {
       clearInterval(resumeTimerRef.current);
       resumeTimerRef.current = null;
     }
 
-    const doSpeak = () => {
-      const u = new SpeechSynthesisUtterance(clean);
-      const voice = pickVoice();
-      if (voice) {
-        u.voice = voice;
-        u.lang = voice.lang || "en-US";
-      } else {
-        u.lang = "en-US";
-      }
-      u.rate = 1;
-      u.pitch = 1;
-      u.volume = 1;
-      u.onstart = () => setSpeakingId(id);
-      u.onend = () => {
-        setSpeakingId((curr) => (curr === id ? null : curr));
-        utteranceRef.current = null;
-        if (resumeTimerRef.current) {
-          clearInterval(resumeTimerRef.current);
-          resumeTimerRef.current = null;
-        }
-      };
-      u.onerror = (e) => {
-        setSpeakingId((curr) => (curr === id ? null : curr));
-        utteranceRef.current = null;
-        if (resumeTimerRef.current) {
-          clearInterval(resumeTimerRef.current);
-          resumeTimerRef.current = null;
-        }
-        const err = (e as SpeechSynthesisErrorEvent).error;
-        if (err && err !== "canceled" && err !== "interrupted") {
-          setVoiceError(`Voice playback failed: ${err}`);
-        }
-      };
-      // Keep a live reference so Chrome doesn't garbage-collect the utterance
-      utteranceRef.current = u;
-      setSpeakingId(id);
-      synth.speak(u);
+    // Build the utterance immediately. We attach a voice if we have one but
+    // never block on voice loading — the browser's default voice is the most
+    // reliable path. Trying to wait for "voiceschanged" introduces races on
+    // Chrome where speak() ends up muted.
+    const u = new SpeechSynthesisUtterance(clean);
+    const voice = pickVoice();
+    if (voice) u.voice = voice;
+    u.lang = voice?.lang || "en-US";
+    u.rate = 1;
+    u.pitch = 1;
+    u.volume = 1;
 
-      // Work around Chrome's ~15 s auto-pause bug: ping resume() periodically
+    u.onstart = () => setSpeakingId(id);
+    u.onend = () => {
+      setSpeakingId((curr) => (curr === id ? null : curr));
+      utteranceRef.current = null;
+      if (resumeTimerRef.current) {
+        clearInterval(resumeTimerRef.current);
+        resumeTimerRef.current = null;
+      }
+    };
+    u.onerror = (e) => {
+      setSpeakingId((curr) => (curr === id ? null : curr));
+      utteranceRef.current = null;
+      if (resumeTimerRef.current) {
+        clearInterval(resumeTimerRef.current);
+        resumeTimerRef.current = null;
+      }
+      const err = (e as SpeechSynthesisErrorEvent).error;
+      // "canceled" / "interrupted" fire on every cancel() call — not a real
+      // failure, so don't surface them to the user.
+      if (err && err !== "canceled" && err !== "interrupted") {
+        setVoiceError(`Voice playback: ${err}. Check that your browser tab isn't muted.`);
+      }
+    };
+
+    // Hold a live reference so Chrome doesn't GC the utterance mid-speech.
+    utteranceRef.current = u;
+
+    // Chrome needs a beat after cancel() before speak() actually runs. 200ms
+    // is the smallest delay that's consistently reliable across versions.
+    window.setTimeout(() => {
+      try {
+        synth.speak(u);
+      } catch (err) {
+        setVoiceError(`Voice failed to start: ${(err as Error).message}`);
+        return;
+      }
+
+      // Chrome pauses speech after ~15 s. Ping resume() every 4 s to keep
+      // going. The interval clears itself once speaking ends.
       resumeTimerRef.current = setInterval(() => {
         if (!synth.speaking) {
           if (resumeTimerRef.current) {
@@ -503,34 +768,7 @@ export default function AIChat() {
         }
         if (synth.paused) synth.resume();
       }, 4000);
-    };
-
-    // If voices haven't loaded yet, wait briefly for voiceschanged before speaking
-    if (!voicesRef.current.length) {
-      const preload = synth.getVoices();
-      if (preload.length) {
-        voicesRef.current = preload;
-        // Small delay avoids Chrome queue race after cancel()
-        setTimeout(doSpeak, 60);
-      } else {
-        const handler = () => {
-          voicesRef.current = synth.getVoices();
-          synth.removeEventListener?.("voiceschanged", handler);
-          setTimeout(doSpeak, 60);
-        };
-        synth.addEventListener?.("voiceschanged", handler);
-        // Fallback in case the event never fires
-        setTimeout(() => {
-          if (!utteranceRef.current) {
-            voicesRef.current = synth.getVoices();
-            doSpeak();
-          }
-        }, 500);
-      }
-      return;
-    }
-
-    setTimeout(doSpeak, 60);
+    }, 200);
   };
 
   const stopSpeaking = () => {
@@ -578,7 +816,7 @@ export default function AIChat() {
 
     // Always compute the rule-based response too — its plans/claimableApps
     // attach to the live-streamed Claude reply so cards still appear.
-    const ruleBased = getAIResponse(text);
+    const ruleBased = getAIResponse(text, currentRole);
 
     // Build conversation history for Claude (exclude typing + welcome)
     const history = messages
@@ -586,29 +824,33 @@ export default function AIChat() {
       .map((m) => ({ role: m.role === "ai" ? "assistant" : "user", content: m.text }));
     history.push({ role: "user", content: text });
 
-    let role = "customer";
+    const role = currentRole;
+
+    // The unified /api/ai/assistant endpoint pulls live data per role from
+    // Postgres on the backend, so the client-built caseContext is no longer
+    // needed. We still pass userEmail (when known) so the backend can scope
+    // "your" data correctly under demo mode without a JWT.
+    let userEmail: string | undefined;
     try {
-      const seg = pathname?.split("/").filter(Boolean)[0] ?? "customer";
-      if (["customer","agent","ops","medical","underwriter","manager","admin","regulator","bank","hospital"].includes(seg)) {
-        role = seg;
+      if (typeof window !== "undefined") {
+        const raw = window.localStorage.getItem("auth.user");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.email) userEmail = parsed.email;
+        }
       }
     } catch {}
 
-    let caseContext = "";
-    try {
-      caseContext = buildCaseContext({
-        role,
-        applications: getAllApps(),
-        claims: getAllClaims(),
-        plans: getAllPlansSync(),
-      });
-    } catch {}
+    const accessToken = typeof window !== "undefined" ? window.localStorage.getItem("auth.accessToken") : null;
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
 
     try {
-      const res = await fetch("/api/ai/chat", {
+      const res = await fetch("/api/ai/assistant", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history, caseContext, role }),
+        headers,
+        credentials: "include",
+        body: JSON.stringify({ messages: history, role, userEmail }),
       });
 
       if (!res.ok || !res.body) throw new Error("ai api error");
@@ -667,15 +909,10 @@ export default function AIChat() {
     }
   };
 
-  const quickActions = [
-    "Suggest best plan",
-    "Check my coverage",
-    "Start a claim",
-    "I want to claim my insurance",
-    "Best term insurance",
-    "Health insurance",
-    "Tax benefits",
-  ];
+  // Quick-prompt chips below the input — sourced from per-role defaults so a
+  // medical reviewer doesn't see "Tax benefits" and a customer doesn't see
+  // "Cases pending medical review".
+  const quickActions = roleDefaults.quickPrompts;
 
   return (
     <>
@@ -788,13 +1025,47 @@ export default function AIChat() {
                   ) : (
                     <>
                       <p className={`text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "text-white" : "text-slate-300"}`}>
-                        {msg.text.split("**").map((part, i) =>
-                          i % 2 === 1 ? (
-                            <strong key={i} className="text-white font-semibold">{part}</strong>
-                          ) : (
-                            <span key={i}>{part}</span>
-                          )
-                        )}
+                        {(() => {
+                          if (msg.role === "user") {
+                            // User messages — keep simple bold-only rendering.
+                            return msg.text.split("**").map((part, i) =>
+                              i % 2 === 1 ? (
+                                <strong key={i} className="text-white font-semibold">{part}</strong>
+                              ) : (
+                                <span key={i}>{part}</span>
+                              )
+                            );
+                          }
+                          // AI messages — tokenise so case IDs become role-scoped
+                          // links the user can click to jump straight to detail.
+                          const role = (() => {
+                            try {
+                              const seg = pathname?.split("/").filter(Boolean)[0] ?? "customer";
+                              if (["customer", "agent", "ops", "medical", "underwriter", "manager", "admin", "regulator"].includes(seg)) {
+                                return seg;
+                              }
+                            } catch {}
+                            return "customer";
+                          })();
+                          return tokenizeAiText(msg.text).map((tok, i) => {
+                            if (tok.kind === "bold") {
+                              return <strong key={i} className="text-white font-semibold">{tok.value}</strong>;
+                            }
+                            if (tok.kind === "link") {
+                              return (
+                                <Link
+                                  key={i}
+                                  href={detailHrefFor(role, tok.idType, tok.id)}
+                                  onClick={() => setOpen(false)}
+                                  className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded-md bg-[#C4956A]/15 border border-[#C4956A]/30 text-[#D4A574] hover:bg-[#C4956A]/25 hover:text-white font-mono text-[11px] transition-all"
+                                >
+                                  {tok.label}
+                                </Link>
+                              );
+                            }
+                            return <span key={i}>{tok.value}</span>;
+                          });
+                        })()}
                       </p>
                       {msg.claimableApps && msg.claimableApps.length > 0 && (
                         <div className="mt-3 space-y-2">

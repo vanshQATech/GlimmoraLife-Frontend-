@@ -213,12 +213,12 @@ function FileClaimInner() {
     setDocs((d) => [...d, ...added]);
   }
 
-  function submit() {
+  async function submit() {
     setSubmitting(true);
     const cleanedBills = billRows
       .map((r) => ({ description: r.description.trim(), amount: parseInt(r.amount) || 0 }))
       .filter((r) => r.description && r.amount > 0);
-    const claim = createClaim({
+    const claim = await createClaim({
       policyId,
       policyName: policy.name,
       type: claimType,

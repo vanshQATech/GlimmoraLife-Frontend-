@@ -35,7 +35,7 @@ export class AiController {
     description: 'Body: { messages, role?, userEmail? }. The backend fetches the live data for the caller\'s role from Postgres and injects it into the system prompt. READ-ONLY: never mutates state.',
   })
   async assistant(@Body() dto: AssistantDto, @Req() req: Request, @Res() res: Response) {
-    // The JwtAuthGuard sets req.user when a valid Bearer token is present.
+    // JwtAuthGuard sets req.user when a valid Bearer token is present.
     // In demo mode, requests without a token go through anonymously and we
     // fall back to dto.userEmail to identify the caller.
     const user = (req as Request & { user?: { id?: string } }).user;
@@ -56,28 +56,48 @@ export class AiController {
   // ---- helper ----
 
   private async streamToResponse(res: Response, source: () => AsyncIterable<string>) {
+    // Pull the first chunk BEFORE flushing headers — that way if the source
+    // throws (e.g. ServiceUnavailable when ANTHROPIC_API_KEY is missing) we
+    // can still respond with the correct status code.
+    let iter: AsyncIterator<string>;
+    try {
+      iter = source()[Symbol.asyncIterator]();
+    } catch (err) {
+      const e = err as Error & { status?: number };
+      res.status(e.status ?? 500).json({ error: e.message });
+      return;
+    }
+
+    let first: IteratorResult<string>;
+    try {
+      first = await iter.next();
+    } catch (err) {
+      const e = err as Error & { status?: number };
+      this.logger.error(`AI stream failed before first byte: ${e.message}`);
+      res.status(e.status ?? 500).json({ error: e.message });
+      return;
+    }
+
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
     res.setHeader('X-Accel-Buffering', 'no'); // nginx: don't buffer
     res.flushHeaders?.();
 
     try {
-      for await (const chunk of source()) {
-        if (chunk) res.write(chunk);
+      if (!first.done && first.value) res.write(first.value);
+      while (true) {
+        const next = await iter.next();
+        if (next.done) break;
+        if (next.value) res.write(next.value);
       }
       res.end();
     } catch (err) {
-      const e = err as Error & { status?: number };
-      this.logger.error(`AI stream failed: ${e.message}`);
-      if (!res.headersSent) {
-        res.status(e.status ?? 500).json({ error: e.message });
-      } else {
-        // Headers already flushed — append a sentinel so the frontend sees something.
-        try {
-          res.write(`\n\n[error: ${e.message}]`);
-        } finally {
-          res.end();
-        }
+      const e = err as Error;
+      this.logger.error(`AI stream failed mid-stream: ${e.message}`);
+      try {
+        res.write(`\n\n[error: ${e.message}]`);
+      } finally {
+        res.end();
       }
     }
   }

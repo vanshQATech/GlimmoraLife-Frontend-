@@ -40,9 +40,9 @@ export default function ClaimReviewPage({ params }: { params: Promise<{ id: stri
     );
   }
 
-  function act(status: "Approved" | "Rejected" | "Need Info") {
+  async function act(status: "Approved" | "Rejected" | "Need Info") {
     const amt = amountApproved ? parseInt(amountApproved) : undefined;
-    decideClaim(claim!.id, status, comment, amt);
+    await decideClaim(claim!.id, status, comment, amt);
     setSaved(status);
     setComment("");
     setAmountApproved("");

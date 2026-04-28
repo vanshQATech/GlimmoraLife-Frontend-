@@ -47,43 +47,44 @@ export class ApplicationsService {
       weight: dto.medical.weight,
     });
     const customerId = actor?.id && !actor.isDemo ? actor.id : null;
-    const created = await this.prisma.$transaction(async tx => {
-      const app = await tx.application.create({
-        data: {
-          id,
-          customerId,
-          customerData: dto.customer as unknown as Prisma.InputJsonValue,
-          medicalData: dto.medical as unknown as Prisma.InputJsonValue,
-          professionalData: dto.professional as unknown as Prisma.InputJsonValue ?? Prisma.JsonNull,
-          nomineeData: dto.nominee as unknown as Prisma.InputJsonValue ?? Prisma.JsonNull,
-          planSnapshot: dto.plan as unknown as Prisma.InputJsonValue,
-          riskScore,
-          history: [{ at: Date.now(), text: 'Application submitted' }] as unknown as Prisma.InputJsonValue,
-          documents: dto.documents.length
-            ? {
-                create: dto.documents.map(d => ({
-                  name: d.name,
-                  size: d.size,
-                  dataUrl: d.dataUrl,
-                  uploadedAt: d.uploadedAt ? new Date(d.uploadedAt) : new Date(),
-                })),
-              }
-            : undefined,
-          stageHistory: {
-            create: [{ stage: 'submitted', byName: actor?.fullName ?? 'Customer', note: 'Submitted' }],
-          },
+    // Single nested-create avoids interactive transactions (which time out on
+    // Neon cold-starts via the pooler). Completeness is computed in JS after
+    // the row exists and updated in a second call — atomicity here is
+    // unimportant since a fresh insert with completeness=0 is recoverable.
+    const app = await this.prisma.application.create({
+      data: {
+        id,
+        customerId,
+        customerData: dto.customer as unknown as Prisma.InputJsonValue,
+        medicalData: dto.medical as unknown as Prisma.InputJsonValue,
+        professionalData: (dto.professional as unknown as Prisma.InputJsonValue) ?? Prisma.JsonNull,
+        nomineeData: (dto.nominee as unknown as Prisma.InputJsonValue) ?? Prisma.JsonNull,
+        planSnapshot: dto.plan as unknown as Prisma.InputJsonValue,
+        riskScore,
+        history: [{ at: Date.now(), text: 'Application submitted' }] as unknown as Prisma.InputJsonValue,
+        documents: dto.documents.length
+          ? {
+              create: dto.documents.map(d => ({
+                name: d.name,
+                size: d.size,
+                dataUrl: d.dataUrl,
+                uploadedAt: d.uploadedAt ? new Date(d.uploadedAt) : new Date(),
+              })),
+            }
+          : undefined,
+        stageHistory: {
+          create: [{ stage: 'submitted', byName: actor?.fullName ?? 'Customer', note: 'Submitted' }],
         },
-        include: APPLICATION_INCLUDE,
-      });
-      const completeness = computeCompleteness(app);
-      const updated = await tx.application.update({
-        where: { id: app.id },
-        data: { completeness },
-        include: APPLICATION_INCLUDE,
-      });
-      return updated;
+      },
+      include: APPLICATION_INCLUDE,
     });
-    return serializeApplication(created);
+    const completeness = computeCompleteness(app);
+    const updated = await this.prisma.application.update({
+      where: { id: app.id },
+      data: { completeness },
+      include: APPLICATION_INCLUDE,
+    });
+    return serializeApplication(updated);
   }
 
   // -------- patch (action dispatcher) --------
@@ -199,29 +200,28 @@ export class ApplicationsService {
 
   private async addDocuments(existing: any, dto: PatchApplicationDto) {
     if (!dto.documents?.length) throw new BadRequestException('documents are required');
-    const updated = await this.prisma.$transaction(async tx => {
-      await tx.applicationDocument.createMany({
-        data: dto.documents!.map(d => ({
-          applicationId: existing.id,
-          name: d.name,
-          size: d.size,
-          dataUrl: d.dataUrl,
-          uploadedAt: d.uploadedAt ? new Date(d.uploadedAt) : new Date(),
-        })),
-      });
-      // If the case was waiting on docs, flip back to Pending so reviewers see it again.
-      let nextStatus = existing.status;
-      if (existing.status === 'Need_Info') nextStatus = 'Pending';
-
-      const reloaded = await tx.application.findUnique({
-        where: { id: existing.id }, include: APPLICATION_INCLUDE,
-      });
-      const completeness = computeCompleteness(reloaded!);
-      return tx.application.update({
-        where: { id: existing.id },
-        data: { status: nextStatus, completeness },
-        include: APPLICATION_INCLUDE,
-      });
+    // Sequential queries (no $transaction) — Neon's pooler closes interactive
+    // transactions whose total wall-clock time exceeds the 5s default. Lost
+    // atomicity here is acceptable: docs persist, status/completeness are
+    // recoverable from a re-read.
+    await this.prisma.applicationDocument.createMany({
+      data: dto.documents!.map(d => ({
+        applicationId: existing.id,
+        name: d.name,
+        size: d.size,
+        dataUrl: d.dataUrl,
+        uploadedAt: d.uploadedAt ? new Date(d.uploadedAt) : new Date(),
+      })),
+    });
+    const nextStatus = existing.status === 'Need_Info' ? 'Pending' : existing.status;
+    const reloaded = await this.prisma.application.findUnique({
+      where: { id: existing.id }, include: APPLICATION_INCLUDE,
+    });
+    const completeness = computeCompleteness(reloaded!);
+    const updated = await this.prisma.application.update({
+      where: { id: existing.id },
+      data: { status: nextStatus, completeness },
+      include: APPLICATION_INCLUDE,
     });
     return serializeApplication(updated);
   }
@@ -254,32 +254,30 @@ export class ApplicationsService {
     if (!dto.label || !dto.requestedBy) {
       throw new BadRequestException('label and requestedBy are required');
     }
-    const updated = await this.prisma.$transaction(async tx => {
-      await tx.missingDocRequest.create({
-        data: {
-          applicationId: existing.id,
-          label: dto.label!,
-          requestedByRole: dto.requestedBy as Role,
-          requestedByName: dto.requestedByName,
-          reason: dto.reason,
-        },
-      });
-      const reloaded = await tx.application.findUnique({
-        where: { id: existing.id }, include: APPLICATION_INCLUDE,
-      });
-      const completeness = computeCompleteness(reloaded!);
-      return tx.application.update({
-        where: { id: existing.id },
-        data: {
-          status: 'Need_Info',
-          completeness,
-          history: [
-            ...(existing.history as any[]),
-            { at: Date.now(), text: `Document requested: ${dto.label}` },
-          ] as unknown as Prisma.InputJsonValue,
-        },
-        include: APPLICATION_INCLUDE,
-      });
+    await this.prisma.missingDocRequest.create({
+      data: {
+        applicationId: existing.id,
+        label: dto.label!,
+        requestedByRole: dto.requestedBy as Role,
+        requestedByName: dto.requestedByName,
+        reason: dto.reason,
+      },
+    });
+    const reloaded = await this.prisma.application.findUnique({
+      where: { id: existing.id }, include: APPLICATION_INCLUDE,
+    });
+    const completeness = computeCompleteness(reloaded!);
+    const updated = await this.prisma.application.update({
+      where: { id: existing.id },
+      data: {
+        status: 'Need_Info',
+        completeness,
+        history: [
+          ...(existing.history as any[]),
+          { at: Date.now(), text: `Document requested: ${dto.label}` },
+        ] as unknown as Prisma.InputJsonValue,
+      },
+      include: APPLICATION_INCLUDE,
     });
     return serializeApplication(updated);
   }
@@ -290,20 +288,18 @@ export class ApplicationsService {
       where: { id: dto.reqId, applicationId: existing.id },
     });
     if (!req) throw new NotFoundException('missing-doc request not found');
-    const updated = await this.prisma.$transaction(async tx => {
-      await tx.missingDocRequest.update({
-        where: { id: req.id },
-        data: { resolvedAt: new Date() },
-      });
-      const reloaded = await tx.application.findUnique({
-        where: { id: existing.id }, include: APPLICATION_INCLUDE,
-      });
-      const completeness = computeCompleteness(reloaded!);
-      return tx.application.update({
-        where: { id: existing.id },
-        data: { completeness },
-        include: APPLICATION_INCLUDE,
-      });
+    await this.prisma.missingDocRequest.update({
+      where: { id: req.id },
+      data: { resolvedAt: new Date() },
+    });
+    const reloaded = await this.prisma.application.findUnique({
+      where: { id: existing.id }, include: APPLICATION_INCLUDE,
+    });
+    const completeness = computeCompleteness(reloaded!);
+    const updated = await this.prisma.application.update({
+      where: { id: existing.id },
+      data: { completeness },
+      include: APPLICATION_INCLUDE,
     });
     return serializeApplication(updated);
   }

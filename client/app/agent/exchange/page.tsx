@@ -186,7 +186,7 @@ export default function PartnerExchangePage() {
           at: stamp,
           endpoint: ep.name,
           direction: ep.direction,
-          ok: true,
+          ok: true, // status is always 'live' or 'degraded' here; never 'down'
           message: `Test call ${ep.method} ${ep.path} → ${newLatency}ms`,
         },
         ...prev,
