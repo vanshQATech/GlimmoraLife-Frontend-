@@ -22,29 +22,44 @@
   --text-muted: #64748b;
   --sidebar-bg: rgba(10, 15, 30, 0.95);
   --header-bg: rgba(10, 15, 30, 0.8);
+
+  /* Enterprise brand tokens — interaction accent (blue) + brand mark (gold) */
+  --brand-primary: #2563eb;
+  --brand-primary-hover: #1d4ed8;
+  --brand-primary-soft: rgba(37, 99, 235, 0.16);
+  --brand-mark: #C4956A;
 }
 
 /* ── LIGHT MODE ── */
 [data-theme="light"] {
-  --background: #f8fafc;
+  --background: #f6f8fb;
   --foreground: #0f172a;
-  --accent: #0891b2;
+  --accent: #2563eb;
   --accent-2: #7c3aed;
   --accent-3: #059669;
   --surface: #ffffff;
   --surface-2: #f1f5f9;
-  --border: #e2e8f0;
+  --border: #e5e9f2;
   --muted: #64748b;
-  --card-bg: rgba(255, 255, 255, 0.8);
-  --card-border: rgba(226, 232, 240, 0.8);
-  --input-bg: rgba(0, 0, 0, 0.03);
-  --input-border: rgba(0, 0, 0, 0.1);
-  --hover-bg: rgba(0, 0, 0, 0.02);
+  --card-bg: rgba(255, 255, 255, 0.96);
+  --card-border: rgba(226, 232, 240, 0.9);
+  --input-bg: #ffffff;
+  --input-border: #e2e8f0;
+  --hover-bg: rgba(15, 23, 42, 0.03);
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #94a3b8;
-  --sidebar-bg: rgba(255, 255, 255, 0.95);
-  --header-bg: rgba(255, 255, 255, 0.85);
+  --sidebar-bg: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.92);
+
+  /* Enterprise brand tokens — primary blue, brand mark gold, calmer body bg */
+  --brand-primary: #1d4ed8;
+  --brand-primary-hover: #1e40af;
+  --brand-primary-soft: #eff4ff;
+  --brand-mark: #C4956A;
+  --enterprise-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --enterprise-shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.05);
+  --enterprise-shadow-lg: 0 1px 3px rgba(15, 23, 42, 0.05), 0 12px 32px rgba(15, 23, 42, 0.07);
 }
 
 @theme inline {
@@ -83,6 +98,56 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  letter-spacing: -0.005em;
+  /* Stop iOS auto-resizing text on rotate */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Allow scrolling past the iOS notch/home-indicator areas */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  /* Disable the grey tap-highlight box on iOS */
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-theme="light"] body {
+  /* Subtle radial wash so the dashboard doesn't feel flat */
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(37, 99, 235, 0.04), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(99, 102, 241, 0.03), transparent 60%),
+    var(--background);
+}
+
+/* Tighter heading rhythm for an enterprise feel */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3 {
+  letter-spacing: -0.018em;
+}
+
+/* iOS Safari: stop the page from zooming when the user focuses an input.
+   Inputs need a font-size of at least 16px to suppress auto-zoom. */
+input,
+select,
+textarea {
+  font-size: max(16px, 1rem);
+}
+
+/* Replace 100vh with the dynamic viewport height where supported.
+   On iOS Safari, 100vh is the page height *with* the address bar — using
+   100dvh keeps content from being cut off when the bar collapses. */
+@supports (height: 100dvh) {
+  .min-h-screen { min-height: 100dvh; }
+  .h-screen     { height: 100dvh; }
+}
+
+/* Note: we deliberately do NOT set `overflow-x: hidden` on html/body.
+   When `overflow-x` is set on either axis, the browser implicitly turns
+   the element into a scroll container, which breaks `position: sticky`
+   for any descendant (sidebar, header). If a specific page has horizontal
+   overflow, fix it locally with `min-w-0` on flex children. */
+html, body {
+  /* overflow-x intentionally left unset */
 }
 
 /* Animated gradient background for login */
@@ -273,12 +338,147 @@ body {
 }
 
 [data-theme="light"] .sidebar-link:hover {
-  background: rgba(0, 0, 0, 0.03) !important;
+  background: rgba(15, 23, 42, 0.04) !important;
 }
 
 [data-theme="light"] .sidebar-link.active {
-  background: rgba(196, 149, 106, 0.08) !important;
-  color: #8B6247 !important;
+  background: var(--brand-primary-soft) !important;
+  color: var(--brand-primary-hover) !important;
+}
+
+/* Enterprise sidebar — used by RoleLayout (light shell) */
+[data-theme="light"] .ent-sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.625rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+[data-theme="light"] .ent-sidebar-link:hover {
+  background: rgba(15, 23, 42, 0.04);
+  color: #0f172a;
+}
+[data-theme="light"] .ent-sidebar-link.is-active {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary-hover);
+  font-weight: 600;
+}
+[data-theme="light"] .ent-sidebar-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: var(--brand-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Enterprise card — softer borders, layered shadow */
+[data-theme="light"] .ent-card {
+  background: #ffffff;
+  border: 1px solid #eef1f6;
+  border-radius: 14px;
+  box-shadow: var(--enterprise-shadow-sm);
+}
+[data-theme="light"] .ent-card-elevated {
+  background: #ffffff;
+  border: 1px solid #eef1f6;
+  border-radius: 16px;
+  box-shadow: var(--enterprise-shadow-md);
+}
+
+/* Enterprise primary button (blue) */
+.ent-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 1px 2px rgba(29, 78, 216, 0.3);
+  transition: filter 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.ent-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 4px 12px rgba(29, 78, 216, 0.32);
+}
+.ent-btn-primary:active { transform: translateY(0.5px); }
+
+.ent-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ent-btn-secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+/* Enterprise table */
+[data-theme="light"] .ent-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+[data-theme="light"] .ent-table thead th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: #64748b;
+  text-align: left;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #eef1f6;
+}
+[data-theme="light"] .ent-table tbody td {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: #0f172a;
+  border-bottom: 1px solid #f1f5f9;
+}
+[data-theme="light"] .ent-table tbody tr:last-child td { border-bottom: none; }
+[data-theme="light"] .ent-table tbody tr:hover td { background: #fafbff; }
+
+/* Status badge */
+.ent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ent-badge-blue { background: #eff4ff; color: #1d4ed8; }
+.ent-badge-green { background: #ecfdf5; color: #047857; }
+.ent-badge-amber { background: #fffbeb; color: #b45309; }
+.ent-badge-red { background: #fef2f2; color: #b91c1c; }
+.ent-badge-slate { background: #f1f5f9; color: #334155; }
+
+/* Section heading helper */
+.ent-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
 }
 
 /* ── Header ── */
@@ -303,18 +503,27 @@ body {
 }
 
 [data-theme="light"] input:focus,
-[data-theme="light"] select:focus {
-  border-color: rgba(196, 149, 106, 0.5) !important;
-  box-shadow: 0 0 0 2px rgba(196, 149, 106, 0.1) !important;
+[data-theme="light"] select:focus,
+[data-theme="light"] textarea:focus {
+  border-color: rgba(37, 99, 235, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+  outline: none !important;
 }
 
 /* ── Tables ── */
+[data-theme="light"] .data-table tr {
+  transition: background-color 0.12s ease;
+}
 [data-theme="light"] .data-table tr:hover {
-  background-color: rgba(0, 0, 0, 0.015) !important;
+  background-color: #fafbff !important;
 }
 
 [data-theme="light"] .data-table th {
   color: #64748b !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 600 !important;
 }
 
 /* ── Stat cards ── */

@@ -4,10 +4,10 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 
 const softShadow =
-  "shadow-[0_1px_2px_rgba(15,23,42,0.04),0_6px_20px_rgba(15,23,42,0.05)]";
+  "shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_14px_rgba(15,23,42,0.04)]";
 
-export const cardCls = `bg-white rounded-3xl ring-1 ring-slate-100 ${softShadow}`;
-export const innerCardCls = `bg-white rounded-2xl ring-1 ring-slate-100 ${softShadow}`;
+export const cardCls = `bg-white rounded-2xl ring-1 ring-slate-200/70 ${softShadow}`;
+export const innerCardCls = `bg-white rounded-xl ring-1 ring-slate-200/70 ${softShadow}`;
 
 export function SectionCard({
   children,
@@ -23,8 +23,8 @@ export function SectionCard({
   return (
     <div className={`${cardCls} p-6 ${className}`}>
       {(title || action) && (
-        <div className="flex items-center justify-between mb-5">
-          {title && <h3 className="text-lg font-bold text-slate-900">{title}</h3>}
+        <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100">
+          {title && <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight">{title}</h3>}
           {action}
         </div>
       )}
@@ -99,21 +99,21 @@ export function DashedTile({ label, href }: { label: string; href?: string }) {
 
 export function StatusPill({ tone, children }: { tone: "ok" | "warn" | "err" | "info" | "neutral"; children: React.ReactNode }) {
   const map = {
-    ok: "bg-emerald-50 text-emerald-700",
-    warn: "bg-amber-50 text-amber-700",
-    err: "bg-red-50 text-red-700",
-    info: "bg-sky-50 text-sky-700",
-    neutral: "bg-slate-100 text-slate-700",
+    ok: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100",
+    warn: "bg-amber-50 text-amber-700 ring-1 ring-amber-100",
+    err: "bg-red-50 text-red-700 ring-1 ring-red-100",
+    info: "bg-blue-50 text-blue-700 ring-1 ring-blue-100",
+    neutral: "bg-slate-50 text-slate-700 ring-1 ring-slate-200",
   };
-  return <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${map[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold ${map[tone]}`}>{children}</span>;
 }
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: React.ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 mb-6">
+    <div className="flex items-start justify-between gap-4 mb-7 pb-5 border-b border-slate-200/70">
       <div>
-        <h1 className="text-3xl font-black text-slate-900 tracking-tight">{title}</h1>
-        {subtitle && <p className="text-sm text-slate-500 mt-1">{subtitle}</p>}
+        <h1 className="text-[26px] font-bold text-slate-900 tracking-tight leading-tight">{title}</h1>
+        {subtitle && <p className="text-[13px] text-slate-500 mt-1.5">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -131,7 +131,7 @@ export function PrimaryButton({
   href?: string;
   type?: "button" | "submit";
 }) {
-  const cls = `inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] shadow-sm shadow-[#C4956A]/25 hover:shadow-md hover:shadow-[#C4956A]/30 transition-shadow`;
+  const cls = `inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-gradient-to-b from-blue-600 to-blue-700 shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_1px_2px_rgba(29,78,216,0.3)] hover:from-blue-500 hover:to-blue-700 hover:shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_4px_12px_rgba(29,78,216,0.32)] transition-all`;
   if (href) return <Link href={href} className={cls}>{children}</Link>;
   return (
     <button type={type} onClick={onClick} className={cls}>{children}</button>
@@ -147,7 +147,7 @@ export function GhostButton({
   onClick?: () => void;
   href?: string;
 }) {
-  const cls = "inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors";
+  const cls = "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors";
   if (href) return <Link href={href} className={cls}>{children}</Link>;
   return <button type="button" onClick={onClick} className={cls}>{children}</button>;
 }

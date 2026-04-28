@@ -69,7 +69,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`fixed left-0 top-0 h-full z-40 flex flex-col border-r border-white/5 bg-[#0a0f1e]/95 backdrop-blur-xl transition-all duration-300 ${
+      className={`fixed left-0 top-0 h-full z-40 flex flex-col border-r border-white/5 bg-[#0a0f1e] transition-all duration-300 ${
         collapsed ? "w-[72px]" : "w-[260px]"
       }`}
     >
@@ -83,11 +83,11 @@ export default function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-6">
+      <nav className="flex-1 overflow-y-auto py-5 px-3 space-y-6">
         {navSections.map((section) => (
           <div key={section.title}>
             {!collapsed && (
-              <div className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500">
+              <div className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
                 {section.title}
               </div>
             )}
@@ -98,14 +98,17 @@ export default function Sidebar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                    className={`sidebar-link relative flex items-center gap-3 px-3 py-2 rounded-md text-[13px] font-medium transition-all ${
                       isActive
-                        ? "active bg-cyan-500/10 text-cyan-300"
+                        ? "active bg-blue-500/12 text-white"
                         : "text-slate-400 hover:text-white hover:bg-white/5"
                     } ${collapsed ? "justify-center" : ""}`}
                     title={collapsed ? item.label : undefined}
                   >
-                    <item.icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? "text-cyan-400" : ""}`} />
+                    {isActive && !collapsed && (
+                      <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-blue-500" />
+                    )}
+                    <item.icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? "text-blue-400" : ""}`} />
                     {!collapsed && <span>{item.label}</span>}
                   </Link>
                 );
@@ -119,7 +122,7 @@ export default function Sidebar() {
       <div className="border-t border-white/5 p-3 space-y-1 shrink-0">
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-400 hover:text-white hover:bg-white/5 transition-all w-full"
+          className="flex items-center gap-3 px-3 py-2 rounded-md text-[13px] text-slate-400 hover:text-white hover:bg-white/5 transition-all w-full"
         >
           {collapsed ? (
             <ChevronRight className="w-[18px] h-[18px] shrink-0 mx-auto" />
@@ -132,7 +135,7 @@ export default function Sidebar() {
         </button>
         <Link
           href="/"
-          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-400 hover:text-red-400 hover:bg-red-500/5 transition-all ${collapsed ? "justify-center" : ""}`}
+          className={`flex items-center gap-3 px-3 py-2 rounded-md text-[13px] text-slate-400 hover:text-red-400 hover:bg-red-500/5 transition-all ${collapsed ? "justify-center" : ""}`}
         >
           <LogOut className="w-[18px] h-[18px] shrink-0" />
           {!collapsed && <span>Sign Out</span>}
