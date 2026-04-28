@@ -172,7 +172,9 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
     setStepIdx((i) => Math.max(0, i - 1));
   }, []);
 
-  // Speak each step as it becomes active.
+  // Speak each step as it becomes active. We also depend on `muted` so that
+  // toggling mute mid-step cancels the running utterance immediately and
+  // re-enters with the new mode (silent + auto-advance vs. voice + auto-advance).
   useEffect(() => {
     if (!active || !currentStep) return;
     const text = `${currentStep.title}. ${currentStep.audience}. ${currentStep.description}`;
@@ -188,7 +190,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
     };
     // We deliberately don't depend on `next` to avoid re-running on each render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, stepIdx]);
+  }, [active, stepIdx, muted]);
 
   const startTour = () => {
     setShowWelcome(false);
@@ -303,10 +305,21 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
               <div className="flex items-center gap-1">
                 <button
                   type="button"
-                  onClick={() => setMuted((m) => !m)}
-                  className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-                  title={muted ? "Unmute voice" : "Mute voice"}
+                  onClick={() => {
+                    // Immediate audio cut — don't wait for the effect cleanup.
+                    try {
+                      window.speechSynthesis?.cancel();
+                    } catch {/* noop */}
+                    if (autoAdvanceTimer.current) {
+                      clearTimeout(autoAdvanceTimer.current);
+                      autoAdvanceTimer.current = null;
+                    }
+                    setMuted((m) => !m);
+                  }}
+                  className={`p-1.5 rounded-md transition-colors ${muted ? "text-blue-700 bg-blue-50 hover:bg-blue-100" : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"}`}
+                  title={muted ? "Voice muted — click to unmute" : "Mute voice"}
                   aria-label={muted ? "Unmute voice" : "Mute voice"}
+                  aria-pressed={muted}
                 >
                   {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                 </button>
