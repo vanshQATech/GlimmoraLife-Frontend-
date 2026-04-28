@@ -4,13 +4,13 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ChevronRight, ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 
-// Premium card shadow — single hairline ring + a barely-there drop, so
-// cards feel layered but not heavy. Aligns with the reference dashboard.
+// Premium card shadow — hairline ring + a barely-there drop, with a
+// faint teal cast to thread the canvas to the sidebar accent.
 const softShadow =
-  "shadow-[0_1px_2px_rgba(15,23,42,0.04),0_2px_6px_rgba(15,23,42,0.04)]";
+  "shadow-[0_1px_2px_rgba(15,42,56,0.04),0_2px_8px_rgba(15,108,116,0.05)]";
 
-export const cardCls = `bg-white rounded-xl ring-1 ring-slate-200/80 ${softShadow}`;
-export const innerCardCls = `bg-white rounded-lg ring-1 ring-slate-200/80 ${softShadow}`;
+export const cardCls = `bg-white rounded-xl ring-1 ring-[#E1ECEE] ${softShadow}`;
+export const innerCardCls = `bg-white rounded-lg ring-1 ring-[#E1ECEE] ${softShadow}`;
 
 export function SectionCard({
   children,

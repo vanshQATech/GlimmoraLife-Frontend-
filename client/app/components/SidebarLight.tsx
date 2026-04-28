@@ -65,18 +65,18 @@ export default function SidebarLight({
         key={item.href}
         href={item.href}
         data-tour-item={item.href}
-        className={`relative flex items-center gap-2.5 pl-5 pr-3 py-[6px] text-[12px] tracking-[-0.005em] transition-colors ${
+        className={`relative flex items-center gap-3 pl-[18px] pr-3 py-[8px] text-[12.5px] tracking-[-0.005em] transition-colors ${
           isActive
-            ? "bg-[#E6F2F3]/60 text-[#0F6C74] font-semibold"
+            ? "bg-[#E6F2F3]/65 text-[#0F6C74] font-semibold"
             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
         }`}
       >
         {isActive && (
-          <span className="absolute left-0 top-[6px] bottom-[6px] w-[2.5px] rounded-r bg-[#0F6C74]" />
+          <span className="absolute left-0 top-[8px] bottom-[8px] w-[3px] rounded-r bg-[#0F6C74]" />
         )}
         <Icon
-          className={`w-[15px] h-[15px] shrink-0 ${isActive ? "text-[#0F6C74]" : "text-slate-400"}`}
-          strokeWidth={isActive ? 2.25 : 1.85}
+          className={`w-[18px] h-[18px] shrink-0 ${isActive ? "text-[#0F6C74]" : "text-slate-500 group-hover:text-slate-700"}`}
+          strokeWidth={isActive ? 2.1 : 1.7}
         />
         <span className="flex-1 truncate leading-tight">{item.label}</span>
         {item.badge !== undefined && (
@@ -97,13 +97,13 @@ export default function SidebarLight({
   };
 
   return (
-    <aside className="hidden lg:flex w-[212px] shrink-0 flex-col sticky top-0 self-start h-screen bg-white border-r border-slate-200/60">
+    <aside className="hidden lg:flex w-[224px] shrink-0 flex-col sticky top-0 self-start h-screen bg-[#FBFCFD] border-r border-[#E1ECEE]">
       {/* Logo + caption — tighter than before */}
-      <div className="px-5 h-16 flex flex-col justify-center border-b border-slate-100">
+      <div className="px-5 h-16 flex flex-col justify-center border-b border-[#E1ECEE]">
         <Link href={basePath} aria-label="Go to dashboard" className="inline-flex items-center">
           <GlimmoraLogo size={24} showText textSize="small" nameColor="#0F6C74" subColor="#64748b" />
         </Link>
-        <span className="mt-[1px] text-[8.5px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+        <span className="mt-[1px] text-[8.5px] font-semibold uppercase tracking-[0.22em] text-[#0F6C74]/70">
           Insurance Portal
         </span>
       </div>
@@ -126,7 +126,7 @@ export default function SidebarLight({
       </nav>
 
       {/* Compact footer — no profile card, just sign-out */}
-      <div className="border-t border-slate-100 py-2 px-5">
+      <div className="border-t border-[#E1ECEE] py-2 px-5">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-red-600 transition-colors"

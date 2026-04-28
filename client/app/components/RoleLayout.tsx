@@ -63,7 +63,7 @@ export default function RoleLayout({
 
   if (light) {
     return (
-      <div className="min-h-screen flex bg-[#F6F8FB]">
+      <div className="min-h-screen flex bg-[#F1F6F7]">
         <SidebarLight
           basePath={basePath}
           navItems={navItems}
@@ -72,7 +72,7 @@ export default function RoleLayout({
 
         {/* Main content */}
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <header className="sticky top-0 z-30 bg-white border-b border-[#E1ECEE] shadow-[0_1px_2px_rgba(15,42,56,0.04)]">
             <div className="px-4 sm:px-8">
               <div className="flex items-center justify-between h-16 gap-4">
                 <Link href={basePath} className="lg:hidden flex items-center gap-2">

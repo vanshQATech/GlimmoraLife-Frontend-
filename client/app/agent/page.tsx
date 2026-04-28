@@ -82,7 +82,7 @@ export default function AgentDashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="bg-[#FAFBFC] border-y border-slate-200/70">
+              <tr className="bg-[#F0F6F7] border-y border-[#E1ECEE]">
                 <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Proposal</th>
                 <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3">Customer</th>
                 <th className="text-left text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 px-5 py-3 hidden md:table-cell">Plan</th>
@@ -93,7 +93,7 @@ export default function AgentDashboard() {
             </thead>
             <tbody>
               {pendingProposals.map((p) => (
-                <tr key={p.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60 transition-colors">
+                <tr key={p.id} className="border-b border-[#EEF3F4] last:border-0 hover:bg-[#F6FAFB] transition-colors">
                   <td className="px-5 py-3 font-mono text-[12.5px] font-semibold text-slate-900">{p.id}</td>
                   <td className="px-5 py-3 text-slate-700">{p.customer}</td>
                   <td className="px-5 py-3 text-slate-600 hidden md:table-cell">{p.plan}</td>

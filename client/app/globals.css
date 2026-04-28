@@ -32,7 +32,7 @@
 
 /* ── LIGHT MODE ── */
 [data-theme="light"] {
-  --background: #F6F8FB;
+  --background: #F1F6F7;
   --foreground: #1F2937;
   --accent: #0F6C74;
   --accent-2: #7c3aed;
@@ -114,8 +114,9 @@ body {
 }
 
 [data-theme="light"] body {
-  /* Modern Teal direction — calm neutral so white cards have real definition */
-  background: #F6F8FB;
+  /* Modern Teal — subtle teal-tinted neutral that ties the canvas to
+     the sidebar accent. Stays soft so white cards still pop. */
+  background: #F1F6F7;
 }
 
 /* Tighter heading rhythm for an enterprise feel */
