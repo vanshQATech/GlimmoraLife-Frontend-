@@ -115,6 +115,13 @@ const agentTour: TourScript = {
         "Your command center. See proposals you're working on, clients waiting on documents, your pipeline value, and conversion rates — all in one view.",
     },
     {
+      href: "/agent/leads",
+      title: "Leads",
+      audience: "For: lead qualification and follow-up",
+      description:
+        "Capture every prospect from any source — website, referral, campaign, or walk-in. Move them through stages from New to Contacted, Qualified, Proposal Sent, Won, or Lost — and never lose a follow-up.",
+    },
+    {
       href: "/agent/proposals/new",
       title: "New Proposal",
       audience: "For: starting a fresh quote",
@@ -129,6 +136,13 @@ const agentTour: TourScript = {
         "Every proposal you've created — Draft, Sent, Accepted, or Declined. Filter by status, search by client, and re-send updated quotes in one click.",
     },
     {
+      href: "/agent/tasks",
+      title: "My Tasks",
+      audience: "For: today's worklist",
+      description:
+        "Auto-generated tasks the system queues up for you — discovery calls, document collection, medical scheduling, payment reminders, underwriter queries. Sorted by Today, Overdue, and Upcoming so nothing falls through.",
+    },
+    {
       href: "/agent/clients",
       title: "Client Portfolio",
       audience: "For: relationship management",
@@ -141,6 +155,13 @@ const agentTour: TourScript = {
       audience: "For: smarter cross-sell and upsell",
       description:
         "Our AI scans your client base and surfaces who's a strong fit for which next plan, with a suggested talking script. Built to make every call count.",
+    },
+    {
+      href: "/agent/renewals",
+      title: "Renewals",
+      audience: "For: keeping policies in force",
+      description:
+        "Every policy due for renewal, scored by lapse risk. Send bulk reminders, track which ones are at-risk or already lapsed, and reactivate before they're gone for good. Persistency is your second income.",
     },
     {
       href: "/agent/missing-docs",
