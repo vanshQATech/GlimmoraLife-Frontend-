@@ -10,7 +10,7 @@ venv/
 env/
 
 # env files
-.env
+.env*
 .env.local
 
 # IDE

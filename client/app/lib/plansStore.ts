@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { apiFetch } from "./api";
 
 export type AdminPlan = {
   id: string;
@@ -34,7 +35,7 @@ function notify() {
 
 async function fetchAll(): Promise<AdminPlan[]> {
   try {
-    const res = await fetch("/api/plans", { cache: "no-store" });
+    const res = await apiFetch("/api/plans", { cache: "no-store" });
     if (!res.ok) return cache;
     const data = (await res.json()) as AdminPlan[];
     cache = data;
@@ -64,7 +65,7 @@ export function getPlanById(id: string): AdminPlan | undefined {
 export async function createPlan(
   input: Omit<AdminPlan, "id" | "createdAt" | "active" | "slug"> & { slug?: string }
 ): Promise<AdminPlan> {
-  const res = await fetch("/api/plans", {
+  const res = await apiFetch("/api/plans", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -75,7 +76,7 @@ export async function createPlan(
 }
 
 export async function updatePlan(id: string, patch: Partial<AdminPlan>): Promise<void> {
-  await fetch(`/api/plans/${id}`, {
+  await apiFetch(`/api/plans/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(patch),
@@ -84,7 +85,7 @@ export async function updatePlan(id: string, patch: Partial<AdminPlan>): Promise
 }
 
 export async function deletePlan(id: string): Promise<void> {
-  await fetch(`/api/plans/${id}`, { method: "DELETE" });
+  await apiFetch(`/api/plans/${id}`, { method: "DELETE" });
   await fetchAll();
 }
 

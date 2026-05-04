@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { apiFetch } from "./api";
 
 export type AppStatus = "Pending" | "Approved" | "Rejected" | "Need Info";
 
@@ -138,7 +139,7 @@ function notify() {
 
 async function fetchAll(): Promise<Application[]> {
   try {
-    const res = await fetch("/api/applications", { cache: "no-store" });
+    const res = await apiFetch("/api/applications", { cache: "no-store" });
     if (!res.ok) return cache;
     const data = (await res.json()) as Application[];
     cache = data;
@@ -164,7 +165,7 @@ export function getById(id: string): Application | undefined {
 export async function create(
   input: Omit<Application, "id" | "createdAt" | "updatedAt" | "status" | "riskScore" | "history">
 ): Promise<Application> {
-  const res = await fetch("/api/applications", {
+  const res = await apiFetch("/api/applications", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -180,7 +181,7 @@ export async function decide(
   comment: string,
   decidedBy = "Underwriter"
 ): Promise<void> {
-  await fetch(`/api/applications/${id}`, {
+  await apiFetch(`/api/applications/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "decide", status, comment, decidedBy }),
@@ -189,7 +190,7 @@ export async function decide(
 }
 
 export async function addDocuments(id: string, documents: UploadedDoc[]): Promise<void> {
-  await fetch(`/api/applications/${id}`, {
+  await apiFetch(`/api/applications/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "addDocuments", documents }),
@@ -198,7 +199,7 @@ export async function addDocuments(id: string, documents: UploadedDoc[]): Promis
 }
 
 export async function advanceStage(id: string, stage: CaseStage, by?: string, note?: string): Promise<void> {
-  await fetch(`/api/applications/${id}`, {
+  await apiFetch(`/api/applications/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "advanceStage", stage, by, note }),
@@ -213,7 +214,7 @@ export async function requestDocument(
   requestedByName?: string,
   reason?: string
 ): Promise<void> {
-  await fetch(`/api/applications/${id}`, {
+  await apiFetch(`/api/applications/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "requestDocument", label, requestedBy, requestedByName, reason }),
@@ -222,7 +223,7 @@ export async function requestDocument(
 }
 
 export async function resolveDocumentRequest(id: string, reqId: string): Promise<void> {
-  await fetch(`/api/applications/${id}`, {
+  await apiFetch(`/api/applications/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "resolveDocument", reqId }),
@@ -236,7 +237,7 @@ export async function addNote(
   by: string,
   text: string
 ): Promise<void> {
-  await fetch(`/api/applications/${id}`, {
+  await apiFetch(`/api/applications/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "addNote", role, by, text }),

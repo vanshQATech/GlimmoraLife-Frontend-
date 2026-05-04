@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { UploadedDoc } from "./applicationsStore";
+import { apiFetch } from "./api";
 
 // ----- Types (preserved exactly so callers don't break) -----
 
@@ -84,7 +85,7 @@ function notify() {
 
 async function fetchAll(): Promise<Claim[]> {
   try {
-    const res = await fetch("/api/claims", { cache: "no-store" });
+    const res = await apiFetch("/api/claims", { cache: "no-store" });
     if (!res.ok) return cache;
     const data = await res.json();
     if (Array.isArray(data)) {
@@ -129,7 +130,7 @@ export function getClaimById(id: string): Claim | undefined {
 export async function createClaim(
   input: Omit<Claim, "id" | "createdAt" | "updatedAt" | "status" | "history" | "notes" | "missingDocs">
 ): Promise<Claim> {
-  const res = await fetch("/api/claims", {
+  const res = await apiFetch("/api/claims", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -151,7 +152,7 @@ export async function decideClaim(
   amountApproved?: number,
   decidedBy = "Claims Officer"
 ): Promise<void> {
-  await fetch(`/api/claims/${id}`, {
+  await apiFetch(`/api/claims/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "decide", status, comment, amountApproved, decidedBy }),
@@ -160,7 +161,7 @@ export async function decideClaim(
 }
 
 export async function addClaimDocuments(id: string, docs: UploadedDoc[]): Promise<void> {
-  await fetch(`/api/claims/${id}`, {
+  await apiFetch(`/api/claims/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "addDocuments", documents: docs }),
@@ -169,7 +170,7 @@ export async function addClaimDocuments(id: string, docs: UploadedDoc[]): Promis
 }
 
 export async function validateClaim(id: string, note?: string): Promise<void> {
-  await fetch(`/api/claims/${id}`, {
+  await apiFetch(`/api/claims/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "validate", note }),
@@ -183,7 +184,7 @@ export async function requestClaimDocument(
   requestedBy: "ops" | "medical" | "underwriter",
   reason?: string,
 ): Promise<void> {
-  await fetch(`/api/claims/${id}`, {
+  await apiFetch(`/api/claims/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "requestDocument", label, requestedBy, reason }),
@@ -192,7 +193,7 @@ export async function requestClaimDocument(
 }
 
 export async function resolveClaimDocument(id: string, reqId: string): Promise<void> {
-  await fetch(`/api/claims/${id}`, {
+  await apiFetch(`/api/claims/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "resolveDocument", reqId }),
@@ -206,7 +207,7 @@ export async function addClaimNote(
   role: "customer" | "agent" | "ops" | "medical" | "underwriter" | "manager" | "admin",
   by?: string,
 ): Promise<void> {
-  await fetch(`/api/claims/${id}`, {
+  await apiFetch(`/api/claims/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "addNote", role, text, by }),
