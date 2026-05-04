@@ -19,7 +19,6 @@ env/
 
 # Build
 build/
-dist/
 *.egg-info/
 
 # Test
