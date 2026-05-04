@@ -79,11 +79,30 @@ export default function UnderwriterAIFloating() {
       .map((m) => ({ role: m.role === "ai" ? "assistant" : "user", content: m.text }));
     history.push({ role: "user", content: text });
 
+    // Migrated from the deprecated /api/ai/underwriter to the unified
+    // /api/ai/assistant endpoint. The backend reads the live application book
+    // when role="underwriter", so the body shape mirrors AIChat.tsx.
+    let userEmail: string | undefined;
     try {
-      const res = await fetch("/api/ai/underwriter", {
+      if (typeof window !== "undefined") {
+        const raw = window.localStorage.getItem("auth.user");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.email) userEmail = parsed.email;
+        }
+      }
+    } catch {}
+
+    const accessToken = typeof window !== "undefined" ? window.localStorage.getItem("auth.accessToken") : null;
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
+
+    try {
+      const res = await fetch("/api/ai/assistant", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        headers,
+        credentials: "include",
+        body: JSON.stringify({ messages: history, role: "underwriter", userEmail }),
       });
       if (!res.ok || !res.body) throw new Error("ai api error");
 
