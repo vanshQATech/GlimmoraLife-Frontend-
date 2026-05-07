@@ -7,7 +7,8 @@ by CaseContextBuilder based on the caller's JWT role.
 
 Streams plain text/plain — clients read with `response.body.getReader()`.
 """
-from __future__ import annotations
+
+# from __future__ import annotations
 
 import logging
 from typing import AsyncIterator, Callable

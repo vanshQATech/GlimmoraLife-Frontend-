@@ -167,6 +167,23 @@ def route_to_medical(db: Session, actor: AuthUser, app_id: str, note: Optional[s
     )
 
 
+def route_to_uw(db: Session, actor: AuthUser, app_id: str, note: Optional[str]) -> Dict[str, Any]:
+    ops = _resolve_ops(db, actor)
+    app = apps_service._load(db, app_id)
+    v = validate_intake(app)
+    if not v["canRoute"]:
+        msgs = "; ".join(i["message"] for i in v["issues"] if i["severity"] == "blocker")
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Cannot route — {v['blockers']} blocker(s): {msgs}",
+        )
+    return apps_service.patch_internal(
+        db,
+        app_id,
+        {"action": "advanceStage", "stage": "uw_review", "by": ops["name"], "note": note or "Routed to underwriter"},
+        _to_actor(ops),
+    )
+
 def send_back(db: Session, actor: AuthUser, app_id: str, reason: str) -> Dict[str, Any]:
     if not (reason or "").strip():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="reason is required")

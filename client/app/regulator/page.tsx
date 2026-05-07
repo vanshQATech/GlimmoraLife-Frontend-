@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   Scale,
   FileCheck,
@@ -13,13 +14,15 @@ import {
   Bell,
 } from "lucide-react";
 
-const statCards = [
-  { label: "Total Decisions Audited", value: "0", icon: FileCheck, color: "cyan" },
-  { label: "Override Rate %", value: "--", icon: AlertTriangle, color: "amber" },
-  { label: "Compliance Score", value: "--", icon: ShieldCheck, color: "emerald" },
-  { label: "Exception Count", value: "0", icon: Scale, color: "red" },
-  { label: "Pending Reviews", value: "0", icon: Clock, color: "violet" },
-] as const;
+import { apiFetch } from "../lib/api";
+
+type RegulatorDashboard = {
+  totalDecisionsAudited: number;
+  overrideRate: number;
+  complianceScore: number;
+  exceptionCount: number;
+  pendingReviews: number;
+};
 
 const colorMap: Record<string, { bg: string; text: string; border: string }> = {
   cyan: { bg: "bg-cyan-50", text: "text-cyan-600", border: "border-cyan-500/20" },
@@ -30,6 +33,70 @@ const colorMap: Record<string, { bg: string; text: string; border: string }> = {
 };
 
 export default function ComplianceConsole() {
+  const [dashboard, setDashboard] = useState<RegulatorDashboard | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadDashboard() {
+      try {
+        const response = await apiFetch("/api/regulator/dashboard");
+        if (!response.ok) {
+          throw new Error(`Failed to load regulator dashboard (${response.status})`);
+        }
+        const data = (await response.json()) as RegulatorDashboard;
+        if (!cancelled) {
+          setDashboard(data);
+          setError(null);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load regulator dashboard");
+        }
+      }
+    }
+
+    loadDashboard();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const statCards = [
+    {
+      label: "Total Decisions Audited",
+      value: dashboard ? String(dashboard.totalDecisionsAudited) : "0",
+      icon: FileCheck,
+      color: "cyan",
+    },
+    {
+      label: "Override Rate %",
+      value: dashboard ? `${dashboard.overrideRate.toFixed(2)}%` : "0.00%",
+      icon: AlertTriangle,
+      color: "amber",
+    },
+    {
+      label: "Compliance Score",
+      value: dashboard ? `${dashboard.complianceScore.toFixed(2)}%` : "0.00%",
+      icon: ShieldCheck,
+      color: "emerald",
+    },
+    {
+      label: "Exception Count",
+      value: dashboard ? String(dashboard.exceptionCount) : "0",
+      icon: Scale,
+      color: "red",
+    },
+    {
+      label: "Pending Reviews",
+      value: dashboard ? String(dashboard.pendingReviews) : "0",
+      icon: Clock,
+      color: "violet",
+    },
+  ] as const;
+
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
@@ -38,6 +105,7 @@ export default function ComplianceConsole() {
         <p className="text-sm text-slate-500 mt-1">
           Regulatory overview, audit status, and compliance monitoring
         </p>
+        {error ? <p className="text-xs text-red-500 mt-2">{error}</p> : null}
       </div>
 
       {/* Stat Cards */}

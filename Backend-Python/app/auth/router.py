@@ -12,8 +12,10 @@ from app.auth.schemas import (
     LoginIn,
     ResetPasswordIn,
     SignupIn,
+    GoogleSignin,
     VerifyOtpIn,
 )
+
 from app.common.auth import AuthUser, get_current_user
 from app.config import settings
 from app.db import get_db
@@ -88,6 +90,18 @@ def login(payload: LoginIn, request: Request, response: Response, db: Session = 
     _set_refresh_cookie(response, result["refreshToken"])
     return {"ok": result["ok"], "accessToken": result["accessToken"], "user": result["user"]}
 
+
+@router.post("/google",summary="Sign In Using Google Account")
+def google_login(payload: GoogleSignin, request: Request, response: Response, db: Session = Depends(get_db)):
+    result = service.google_login(
+        db,
+        payload.credential,
+        ip=request.client.host if request.client else None,
+        user_agent=request.headers.get("user-agent"),
+    )
+    _set_refresh_cookie(response, result["refreshToken"])
+    return {"ok": result["ok"], "accessToken": result["accessToken"], "user": result["user"]}
+  
 
 @router.post("/refresh", summary="Rotate the refresh cookie and return a new access token.")
 def refresh(

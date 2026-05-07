@@ -39,3 +39,7 @@ export class SignupDto {
   @IsObject()
   profile?: Record<string, unknown>;
 }
+
+
+
+import Fastapi
