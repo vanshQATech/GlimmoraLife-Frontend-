@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   Phone,
@@ -26,9 +26,15 @@ import {
   STAGE_LABEL,
   advanceStage,
   addNote,
+  routeOpsDirectToUw,
   type Application,
   type CaseStage,
 } from "@/app/lib/applicationsStore";
+
+// Direct UW routing is an Ops-side privilege; managers/admins inherit it.
+const DIRECT_UW_ROLES = new Set(["ops", "manager", "admin"]);
+
+const DEFAULT_DIRECT_UW_NOTE = "Application complete. Direct UW review required.";
 
 const SLA_HOURS: Record<CaseStage, number> = {
   submitted: 24,
@@ -164,6 +170,21 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [errorToast, setErrorToast] = useState<string | null>(null);
+  const [role, setRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = window.localStorage.getItem("auth.user");
+      if (raw) {
+        const parsed = JSON.parse(raw) as { role?: string };
+        if (parsed?.role) setRole(parsed.role);
+      }
+    } catch {}
+  }, []);
+
+  const canDirectRouteToUw = role !== null && DIRECT_UW_ROLES.has(role);
 
   const checks = useMemo(() => {
     if (!app) return [];
@@ -198,7 +219,14 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
 
   const showToast = (m: string) => {
     setToast(m);
+    setErrorToast(null);
     setTimeout(() => setToast(null), 2200);
+  };
+
+  const showError = (m: string) => {
+    setErrorToast(m);
+    setToast(null);
+    setTimeout(() => setErrorToast(null), 4000);
   };
 
   const routeTo = async (stage: CaseStage, reason: string) => {
@@ -206,6 +234,20 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
     try {
       await advanceStage(app.id, stage, "Ops", reason);
       showToast(`✓ Case routed to ${STAGE_LABEL[stage]}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const routeDirectToUw = async () => {
+    setBusy(true);
+    try {
+      const reason = note.trim() || DEFAULT_DIRECT_UW_NOTE;
+      await routeOpsDirectToUw(app.id, reason);
+      showToast("✓ Case routed to Underwriter");
+      setNote("");
+    } catch (err) {
+      showError(err instanceof Error ? err.message : "Failed to route case to Underwriter");
     } finally {
       setBusy(false);
     }
@@ -232,6 +274,12 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
       {toast && (
         <div className="rounded-2xl bg-emerald-50 text-emerald-700 text-sm px-4 py-3 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4" /> {toast}
+        </div>
+      )}
+
+      {errorToast && (
+        <div className="rounded-2xl bg-red-50 text-red-700 text-sm px-4 py-3 flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4" /> {errorToast}
         </div>
       )}
 
@@ -393,13 +441,20 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
               >
                 <HeartPulse className="w-3.5 h-3.5" /> Send to Medical
               </button>
-              <button
-                onClick={() => routeTo("uw_review", "Routed to Underwriting from case detail")}
-                disabled={busy}
-                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 disabled:opacity-60"
-              >
-                <FileCheck className="w-3.5 h-3.5" /> Send to Underwriter
-              </button>
+              {canDirectRouteToUw && (
+                <button
+                  onClick={routeDirectToUw}
+                  disabled={busy}
+                  title={
+                    note.trim()
+                      ? `Send to Underwriter with note: "${note.trim()}"`
+                      : `Send directly to Underwriter — bypass Medical (${DEFAULT_DIRECT_UW_NOTE})`
+                  }
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 disabled:opacity-60"
+                >
+                  <FileCheck className="w-3.5 h-3.5" /> Send to Underwriter
+                </button>
+              )}
               <button
                 onClick={async () => {
                   setBusy(true);

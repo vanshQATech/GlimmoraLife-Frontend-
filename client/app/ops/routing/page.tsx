@@ -19,8 +19,8 @@ import {
   STAGE_LABEL,
   advanceStage,
   addNote,
+  routeOpsDirectToUw,
   type Application,
-  type CaseStage,
 } from "@/app/lib/applicationsStore";
 
 type RouteTarget = "medical" | "underwriter" | "agent";
@@ -128,17 +128,27 @@ export default function CaseRoutingPage() {
     const picks = scored.filter(({ a }) => selected.has(a.id));
     if (picks.length === 0) return;
     setBusy(true);
+    let failures = 0;
     try {
       for (const { a, s } of picks) {
-        if (s.to === "medical") {
-          await advanceStage(a.id, "medical_review", "Ops", `AI-suggested route · ${s.reason}`);
-        } else if (s.to === "underwriter") {
-          await advanceStage(a.id, "uw_review", "Ops", `AI-suggested route · ${s.reason}`);
-        } else {
-          await addNote(a.id, "ops", "Ops", `Returned to agent · ${s.reason}`);
+        try {
+          if (s.to === "medical") {
+            await advanceStage(a.id, "medical_review", "Ops", `AI-suggested route · ${s.reason}`);
+          } else if (s.to === "underwriter") {
+            await routeOpsDirectToUw(a.id, `AI-suggested route · ${s.reason}`);
+          } else {
+            await addNote(a.id, "ops", "Ops", `Returned to agent · ${s.reason}`);
+          }
+        } catch {
+          failures += 1;
         }
       }
-      showToast(`✓ Applied AI routing to ${picks.length} case${picks.length > 1 ? "s" : ""}`);
+      const ok = picks.length - failures;
+      if (failures === 0) {
+        showToast(`✓ Applied AI routing to ${ok} case${ok === 1 ? "" : "s"}`);
+      } else {
+        showToast(`Routed ${ok}/${picks.length} — ${failures} failed; check case state`);
+      }
       setSelected(new Set());
     } finally {
       setBusy(false);
@@ -148,10 +158,17 @@ export default function CaseRoutingPage() {
   const manualRoute = async (a: Application, target: RouteTarget) => {
     setBusy(true);
     try {
-      if (target === "medical") await advanceStage(a.id, "medical_review", "Ops", "Manually routed to Medical");
-      else if (target === "underwriter") await advanceStage(a.id, "uw_review", "Ops", "Manually routed to Underwriting");
-      else await addNote(a.id, "ops", "Ops", "Manually returned to agent");
+      if (target === "medical") {
+        await advanceStage(a.id, "medical_review", "Ops", "Manually routed to Medical");
+      } else if (target === "underwriter") {
+        await routeOpsDirectToUw(a.id, "Manually routed to Underwriting");
+      } else {
+        await addNote(a.id, "ops", "Ops", "Manually returned to agent");
+      }
       showToast(`✓ Routed ${a.customer?.name}`);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Failed to route case";
+      showToast(`✗ ${msg}`);
     } finally {
       setBusy(false);
     }

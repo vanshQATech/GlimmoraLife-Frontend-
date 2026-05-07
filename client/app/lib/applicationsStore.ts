@@ -207,6 +207,27 @@ export async function advanceStage(id: string, stage: CaseStage, by?: string, no
   await fetchAll();
 }
 
+// Ops can send a case directly to the Underwriter queue, skipping Medical
+// review. The backend route is /api/ops/applications/{id}/route-to-uw and is
+// gated to Ops/Manager/Admin users on the server. Throws with the backend's
+// error message so the caller can surface it on the same page.
+export async function routeOpsDirectToUw(id: string, note?: string): Promise<void> {
+  const body = note && note.trim() ? { note: note.trim() } : {};
+  const res = await apiFetch(`/api/ops/applications/${id}/route-to-uw`, {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    let message = `Failed to route case to Underwriter (${res.status})`;
+    try {
+      const data = (await res.json()) as { detail?: string; message?: string };
+      message = data.detail ?? data.message ?? message;
+    } catch {}
+    throw new Error(message);
+  }
+  await fetchAll();
+}
+
 export async function requestDocument(
   id: string,
   label: string,
