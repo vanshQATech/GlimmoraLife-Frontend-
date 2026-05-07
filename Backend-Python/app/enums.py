@@ -90,3 +90,27 @@ class ClaimStatus(str, Enum):
     Approved = "Approved"
     Rejected = "Rejected"
     Need_Info = "Need_Info"
+
+
+class OverrideReviewStatus(str, Enum):
+    pending = "pending"
+    flagged = "flagged"
+    cleared = "cleared"
+
+class ComplianceReportType(str, Enum):
+    decision_summary = "decision_summary"
+    override_analysis = "override_analysis"
+    compliance_status = "compliance_status"
+    audit_trail = "audit_trail"
+    adverse_action = "adverse_action"
+    regulator_pack = "regulator_pack"
+
+class ComplianceReportStatus(str, Enum):
+    pending = "pending"
+    ready = "ready"
+    failed = "failed"
+
+class ComplianceReportFormat(str, Enum):
+    pdf = "pdf"
+    csv = "csv"
+    zip = "zip"

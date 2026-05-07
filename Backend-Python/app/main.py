@@ -24,7 +24,7 @@ from app.medical.router import router as medical_router
 from app.ops.router import router as ops_router
 from app.plans.router import router as plans_router
 from app.underwriter.router import router as underwriter_router
-
+from app.regulator.router import router as regulator_router
 
 
 logging.basicConfig(
@@ -79,6 +79,7 @@ def create_app() -> FastAPI:
         plans_router,
         ai_router,
         claims_router,
+        regulator_router,
     ]
     for r in routers:
         app.include_router(r, prefix="/api")

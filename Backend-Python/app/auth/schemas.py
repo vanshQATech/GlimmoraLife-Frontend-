@@ -53,6 +53,9 @@ class LoginIn(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=8)
 
+class GoogleSignin(BaseModel):
+    credential: str = Field(...,description="Google Credential")
+
 
 class PublicUser(BaseModel):
     id: str

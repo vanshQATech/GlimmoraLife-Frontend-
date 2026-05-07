@@ -28,7 +28,7 @@ ROLES_WIRE = Literal["ops", "medical", "underwriter", "manager", "admin", "custo
 
 class CustomerIn(BaseModel):
     name: str
-    age: int
+    age: int = Field(...)
     email: EmailStr
     phone: str
     occupation: str
@@ -49,7 +49,7 @@ class ProfessionalIn(BaseModel):
 class NomineeIn(BaseModel):
     name: str
     relationship: str
-    age: str
+    age: int = Field(...)
     phone: str
     address: Optional[str] = None
 

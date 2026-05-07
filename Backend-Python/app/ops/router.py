@@ -63,6 +63,19 @@ def route_to_medical(
     write_audit(db, action="ops.routeToMedical", resource_type="application", resource_id=app_id, actor=user, after=result, request=request)
     return result
 
+@router.post("/applications/{app_id}/route-to-uw")
+def route_to_uw(
+    app_id: str,
+    payload: RouteNoteIn,
+    request: Request,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles(*_OPS_ROLES)),
+):
+    result = service.route_to_uw(db, user, app_id, payload.note)
+    write_audit(db, action="ops.routeToUw", resource_type="application", resource_id=app_id, actor=user, after=result, request=request)
+    return result
+
+
 
 @router.post("/applications/{app_id}/send-back")
 def send_back(

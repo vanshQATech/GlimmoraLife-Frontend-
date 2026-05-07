@@ -36,6 +36,10 @@ from app.enums import (
     ProposalStatus,
     Role,
     UserStatus,
+    OverrideReviewStatus,
+    ComplianceReportType,
+    ComplianceReportStatus,
+    ComplianceReportFormat,
 )
 
 
@@ -585,4 +589,49 @@ class AuditLog(Base):
         Index("AuditLog_resourceType_resourceId_at_idx", "resourceType", "resourceId", "at"),
         Index("AuditLog_actorUserId_at_idx", "actorUserId", "at"),
         Index("AuditLog_action_at_idx", "action", "at"),
+    )
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Regulator
+# ─────────────────────────────────────────────────────────────────────────────
+
+class OverrideReview(Base):
+    __tablename__ = "OverrideReview"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True, default=_uuid)
+    decisionId: Mapped[str] = mapped_column(String, ForeignKey("UnderwritingDecision.id"), nullable=False)
+    status: Mapped[OverrideReviewStatus] = mapped_column(
+        SAEnum(OverrideReviewStatus, name="OverrideReviewStatus"), nullable=False
+    ) 
+    reviewedByUserId:  Mapped[Optional[str]] = mapped_column(String, ForeignKey("User.id"), nullable=True)
+    reviewedAt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=True)
+    notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    createdAt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updatedAt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    __table_args__ = (
+        Index("OverrideReview_decisionId_idx", "decisionId"),
+        Index("OverrideReview_status_createdAt_idx", "status", "createdAt"),
+    )
+
+class ComplianceReport(Base):
+    __tablename__ = "ComplianceReport"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True, default=_uuid)
+    type: Mapped[ComplianceReportType] = mapped_column(SAEnum(ComplianceReportType, name="ComplianceReportType"), nullable=False)  
+    params: Mapped[Any] = mapped_column(JSONB)
+    generatedByUserId:  Mapped[Optional[str]] = mapped_column(String, ForeignKey("User.id"), nullable=True)
+    generatedAt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    fileUrl: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    sizeBytes: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+
+    format: Mapped[ComplianceReportFormat] = mapped_column(SAEnum(ComplianceReportFormat, name="ComplianceReportFormat"), nullable=False)  
+    status: Mapped[ComplianceReportStatus] = mapped_column(
+        SAEnum(ComplianceReportStatus, name="ComplianceReportStatus"), nullable=False
+    ) 
+
+    __table_args__ = (
+        Index("ComplianceReport_generatedByUserId_generatedAt_idx", "generatedByUserId", "generatedAt"),
+        Index("ComplianceReport_type_status_idx", "type", "status"),
     )

@@ -1,4 +1,4 @@
-from __future__ import annotations
+# from __future__ import annotations
 
 from typing import Literal, Optional
 
@@ -18,3 +18,6 @@ class AssistantIn(BaseModel):
     # so this field is informational only.
     role: Optional[ROLE_OPTIONS] = None
     userEmail: Optional[EmailStr] = None
+
+
+AssistantIn.model_rebuild()

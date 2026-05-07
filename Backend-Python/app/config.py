@@ -1,4 +1,4 @@
-from __future__ import annotations
+# from __future__ import annotations
 
 import os
 import re
@@ -39,6 +39,8 @@ class Settings(BaseSettings):
 
     ANTHROPIC_API_KEY: str = ""
     GROQ_API_KEY: str = ""
+
+    GOOGLE_CLIENT_ID: str ="857307498595-jg34580md4f44ht3uhr3lftsjthsc54v.apps.googleusercontent.com"
 
     AUTH_DEMO_MODE: bool = True
 

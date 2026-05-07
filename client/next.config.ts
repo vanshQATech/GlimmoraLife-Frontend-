@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
         { source: "/api/underwriter/:path*", destination: `${BACKEND_URL}/api/underwriter/:path*` },
         { source: "/api/manager/:path*",     destination: `${BACKEND_URL}/api/manager/:path*` },
         { source: "/api/admin/:path*",       destination: `${BACKEND_URL}/api/admin/:path*` },
+        { source: "/api/regulator/:path*",   destination: `${BACKEND_URL}/api/regulator/:path*` },
 
         // AI streaming (chat + underwriter copilot)
         { source: "/api/ai/:path*", destination: `${BACKEND_URL}/api/ai/:path*` },
