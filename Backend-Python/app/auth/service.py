@@ -101,7 +101,11 @@ def signup(
     if existing:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Account already exists for this email")
 
-    verified = otp.is_verified(db, email)
+    if not otp.is_verified(db, email):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please verify your email with the OTP first",
+        )
 
     rest_profile = dict(profile or {})
     profile_phone = rest_profile.pop("phone", None) if isinstance(rest_profile.get("phone"), str) else None
@@ -115,14 +119,13 @@ def signup(
         role=role,
         phone=normalized_phone,
         profile=rest_profile if rest_profile else None,
-        emailVerified=verified,
+        emailVerified=True,
     )
     db.add(user)
     db.commit()
     db.refresh(user)
 
-    if verified:
-        otp.consume(db, email)
+    otp.consume(db, email)
 
     tokens = _issue_tokens(db, user, ip=ip, user_agent=user_agent)
     return {

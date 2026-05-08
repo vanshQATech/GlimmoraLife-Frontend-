@@ -31,11 +31,11 @@ class Settings(BaseSettings):
 
     FRONTEND_ORIGIN: str = "http://localhost:3000"
 
-    SMTP_HOST: str = ""
-    SMTP_PORT: int = 587
-    SMTP_USER: str = ""
-    SMTP_PASS: str = ""
-    SMTP_FROM: str = "Glimmora <no-reply@glimmora.ai>"
+    BREVO_SMTP_HOST: str = ""
+    BREVO_SMTP_PORT: int = 587
+    BREVO_SMTP_LOGIN: str = ""
+    BREVO_SMTP_PASSWORD: str = ""
+    EMAIL_FROM: str = ""
 
     ANTHROPIC_API_KEY: str = ""
     GROQ_API_KEY: str = ""

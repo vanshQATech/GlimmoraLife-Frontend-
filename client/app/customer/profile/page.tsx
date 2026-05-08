@@ -388,11 +388,6 @@ export default function CustomerProfilePage() {
   const [emailPreview, setEmailPreview] = useState<string | null>(null);
   const [emailOtpError, setEmailOtpError] = useState("");
 
-  const [mobileOtpSent, setMobileOtpSent] = useState(false);
-  const [mobileOtp, setMobileOtp] = useState("");
-  const [mobileOtpDemo, setMobileOtpDemo] = useState<string | null>(null);
-  const [mobileOtpError, setMobileOtpError] = useState("");
-
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -438,7 +433,6 @@ export default function CustomerProfilePage() {
     else if ((age ?? 0) < 18) e.dob = "You must be at least 18 years old";
     if (!p.gender) e.gender = "Select a gender";
     if (!MOBILE_RE.test(p.mobile.trim())) e.mobile = "Enter a valid Indian mobile number";
-    if (!p.mobileVerified) e.mobile = e.mobile ?? "Verify your mobile with OTP";
     if (!EMAIL_RE.test(p.email.trim())) e.email = "Enter a valid email";
     if (!p.emailVerified) e.email = e.email ?? "Verify your email with OTP";
     if (!p.addressLine1.trim()) e.addressLine1 = "Address is required";
@@ -485,9 +479,6 @@ export default function CustomerProfilePage() {
     setEmailOtp("");
     setEmailOtpSent(false);
     setEmailPreview(null);
-    setMobileOtp("");
-    setMobileOtpSent(false);
-    setMobileOtpDemo(null);
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {}
@@ -562,29 +553,6 @@ export default function CustomerProfilePage() {
       setEmailOtpError("Network error");
     } finally {
       setEmailOtpBusy(false);
-    }
-  };
-
-  const sendMobileOtp = () => {
-    setMobileOtpError("");
-    if (!MOBILE_RE.test(p.mobile.trim())) {
-      setMobileOtpError("Enter a valid mobile number first");
-      return;
-    }
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    setMobileOtpDemo(code);
-    setMobileOtpSent(true);
-  };
-
-  const verifyMobileOtp = () => {
-    if (mobileOtp === mobileOtpDemo) {
-      set("mobileVerified", true);
-      setMobileOtpSent(false);
-      setMobileOtp("");
-      setMobileOtpDemo(null);
-      setMobileOtpError("");
-    } else {
-      setMobileOtpError("Incorrect code");
     }
   };
 
@@ -697,39 +665,15 @@ export default function CustomerProfilePage() {
           </Field>
 
           <Field label="Mobile number" required error={errors.mobile}>
-            <div className="flex gap-2">
-              <div className="relative flex-1">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-                <input
-                  className={`${inputCls} pl-9`}
-                  value={p.mobile}
-                  onChange={(e) => { set("mobile", e.target.value); set("mobileVerified", false); }}
-                  placeholder="+91 98765 43210"
-                  disabled={p.mobileVerified}
-                />
-              </div>
-              {p.mobileVerified ? (
-                <VerifyBadge state={true} />
-              ) : !mobileOtpSent ? (
-                <button type="button" onClick={sendMobileOtp} className="px-3 py-2 rounded-lg bg-slate-100 text-xs font-medium text-[#8B6247] hover:bg-slate-200 transition-colors">Send OTP</button>
-              ) : null}
+            <div className="relative">
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <input
+                className={`${inputCls} pl-9`}
+                value={p.mobile}
+                onChange={(e) => set("mobile", e.target.value)}
+                placeholder="+91 98765 43210"
+              />
             </div>
-            {mobileOtpSent && !p.mobileVerified && (
-              <div className="mt-2 p-2.5 rounded-lg bg-slate-50 space-y-2">
-                <div className="text-[10px] text-[#C4956A] uppercase tracking-wider">Demo OTP: {mobileOtpDemo} (SMS not wired; enter this code)</div>
-                <div className="flex gap-2">
-                  <input
-                    className={inputCls}
-                    value={mobileOtp}
-                    onChange={(e) => setMobileOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                    placeholder="6-digit code"
-                    maxLength={6}
-                  />
-                  <button type="button" onClick={verifyMobileOtp} className="px-3 py-2 rounded-lg bg-emerald-50 text-xs font-medium text-emerald-700 hover:bg-emerald-100 transition-colors">Verify</button>
-                </div>
-                {mobileOtpError && <div className="text-[11px] text-red-600">{mobileOtpError}</div>}
-              </div>
-            )}
           </Field>
 
           <Field label="Email address" required error={errors.email}>
