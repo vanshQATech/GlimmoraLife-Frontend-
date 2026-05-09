@@ -1,0 +1,404 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import {
+  FileText,
+  Sparkles,
+  Search,
+  Copy,
+  Check,
+  Send,
+  HeartPulse,
+  ChevronDown,
+  Stethoscope,
+  ClipboardList,
+  ArrowRight,
+  Download,
+} from "lucide-react";
+import {
+  useApplications,
+  advanceStage,
+  addNote,
+  type Application,
+  type CaseStage,
+} from "@/app/lib/applicationsStore";
+import EmptyState from "../../components/EmptyState";
+
+const SLA_HOURS: Record<CaseStage, number> = {
+  submitted: 24,
+  ops_review: 48,
+  medical_pending: 48,
+  medical_review: 96,
+  uw_review: 72,
+  approved: 0,
+  referred: 0,
+  rejected: 0,
+};
+
+function bmiOf(a: Application): number | null {
+  const h = parseFloat(a.medical?.height ?? "");
+  const w = parseFloat(a.medical?.weight ?? "");
+  if (!h || !w) return null;
+  return w / Math.pow(h / 100, 2);
+}
+
+function severity(a: Application): "low" | "medium" | "high" {
+  const risk = a.riskScore ?? 0;
+  const pre = (a.medical?.preExisting ?? "").toLowerCase();
+  const chronic = pre && pre !== "none";
+  let s = 0;
+  if (risk >= 70) s += 2;
+  else if (risk >= 40) s += 1;
+  if (chronic) s += 1;
+  if (a.medical?.smoker) s += 1;
+  if ((a.customer?.age ?? 0) >= 55) s += 1;
+  return s >= 3 ? "high" : s >= 1 ? "medium" : "low";
+}
+
+function contradictionsFor(a: Application): string[] {
+  const out: string[] = [];
+  const pre = (a.medical?.preExisting ?? "").toLowerCase();
+  const medCount = (a.documents ?? []).filter((d) => d.docType === "Medical").length;
+  if (!a.medical?.smoker && (pre.includes("copd") || pre.includes("emphysema"))) {
+    out.push("Non-smoker declaration contradicts COPD / emphysema history");
+  }
+  if ((a.customer?.age ?? 0) < 30 && pre && pre !== "none") {
+    out.push(`Chronic condition at age ${a.customer.age} — requires specialist confirmation`);
+  }
+  if (pre.includes("diabet") && medCount === 0) out.push("Diabetes declared without supporting labs");
+  if (pre === "none" && (a.riskScore ?? 0) >= 75) out.push("Clean declaration despite high risk score");
+  return out;
+}
+
+function missingEvidenceFor(a: Application): string[] {
+  const evidence: string[] = [];
+  const medCount = (a.documents ?? []).filter((d) => d.docType === "Medical").length;
+  const pre = (a.medical?.preExisting ?? "").toLowerCase();
+  if (medCount === 0) evidence.push("Full medical report / physical");
+  if (a.medical?.smoker) evidence.push("Pulmonary function test");
+  if (pre.includes("diabet")) evidence.push("HbA1c (< 3 months)");
+  if (pre.includes("heart") || pre.includes("cardiac")) evidence.push("ECG + stress test");
+  if (pre.includes("hypertension") || pre.includes("bp")) evidence.push("BP log");
+  if (pre.includes("thyroid")) evidence.push("TSH / Free T4");
+  if ((a.customer?.age ?? 0) >= 50 && medCount === 0) evidence.push("Senior health checkup");
+  return evidence;
+}
+
+function buildSummary(a: Application, recommendation: "standard" | "loading" | "refer" | "decline"): string {
+  const bmi = bmiOf(a);
+  const pre = a.medical?.preExisting ?? "None";
+  const sev = severity(a);
+  const cons = contradictionsFor(a);
+  const miss = missingEvidenceFor(a);
+
+  const lines: string[] = [];
+  lines.push(`MEDICAL REVIEW SUMMARY — ${a.customer.name} (${a.id})`);
+  lines.push("");
+  lines.push(`Clinical profile`);
+  lines.push(
+    `• ${a.customer.age}-year-old ${a.medical?.smoker ? "smoker" : "non-smoker"}; ${
+      pre.toLowerCase() !== "none" ? `declared history: ${pre}` : "no declared chronic conditions"
+    }.`
+  );
+  if (bmi) lines.push(`• BMI ${bmi.toFixed(1)} (${bmi >= 30 ? "obese" : bmi >= 25 ? "overweight" : "normal"}).`);
+  lines.push(`• Overall risk score (from intake): ${a.riskScore}.`);
+  lines.push("");
+
+  lines.push(`Severity assessment`);
+  lines.push(
+    sev === "high"
+      ? "• HIGH clinical severity — multiple risk factors compound."
+      : sev === "medium"
+      ? "• MEDIUM clinical severity — manageable with appropriate loading."
+      : "• LOW clinical severity — profile within standard underwriting."
+  );
+  lines.push("");
+
+  if (cons.length > 0) {
+    lines.push(`Contradictions detected`);
+    cons.forEach((c) => lines.push(`• ${c}`));
+    lines.push("");
+  }
+
+  if (miss.length > 0) {
+    lines.push(`Missing evidence`);
+    miss.forEach((m) => lines.push(`• ${m}`));
+    lines.push("");
+  }
+
+  lines.push(`Recommendation to Underwriting`);
+  const recText: Record<typeof recommendation, string> = {
+    standard: "Accept at standard rates — no loading required.",
+    loading: "Accept with a medical loading reflecting chronic-condition and lifestyle risk.",
+    refer: "Refer to senior medical officer for second opinion before decisioning.",
+    decline: "Decline — clinical profile falls outside acceptable underwriting bounds.",
+  };
+  lines.push(`• ${recText[recommendation]}`);
+
+  lines.push("");
+  lines.push(`Generated by Glimmora AI Medical Summary · ${new Date().toLocaleString()}`);
+  return lines.join("\n");
+}
+
+export default function MedicalSummaryPage() {
+  const apps = useApplications();
+  const [search, setSearch] = useState("");
+  const [caseId, setCaseId] = useState<string | null>(null);
+  const [recommendation, setRecommendation] = useState<"standard" | "loading" | "refer" | "decline">("standard");
+  const [output, setOutput] = useState("");
+  const [edited, setEdited] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [flash, setFlash] = useState<string | null>(null);
+
+  const medicalOnly = useMemo(
+    () => apps.filter((a) => a.stage === "medical_pending" || a.stage === "medical_review"),
+    [apps]
+  );
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return medicalOnly;
+    return medicalOnly.filter(
+      (a) =>
+        a.id.toLowerCase().includes(q) ||
+        a.customer.name.toLowerCase().includes(q)
+    );
+  }, [medicalOnly, search]);
+
+  const selected = useMemo(() => (caseId ? apps.find((a) => a.id === caseId) : null), [caseId, apps]);
+
+  function regenerate() {
+    if (!selected) return;
+    setOutput(buildSummary(selected, recommendation));
+    setEdited(false);
+  }
+
+  function copy() {
+    if (!output) return;
+    navigator.clipboard.writeText(output);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  }
+
+  function download() {
+    if (!output || !selected) return;
+    const blob = new Blob([output], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `medical-summary-${selected.id}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function sendToUnderwriter() {
+    if (!selected || !output) return;
+    setBusy(true);
+    try {
+      await addNote(selected.id, "medical", "Medical Reviewer", output);
+      await advanceStage(selected.id, "uw_review", "Medical Reviewer", `Summary sent (${recommendation}).`);
+      setFlash("Summary sent to Underwriter");
+      setTimeout(() => setFlash(null), 2200);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6 animate-fade-in">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900">Medical Summary Generator</h1>
+        <p className="text-sm text-slate-500 mt-1">
+          AI drafts a decision-ready medical summary for any case — edit, then send to Underwriting.
+        </p>
+      </div>
+
+      {flash && (
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700 flex items-center gap-2">
+          <Check className="w-4 h-4" /> {flash}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Left: case picker */}
+        <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
+            <ClipboardList className="w-4 h-4 text-[#6366F1]" />
+            <h2 className="text-sm font-semibold text-slate-900">Select a case</h2>
+          </div>
+          <div className="p-3 border-b border-slate-100">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name or ID..."
+                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
+              />
+            </div>
+          </div>
+          <div className="max-h-[480px] overflow-y-auto">
+            {filtered.length === 0 ? (
+              <EmptyState icon={Stethoscope} title="No medical cases" description="Cases assigned to medical review will appear here." />
+            ) : (
+              <ul className="divide-y divide-slate-100">
+                {filtered.map((a) => {
+                  const sev = severity(a);
+                  const isActive = caseId === a.id;
+                  return (
+                    <li key={a.id}>
+                      <button
+                        onClick={() => setCaseId(a.id)}
+                        className={`w-full text-left px-5 py-3 hover:bg-slate-50 ${isActive ? "bg-[#6366F1]/5" : ""}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 min-w-0">
+                            <div className="text-sm text-slate-900 font-medium truncate">{a.customer.name}</div>
+                            <div className="text-[11px] text-slate-500 font-mono">{a.id}</div>
+                          </div>
+                          <span
+                            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                              sev === "high"
+                                ? "bg-red-50 text-red-700 border-red-500/30"
+                                : sev === "medium"
+                                ? "bg-amber-50 text-amber-700 border-amber-500/30"
+                                : "bg-emerald-50 text-emerald-700 border-emerald-500/30"
+                            }`}
+                          >
+                            {sev.toUpperCase()}
+                          </span>
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </div>
+
+        {/* Right: generator */}
+        <div className="lg:col-span-2 space-y-4">
+          {!selected ? (
+            <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-12 text-center">
+              <Sparkles className="w-10 h-10 text-[#6366F1] mx-auto mb-3" />
+              <h3 className="text-sm font-semibold text-slate-900">Pick a case to draft a summary</h3>
+              <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                The AI pulls profile, declarations, uploaded documents and contradictions to produce a structured summary.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-5">
+                <div className="flex items-start justify-between gap-4 flex-wrap">
+                  <div>
+                    <div className="text-xs font-mono text-[#6366F1]">{selected.id}</div>
+                    <h3 className="text-base font-semibold text-slate-900 mt-1">{selected.customer.name}</h3>
+                    <div className="text-xs text-slate-500 mt-0.5">
+                      Age {selected.customer.age} · {selected.plan?.name} · Risk {selected.riskScore}
+                    </div>
+                  </div>
+                  <Link
+                    href={`/medical/cases/${selected.id}`}
+                    className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA]"
+                  >
+                    Open full review <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
+                  <MiniStat label="BMI" value={bmiOf(selected)?.toFixed(1) ?? "—"} />
+                  <MiniStat label="Severity" value={severity(selected).toUpperCase()} />
+                  <MiniStat label="Contradictions" value={String(contradictionsFor(selected).length)} />
+                  <MiniStat label="Missing" value={String(missingEvidenceFor(selected).length)} />
+                </div>
+              </div>
+
+              <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#6366F1]/30 p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <Sparkles className="w-4 h-4 text-[#6366F1]" />
+                  <h3 className="text-sm font-semibold text-slate-900">AI Summary</h3>
+                  <div className="ml-auto flex items-center gap-2">
+                    <div className="relative">
+                      <select
+                        value={recommendation}
+                        onChange={(e) => setRecommendation(e.target.value as typeof recommendation)}
+                        className="appearance-none pl-3 pr-8 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
+                      >
+                        <option value="standard">Rec: Standard</option>
+                        <option value="loading">Rec: With Loading</option>
+                        <option value="refer">Rec: Refer senior</option>
+                        <option value="decline">Rec: Decline</option>
+                      </select>
+                      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+                    </div>
+                    <button
+                      onClick={regenerate}
+                      className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#4338CA] text-white text-[11px] font-semibold inline-flex items-center gap-1"
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      {output ? "Regenerate" : "Generate"}
+                    </button>
+                  </div>
+                </div>
+
+                {output ? (
+                  <textarea
+                    value={output}
+                    onChange={(e) => {
+                      setOutput(e.target.value);
+                      setEdited(true);
+                    }}
+                    rows={18}
+                    className="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs font-mono text-slate-700 focus:outline-none focus:border-[#6366F1]/40"
+                  />
+                ) : (
+                  <div className="rounded-xl bg-slate-50 border border-dashed border-slate-200 p-8 text-center">
+                    <FileText className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+                    <p className="text-xs text-slate-500">Click Generate to build a summary for this case.</p>
+                  </div>
+                )}
+
+                {output && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={copy}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-700 hover:bg-slate-50"
+                    >
+                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copied ? "Copied" : "Copy"}
+                    </button>
+                    <button
+                      onClick={download}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-700 hover:bg-slate-50"
+                    >
+                      <Download className="w-3.5 h-3.5" /> Download .txt
+                    </button>
+                    {edited && <span className="text-[10px] text-amber-600">· Edited</span>}
+                    <button
+                      onClick={sendToUnderwriter}
+                      disabled={busy}
+                      className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#4338CA] text-white text-xs font-semibold disabled:opacity-40"
+                    >
+                      <Send className="w-3.5 h-3.5" /> Send to Underwriter
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MiniStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+      <div className="text-[10px] uppercase tracking-wider text-slate-500">{label}</div>
+      <div className="text-sm font-semibold text-slate-900 mt-0.5">{value}</div>
+    </div>
+  );
+}
