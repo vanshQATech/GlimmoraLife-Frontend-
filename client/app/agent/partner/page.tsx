@@ -143,7 +143,7 @@ export default function PartnerDashboardPage() {
                 </div>
                 <div className="rounded-lg bg-white px-2 py-1.5">
                   <div className="text-slate-500">TAT</div>
-                  <div className="font-bold text-[#8B6247]">{w.avgTat ? `${w.avgTat}d` : "—"}</div>
+                  <div className="font-bold text-[#4338CA]">{w.avgTat ? `${w.avgTat}d` : "—"}</div>
                 </div>
                 <div className="rounded-lg bg-white px-2 py-1.5">
                   <div className="text-slate-500">In flight</div>
@@ -159,7 +159,7 @@ export default function PartnerDashboardPage() {
         <div className={`${cardCls} p-5`}>
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Stage funnel (all-time)</h3>
-            <Link href="/agent/proposals" className="text-xs text-slate-500 hover:text-[#8B6247]">Drill down →</Link>
+            <Link href="/agent/proposals" className="text-xs text-slate-500 hover:text-[#4338CA]">Drill down →</Link>
           </div>
           <div className="space-y-3">
             {stageCounts.map((s, i) => {
@@ -173,7 +173,7 @@ export default function PartnerDashboardPage() {
                     <span>
                       <span className="font-bold text-slate-900">{s.count}</span>
                       {i > 0 && (
-                        <span className={`ml-2 ${carryover >= 80 ? "text-emerald-700" : carryover >= 50 ? "text-[#8B6247]" : "text-red-700"}`}>
+                        <span className={`ml-2 ${carryover >= 80 ? "text-emerald-700" : carryover >= 50 ? "text-[#4338CA]" : "text-red-700"}`}>
                           {carryover}% carryover
                         </span>
                       )}
@@ -181,7 +181,7 @@ export default function PartnerDashboardPage() {
                   </div>
                   <div className="h-3 rounded-full bg-slate-100 overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#D4A574] to-[#8B6247]"
+                      className="h-full bg-gradient-to-r from-[#818CF8] to-[#4338CA]"
                       style={{ width: `${Math.max(2, pct)}%` }}
                     />
                   </div>
@@ -242,7 +242,7 @@ export default function PartnerDashboardPage() {
               const convRate = p.total > 0 ? Math.round((p.approved / p.total) * 100) : 0;
               return (
                 <div key={p.name} className="flex items-center gap-3 py-3">
-                  <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-white flex items-center justify-center text-xs font-bold">
+                  <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white flex items-center justify-center text-xs font-bold">
                     {i + 1}
                   </span>
                   <div className="flex-1 min-w-0">
@@ -261,7 +261,7 @@ export default function PartnerDashboardPage() {
 
       <div className={`${cardCls} p-4 bg-gradient-to-br from-white to-[#F6EBDC]/60`}>
         <div className="flex items-start gap-2.5">
-          <Sparkles className="w-4 h-4 text-[#8B6247] mt-0.5 shrink-0" />
+          <Sparkles className="w-4 h-4 text-[#4338CA] mt-0.5 shrink-0" />
           <p className="text-sm text-slate-700">
             <span className="font-semibold text-slate-900">Insight:</span>{" "}
             {primary.conversion >= 60

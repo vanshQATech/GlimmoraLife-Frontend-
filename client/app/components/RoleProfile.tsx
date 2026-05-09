@@ -312,8 +312,8 @@ function SectionCard({
     <div className="glass rounded-xl p-5">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-[#C4956A]/10 border border-[#C4956A]/20">
-            <Icon className="w-3.5 h-3.5 text-[#C4956A]" />
+          <div className="p-1.5 rounded-lg bg-[#6366F1]/10 border border-[#6366F1]/20">
+            <Icon className="w-3.5 h-3.5 text-[#6366F1]" />
           </div>
           <h3 className="text-sm font-semibold text-white">{title}</h3>
         </div>
@@ -349,7 +349,7 @@ function Toggle({
         disabled={inactive}
         onClick={() => !inactive && onChange(!value)}
         className={`relative inline-flex h-5 w-9 rounded-full transition-colors ${
-          value ? "bg-[#C4956A]" : "bg-white/10"
+          value ? "bg-[#6366F1]" : "bg-white/10"
         } ${inactive ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
         aria-pressed={value}
       >
@@ -396,7 +396,7 @@ function EditableText({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-label={label}
-          className="flex-1 px-2 py-1 rounded bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-[#C4956A]/40"
+          className="flex-1 px-2 py-1 rounded bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-[#6366F1]/40"
         />
       ) : (
         <span className="truncate">{value}</span>
@@ -425,7 +425,7 @@ function RoleSpecificSection({ role }: { role: RoleKey }) {
                     <div className="text-sm text-white">{p.name}</div>
                     <div className="text-[10px] text-slate-500">{p.status}</div>
                   </div>
-                  <span className="text-xs text-[#C4956A] font-medium">{p.tag}</span>
+                  <span className="text-xs text-[#6366F1] font-medium">{p.tag}</span>
                 </div>
               ))}
             </div>
@@ -486,7 +486,7 @@ function RoleSpecificSection({ role }: { role: RoleKey }) {
                 (t) => (
                   <span
                     key={t}
-                    className="text-[11px] px-2 py-0.5 rounded bg-[#C4956A]/10 text-[#C4956A] border border-[#C4956A]/20"
+                    className="text-[11px] px-2 py-0.5 rounded bg-[#6366F1]/10 text-[#6366F1] border border-[#6366F1]/20"
                   >
                     {t}
                   </span>
@@ -666,7 +666,7 @@ function RoleSpecificSection({ role }: { role: RoleKey }) {
               {["Users & Roles", "Rules", "Products", "Partners", "APIs"].map((t) => (
                 <span
                   key={t}
-                  className="text-[11px] px-2 py-0.5 rounded bg-[#C4956A]/10 text-[#C4956A] border border-[#C4956A]/20"
+                  className="text-[11px] px-2 py-0.5 rounded bg-[#6366F1]/10 text-[#6366F1] border border-[#6366F1]/20"
                 >
                   {t}
                 </span>
@@ -699,7 +699,7 @@ function RoleSpecificSection({ role }: { role: RoleKey }) {
               {["UW decisions", "Claims decisions", "Model logs", "Audit logs"].map((t) => (
                 <span
                   key={t}
-                  className="text-[11px] px-2 py-0.5 rounded bg-[#C4956A]/10 text-[#C4956A] border border-[#C4956A]/20"
+                  className="text-[11px] px-2 py-0.5 rounded bg-[#6366F1]/10 text-[#6366F1] border border-[#6366F1]/20"
                 >
                   {t}
                 </span>
@@ -876,7 +876,7 @@ export default function RoleProfile({ role }: RoleProfileProps) {
               </button>
               <button
                 onClick={saveEdit}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-xs text-white font-semibold hover:from-[#C4956A] hover:to-[#7a5438] transition-all shadow-md shadow-[#C4956A]/30"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-xs text-white font-semibold hover:from-[#6366F1] hover:to-[#7a5438] transition-all shadow-md shadow-[#6366F1]/30"
               >
                 <Save className="w-3.5 h-3.5" /> Save changes
               </button>
@@ -892,7 +892,7 @@ export default function RoleProfile({ role }: RoleProfileProps) {
               </button>
               <button
                 onClick={startEdit}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#C4956A]/30 bg-[#C4956A]/10 text-xs text-[#C4956A] hover:bg-[#C4956A]/20 transition-all"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#6366F1]/30 bg-[#6366F1]/10 text-xs text-[#6366F1] hover:bg-[#6366F1]/20 transition-all"
               >
                 <Edit3 className="w-3.5 h-3.5" /> Edit profile
               </button>
@@ -904,7 +904,7 @@ export default function RoleProfile({ role }: RoleProfileProps) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="space-y-6">
           <div className="glass rounded-xl p-6 text-center">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] flex items-center justify-center mx-auto text-2xl font-bold text-white shadow-lg shadow-[#C4956A]/30">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] flex items-center justify-center mx-auto text-2xl font-bold text-white shadow-lg shadow-[#6366F1]/30">
               {initials}
             </div>
             {editing ? (
@@ -912,12 +912,12 @@ export default function RoleProfile({ role }: RoleProfileProps) {
                 value={current.name}
                 onChange={(e) => update("name", e.target.value)}
                 aria-label="Full name"
-                className="mt-4 w-full text-center text-lg font-bold px-2 py-1 rounded bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#C4956A]/40"
+                className="mt-4 w-full text-center text-lg font-bold px-2 py-1 rounded bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#6366F1]/40"
               />
             ) : (
               <h2 className="text-lg font-bold text-white mt-4">{current.name}</h2>
             )}
-            <p className="text-xs text-[#C4956A] font-semibold mt-1">{base.displayName}</p>
+            <p className="text-xs text-[#6366F1] font-semibold mt-1">{base.displayName}</p>
             <p className="text-[11px] text-slate-500">{base.subtitle}</p>
             <div className="mt-4 space-y-2 text-xs text-left">
               <EditableText
@@ -985,7 +985,7 @@ export default function RoleProfile({ role }: RoleProfileProps) {
                   <select
                     value={current.language}
                     onChange={(e) => update("language", e.target.value)}
-                    className="text-xs bg-white/5 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-[#C4956A]/40"
+                    className="text-xs bg-white/5 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-[#6366F1]/40"
                   >
                     {LANGUAGES.map((l) => (
                       <option key={l} value={l} className="bg-[#0a0f1e]">
@@ -1005,7 +1005,7 @@ export default function RoleProfile({ role }: RoleProfileProps) {
                   <select
                     value={current.timezone}
                     onChange={(e) => update("timezone", e.target.value)}
-                    className="text-xs bg-white/5 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-[#C4956A]/40"
+                    className="text-xs bg-white/5 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-[#6366F1]/40"
                   >
                     {TIMEZONES.map((tz) => (
                       <option key={tz} value={tz} className="bg-[#0a0f1e]">
@@ -1027,7 +1027,7 @@ export default function RoleProfile({ role }: RoleProfileProps) {
                         onClick={() => update("density", d)}
                         className={`px-2 py-1 text-[11px] capitalize ${
                           current.density === d
-                            ? "bg-[#C4956A]/20 text-[#C4956A]"
+                            ? "bg-[#6366F1]/20 text-[#6366F1]"
                             : "text-slate-400 hover:bg-white/5"
                         }`}
                       >
@@ -1100,10 +1100,10 @@ export default function RoleProfile({ role }: RoleProfileProps) {
           <RoleSpecificSection role={role} />
 
           {current.showTips && (
-            <div className="glass rounded-xl p-5 border border-[#C4956A]/20 bg-gradient-to-br from-[#C4956A]/5 to-transparent">
+            <div className="glass rounded-xl p-5 border border-[#6366F1]/20 bg-gradient-to-br from-[#6366F1]/5 to-transparent">
               <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="w-4 h-4 text-[#C4956A]" />
-                <span className="text-xs font-semibold text-[#C4956A] uppercase tracking-widest">
+                <Sparkles className="w-4 h-4 text-[#6366F1]" />
+                <span className="text-xs font-semibold text-[#6366F1] uppercase tracking-widest">
                   Try asking the AI
                 </span>
               </div>
@@ -1112,7 +1112,7 @@ export default function RoleProfile({ role }: RoleProfileProps) {
                   <button
                     key={q}
                     disabled={!current.allowAI}
-                    className="w-full text-left px-3 py-2 rounded-lg bg-white/[0.03] border border-white/5 text-xs text-slate-300 hover:bg-white/5 hover:border-[#C4956A]/30 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full text-left px-3 py-2 rounded-lg bg-white/[0.03] border border-white/5 text-xs text-slate-300 hover:bg-white/5 hover:border-[#6366F1]/30 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     &quot;{q}&quot;
                   </button>

@@ -103,7 +103,7 @@ export default function OcrViewerPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-            <ScanText className="w-4 h-4 text-[#C4956A]" />
+            <ScanText className="w-4 h-4 text-[#6366F1]" />
             <h2 className="text-sm font-semibold text-slate-900">Cases with uploads</h2>
           </div>
           <div className="p-3 border-b border-slate-100">
@@ -113,7 +113,7 @@ export default function OcrViewerPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search..."
-                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
               />
             </div>
           </div>
@@ -131,7 +131,7 @@ export default function OcrViewerPage() {
                         setCaseId(a.id);
                         setDocIndex(0);
                       }}
-                      className={`w-full text-left px-5 py-3 hover:bg-slate-50 ${active ? "bg-[#C4956A]/5" : ""}`}
+                      className={`w-full text-left px-5 py-3 hover:bg-slate-50 ${active ? "bg-[#6366F1]/5" : ""}`}
                     >
                       <div className="flex items-center gap-2">
                         <div className="flex-1 min-w-0">
@@ -151,7 +151,7 @@ export default function OcrViewerPage() {
         <div className="lg:col-span-2 space-y-4">
           {!selected ? (
             <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-12 text-center">
-              <ScanText className="w-10 h-10 text-[#C4956A] mx-auto mb-3" />
+              <ScanText className="w-10 h-10 text-[#6366F1] mx-auto mb-3" />
               <h3 className="text-sm font-semibold text-slate-900">Pick a case to view OCR results</h3>
               <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                 Select a case from the left to inspect all extracted findings from its medical documents.
@@ -167,7 +167,7 @@ export default function OcrViewerPage() {
               <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-5">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
-                    <div className="text-xs font-mono text-[#C4956A]">{selected.id}</div>
+                    <div className="text-xs font-mono text-[#6366F1]">{selected.id}</div>
                     <h3 className="text-base font-semibold text-slate-900 mt-1">{selected.customer.name}</h3>
                     <div className="text-xs text-slate-500 mt-0.5">
                       Age {selected.customer.age} · {selected.plan?.name}
@@ -175,7 +175,7 @@ export default function OcrViewerPage() {
                   </div>
                   <Link
                     href={`/medical/cases/${selected.id}`}
-                    className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247]"
+                    className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA]"
                   >
                     Open full case <ArrowRight className="w-3 h-3" />
                   </Link>
@@ -185,7 +185,7 @@ export default function OcrViewerPage() {
                     <select
                       value={docIndex}
                       onChange={(e) => setDocIndex(Number(e.target.value))}
-                      className="w-full appearance-none px-3 py-2 pr-8 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+                      className="w-full appearance-none px-3 py-2 pr-8 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
                     >
                       {docs.map((d, i) => (
                         <option key={i} value={i}>
@@ -202,7 +202,7 @@ export default function OcrViewerPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-5">
                     <div className="flex items-center gap-2 mb-3">
-                      <FileText className="w-4 h-4 text-[#C4956A]" />
+                      <FileText className="w-4 h-4 text-[#6366F1]" />
                       <h3 className="text-sm font-semibold text-slate-900">Document</h3>
                     </div>
                     <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
@@ -226,9 +226,9 @@ export default function OcrViewerPage() {
                     </a>
                   </div>
 
-                  <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#C4956A]/30 p-5">
+                  <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#6366F1]/30 p-5">
                     <div className="flex items-center gap-2 mb-3">
-                      <Sparkles className="w-4 h-4 text-[#C4956A]" />
+                      <Sparkles className="w-4 h-4 text-[#6366F1]" />
                       <h3 className="text-sm font-semibold text-slate-900">AI-extracted content</h3>
                       <span className="ml-auto text-[10px] text-slate-500">{lines.length} lines</span>
                     </div>

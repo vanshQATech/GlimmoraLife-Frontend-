@@ -252,7 +252,7 @@ export default function RenewalsPage() {
                         </button>
                         <button
                           type="button"
-                          className="ml-2 px-2.5 py-1 rounded-md text-[12px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] hover:from-[#16a0a8] transition-colors"
+                          className="ml-2 px-2.5 py-1 rounded-md text-[12px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] hover:from-[#8B5CF6] transition-colors"
                         >
                           {r.status === "lapsed" ? "Reactivate" : "Remind"}
                         </button>

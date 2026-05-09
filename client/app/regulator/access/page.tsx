@@ -29,7 +29,7 @@ export default function AccessAudit() {
             Monitor user access patterns, session activity, and permission usage
           </p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
+        <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
           <Download className="w-4 h-4" />
           Export Audit Log
         </button>
@@ -38,7 +38,7 @@ export default function AccessAudit() {
       {/* Filters */}
       <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 p-5">
         <div className="flex items-center gap-2 mb-4">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Filters</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -48,7 +48,7 @@ export default function AccessAudit() {
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
             />
           </div>
           <div>
@@ -57,7 +57,7 @@ export default function AccessAudit() {
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
             />
           </div>
           <div>
@@ -65,7 +65,7 @@ export default function AccessAudit() {
             <select
               value={user}
               onChange={(e) => setUser(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
             >
               <option value="">All Users</option>
             </select>
@@ -75,7 +75,7 @@ export default function AccessAudit() {
             <select
               value={actionType}
               onChange={(e) => setActionType(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
             >
               <option value="">All Actions</option>
               <option value="login">Login</option>
@@ -93,7 +93,7 @@ export default function AccessAudit() {
           <select
             value={resource}
             onChange={(e) => setResource(e.target.value)}
-            className="w-full max-w-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+            className="w-full max-w-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
           >
             <option value="">All Resources</option>
             <option value="cases">Cases</option>
@@ -108,7 +108,7 @@ export default function AccessAudit() {
       {/* Access Log Table */}
       <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <UserCheck className="w-4 h-4 text-[#C4956A]" />
+          <UserCheck className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Access Log</h2>
           <span className="text-[10px] text-slate-500">(0 entries)</span>
         </div>
@@ -143,7 +143,7 @@ export default function AccessAudit() {
         {/* Login Frequency */}
         <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-            <LogIn className="w-4 h-4 text-[#C4956A]" />
+            <LogIn className="w-4 h-4 text-[#6366F1]" />
             <h2 className="text-sm font-semibold text-slate-900">Login Frequency</h2>
           </div>
           <div className="p-8 text-center">
@@ -158,7 +158,7 @@ export default function AccessAudit() {
         {/* Unusual Access Patterns */}
         <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-[#C4956A]" />
+            <AlertTriangle className="w-4 h-4 text-[#6366F1]" />
             <h2 className="text-sm font-semibold text-slate-900">Unusual Access Patterns</h2>
           </div>
           <div className="p-8 text-center">
@@ -173,7 +173,7 @@ export default function AccessAudit() {
         {/* Permission Usage */}
         <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-            <Key className="w-4 h-4 text-[#C4956A]" />
+            <Key className="w-4 h-4 text-[#6366F1]" />
             <h2 className="text-sm font-semibold text-slate-900">Permission Usage</h2>
           </div>
           <div className="p-8 text-center">

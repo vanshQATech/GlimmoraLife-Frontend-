@@ -1,14 +1,8 @@
 "use client";
 
-// Wrapper around fetch() that automatically attaches the Bearer access token
-// stored in localStorage under "auth.accessToken" after login/signup. The
-// FastAPI backend expects `Authorization: Bearer <jwt>` on all authenticated
-// /api/* routes; without it, requests fall through to a demo user (when
-// AUTH_DEMO_MODE=true) or fail with 401. Centralizing the header here means
-// individual call sites don't have to think about auth.
 export async function apiFetch(
   input: RequestInfo | URL,
-  init: RequestInit = {},
+  init: RequestInit & { _retry?: boolean } = {},
 ): Promise<Response> {
   const headers = new Headers(init.headers ?? {});
 
@@ -23,9 +17,26 @@ export async function apiFetch(
     headers.set("Content-Type", "application/json");
   }
 
-  return fetch(input, {
+  const res = await fetch(input, {
     ...init,
     headers,
     credentials: init.credentials ?? "include",
   });
+
+  // On 401: try refreshing the access token once, then replay the request.
+  // If refresh also fails, clear the session and redirect to login.
+  if (res.status === 401 && !init._retry && typeof window !== "undefined") {
+    const r = await fetch("/api/auth/refresh", { method: "POST", credentials: "include" });
+    if (r.ok) {
+      const { accessToken } = await r.json();
+      window.localStorage.setItem("auth.accessToken", accessToken);
+      return apiFetch(input, { ...init, _retry: true });
+    }
+    window.localStorage.removeItem("auth.accessToken");
+    window.localStorage.removeItem("auth.user");
+    window.location.href = "/";
+    return res;
+  }
+
+  return res;
 }

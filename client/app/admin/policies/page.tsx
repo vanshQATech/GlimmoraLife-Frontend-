@@ -81,7 +81,7 @@ export default function AdminPoliciesPage() {
                     </td>
                     <td className="px-5 py-3 text-sm text-slate-700">{a.plan.name}</td>
                     <td className="px-5 py-3 text-sm text-slate-700">{a.plan.cover}</td>
-                    <td className="px-5 py-3 text-sm text-[#C4956A]">{a.plan.premium}</td>
+                    <td className="px-5 py-3 text-sm text-[#6366F1]">{a.plan.premium}</td>
                     <td className="px-5 py-3 text-[11px] text-slate-500 inline-flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
                       {a.decidedAt ? new Date(a.decidedAt).toLocaleDateString() : "—"}

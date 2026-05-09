@@ -24,7 +24,7 @@ const roleBadge: Record<AdminUser["role"], string> = {
   Underwriter: "bg-slate-50 text-slate-700 border-slate-200",
   "Medical Reviewer": "bg-emerald-50 text-emerald-700 border-emerald-500/30",
   "Ops Reviewer": "bg-amber-50 text-amber-700 border-amber-500/30",
-  Agent: "bg-[#C4956A]/10 text-[#8B6247] border-[#C4956A]/30",
+  Agent: "bg-[#6366F1]/10 text-[#4338CA] border-[#6366F1]/30",
   Support: "bg-slate-50 text-slate-700 border-slate-200",
 };
 
@@ -133,7 +133,7 @@ export default function UsersPage() {
           </button>
           <button
             onClick={() => setShowInvite(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D4A574] via-[#C4956A] to-[#8B6247] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:shadow-md"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#4338CA] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:shadow-md"
           >
             <UserPlus className="w-3.5 h-3.5" /> Invite user
           </button>
@@ -155,7 +155,7 @@ export default function UsersPage() {
 
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Filters</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -165,14 +165,14 @@ export default function UsersPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name or email..."
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <div className="relative">
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as typeof roleFilter)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All roles</option>
               {Object.keys(roleBadge).map((r) => (
@@ -187,7 +187,7 @@ export default function UsersPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All statuses</option>
               <option value="Active">Active</option>
@@ -201,7 +201,7 @@ export default function UsersPage() {
 
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <Users className="w-4 h-4 text-[#C4956A]" />
+          <Users className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Users</h2>
           <span className="text-[10px] text-slate-500">({rows.length})</span>
         </div>
@@ -226,7 +226,7 @@ export default function UsersPage() {
                   <tr key={u.id} className="hover:bg-slate-50/60">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-white text-xs font-semibold flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white text-xs font-semibold flex items-center justify-center shrink-0">
                           {u.name
                             .split(" ")
                             .map((n) => n[0])
@@ -298,7 +298,7 @@ export default function UsersPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 mb-4">
-              <UserPlus className="w-4 h-4 text-[#C4956A]" />
+              <UserPlus className="w-4 h-4 text-[#6366F1]" />
               <h3 className="text-sm font-semibold text-slate-900">Invite new user</h3>
             </div>
             <label className="text-[10px] uppercase tracking-wider text-slate-500">Name</label>
@@ -306,7 +306,7 @@ export default function UsersPage() {
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="Full name"
-              className="w-full mt-1 mb-3 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full mt-1 mb-3 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
             <label className="text-[10px] uppercase tracking-wider text-slate-500">Email</label>
             <div className="relative mt-1 mb-3">
@@ -316,7 +316,7 @@ export default function UsersPage() {
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
                 placeholder="user@glimmora.ai"
-                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
               />
             </div>
             <label className="text-[10px] uppercase tracking-wider text-slate-500">Role</label>
@@ -324,7 +324,7 @@ export default function UsersPage() {
               <select
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value as AdminUser["role"])}
-                className="w-full appearance-none px-3 py-2 pr-8 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+                className="w-full appearance-none px-3 py-2 pr-8 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
               >
                 {Object.keys(roleBadge).map((r) => (
                   <option key={r} value={r}>
@@ -341,7 +341,7 @@ export default function UsersPage() {
               <button
                 onClick={invite}
                 disabled={!newName.trim() || !newEmail.trim()}
-                className="px-3 py-2 rounded-lg bg-gradient-to-r from-[#D4A574] via-[#C4956A] to-[#8B6247] text-white text-xs font-semibold disabled:opacity-40"
+                className="px-3 py-2 rounded-lg bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#4338CA] text-white text-xs font-semibold disabled:opacity-40"
               >
                 Send invite
               </button>

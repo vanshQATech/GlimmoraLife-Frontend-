@@ -142,15 +142,15 @@ export default function DecisionExplanationCard({ app }: { app: Application }) {
       </div>
 
       {improvements.length > 0 && (
-        <div className="mt-3 rounded-xl bg-[#C4956A]/5 border border-[#C4956A]/30 p-3">
+        <div className="mt-3 rounded-xl bg-[#6366F1]/5 border border-[#6366F1]/30 p-3">
           <div className="flex items-center gap-1.5 mb-2">
-            <Lightbulb className="w-3.5 h-3.5 text-[#C4956A]" />
-            <span className="text-xs font-semibold text-[#C4956A]">How you can improve</span>
+            <Lightbulb className="w-3.5 h-3.5 text-[#6366F1]" />
+            <span className="text-xs font-semibold text-[#6366F1]">How you can improve</span>
           </div>
           <ul className="space-y-1.5">
             {improvements.map((im, i) => (
               <li key={i} className="text-[11px] text-slate-300 flex gap-1.5">
-                <span className="text-[#C4956A]">→</span>
+                <span className="text-[#6366F1]">→</span>
                 {im}
               </li>
             ))}

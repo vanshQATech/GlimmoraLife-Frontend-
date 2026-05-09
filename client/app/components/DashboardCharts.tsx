@@ -119,19 +119,23 @@ export function DonutChart({ slices, size = 160, stroke = 22 }: DonutChartProps)
   );
 }
 
-// Default palette used across dashboards — blue/teal-leaning, low-saturation,
-// matches the "minimal, premium, enterprise" direction.
+// Aurora palette — cyan→indigo→violet→pink, matches the bright fintech
+// landing page direction. Values used across all role dashboards so a
+// recolor here recolors every chart.
 export const CHART_PALETTE = {
-  primary: "#0F6C74",   // teal-700
-  primarySoft: "#67C7CD",
-  navy: "#1E3A8A",
-  navySoft: "#6B8AD8",
-  amber: "#B7791F",
-  amberSoft: "#FBBF24",
-  red: "#C0392B",
-  redSoft: "#F87171",
-  green: "#2E7D32",
+  primary: "#6366F1",      // indigo-500 (brand)
+  primarySoft: "#A5B4FC",  // indigo-300
+  navy: "#4338CA",         // indigo-700 — deep accent
+  navySoft: "#818CF8",     // indigo-400
+  amber: "#F59E0B",
+  amberSoft: "#FDE68A",
+  red: "#EF4444",
+  redSoft: "#FCA5A5",
+  green: "#10B981",
   greenSoft: "#86EFAC",
   slate: "#475569",
-  slateSoft: "#94A3B8",
+  slateSoft: "#CBD5E1",
+  cyan: "#06B6D4",
+  violet: "#8B5CF6",
+  pink: "#EC4899",
 };

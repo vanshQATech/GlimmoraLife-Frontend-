@@ -109,7 +109,7 @@ export default function RulesPage() {
             onClick={() => setActiveTab(tab)}
             className={`px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
               activeTab === tab
-                ? "bg-[#C4956A]/15 text-[#C4956A] border border-[#C4956A]/30"
+                ? "bg-[#6366F1]/15 text-[#6366F1] border border-[#6366F1]/30"
                 : "text-slate-500 hover:text-slate-900 hover:bg-slate-50 border border-transparent"
             }`}
           >
@@ -125,7 +125,7 @@ export default function RulesPage() {
             setForm(emptyForm);
             setShowForm(true);
           }}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity"
         >
           <Plus className="w-4 h-4" />
           Add Rule
@@ -137,7 +137,7 @@ export default function RulesPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search rules..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
           />
         </div>
       </div>
@@ -145,7 +145,7 @@ export default function RulesPage() {
       {/* Table */}
       <div className="rounded-2xl bg-slate-50 backdrop-blur-sm border border-slate-200 overflow-hidden">
         <div className="px-5 py-3 border-b border-slate-200 flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-[#C4956A]" />
+          <BookOpen className="w-4 h-4 text-[#6366F1]" />
           <span className="text-sm font-semibold text-slate-900">{activeTab}</span>
         </div>
         <div className="overflow-x-auto">
@@ -180,7 +180,7 @@ export default function RulesPage() {
           <div className="w-full max-w-2xl mx-4 rounded-2xl bg-[#0a0f1e] border border-slate-200 shadow-2xl">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
               <div className="flex items-center gap-2">
-                <Settings className="w-5 h-5 text-[#C4956A]" />
+                <Settings className="w-5 h-5 text-[#6366F1]" />
                 <h3 className="text-lg font-semibold text-slate-900">Add New Rule</h3>
                 <span className="text-xs text-slate-500 bg-slate-50 px-2 py-0.5 rounded-full">
                   {activeTab}
@@ -204,7 +204,7 @@ export default function RulesPage() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Max Age Check"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
                 <div>
@@ -214,7 +214,7 @@ export default function RulesPage() {
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#6366F1]/40"
                   >
                     <option value="">Select Category</option>
                     {categories.map((c) => (
@@ -235,7 +235,7 @@ export default function RulesPage() {
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Describe what this rule checks..."
                   rows={2}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 resize-none"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 resize-none"
                 />
               </div>
 
@@ -247,7 +247,7 @@ export default function RulesPage() {
                   value={form.condition}
                   onChange={(e) => setForm({ ...form, condition: e.target.value })}
                   placeholder="e.g. applicant.age > threshold"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 font-mono"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 font-mono"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export default function RulesPage() {
                     value={form.thresholdValue}
                     onChange={(e) => setForm({ ...form, thresholdValue: e.target.value })}
                     placeholder="e.g. 65"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
                 <div>
@@ -271,7 +271,7 @@ export default function RulesPage() {
                     type="date"
                     value={form.effectiveDate}
                     onChange={(e) => setForm({ ...form, effectiveDate: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
               </div>
@@ -288,7 +288,7 @@ export default function RulesPage() {
                       onClick={() => toggleProduct(p)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                         form.products.includes(p)
-                          ? "bg-[#C4956A]/15 text-[#C4956A] border-[#C4956A]/30"
+                          ? "bg-[#6366F1]/15 text-[#6366F1] border-[#6366F1]/30"
                           : "bg-slate-50 text-slate-500 border-slate-200 hover:border-slate-200"
                       }`}
                     >
@@ -307,7 +307,7 @@ export default function RulesPage() {
                   onChange={(e) => setForm({ ...form, versionNotes: e.target.value })}
                   placeholder="Notes about this version of the rule..."
                   rows={2}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 resize-none"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 resize-none"
                 />
               </div>
             </div>
@@ -319,7 +319,7 @@ export default function RulesPage() {
               >
                 Cancel
               </button>
-              <button className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
+              <button className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
                 Create Rule
               </button>
             </div>

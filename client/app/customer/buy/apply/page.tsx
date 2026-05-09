@@ -242,7 +242,7 @@ function ApplyInner() {
 
       <div className="glass rounded-2xl p-6">
         <div className="flex items-center gap-3 mb-2">
-          <Shield className="w-5 h-5 text-[#C4956A]" />
+          <Shield className="w-5 h-5 text-[#6366F1]" />
           <h1 className="text-xl font-bold text-white">Apply: {plan.name}</h1>
         </div>
         <p className="text-xs text-slate-400">Cover {plan.cover} · Premium {plan.premium} · Term {termYears} yr</p>
@@ -255,13 +255,13 @@ function ApplyInner() {
             const current = step === s.n;
             return (
               <div key={s.n} className="flex items-center flex-1">
-                <div className={`flex items-center gap-1.5 ${done || current ? "text-[#C4956A]" : "text-slate-600"}`}>
+                <div className={`flex items-center gap-1.5 ${done || current ? "text-[#6366F1]" : "text-slate-600"}`}>
                   <div
                     className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold border ${
                       current
-                        ? "bg-[#C4956A] text-white border-[#C4956A]"
+                        ? "bg-[#6366F1] text-white border-[#6366F1]"
                         : done
-                        ? "bg-[#C4956A]/20 text-[#C4956A] border-[#C4956A]/40"
+                        ? "bg-[#6366F1]/20 text-[#6366F1] border-[#6366F1]/40"
                         : "bg-white/5 text-slate-500 border-white/10"
                     }`}
                   >
@@ -270,7 +270,7 @@ function ApplyInner() {
                   <span className="text-[10px] hidden sm:inline">{s.label}</span>
                 </div>
                 {i < steps.length - 1 && (
-                  <div className={`flex-1 h-px mx-1 ${done ? "bg-[#C4956A]/40" : "bg-white/10"}`} />
+                  <div className={`flex-1 h-px mx-1 ${done ? "bg-[#6366F1]/40" : "bg-white/10"}`} />
                 )}
               </div>
             );
@@ -359,7 +359,7 @@ function ApplyInner() {
                 value={preExisting}
                 onChange={(e) => setPreExisting(e.target.value)}
                 placeholder="Specify the conditions"
-                className="mt-3 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+                className="mt-3 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
                 rows={2}
               />
             )}
@@ -385,7 +385,7 @@ function ApplyInner() {
               <select
                 value={nomRel}
                 onChange={(e) => setNomRel(e.target.value)}
-                className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#C4956A]/40"
+                className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#6366F1]/40"
               >
                 <option value="">Select...</option>
                 <option>Father</option>
@@ -423,7 +423,7 @@ function ApplyInner() {
             <textarea
               value={nomAddress}
               onChange={(e) => setNomAddress(e.target.value)}
-              className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#C4956A]/40"
+              className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#6366F1]/40"
               rows={2}
             />
           </div>
@@ -445,7 +445,7 @@ function ApplyInner() {
                 onClick={() => setPendingType(t)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border ${
                   pendingType === t
-                    ? "bg-[#C4956A]/10 text-[#C4956A] border-[#C4956A]/30"
+                    ? "bg-[#6366F1]/10 text-[#6366F1] border-[#6366F1]/30"
                     : "text-slate-400 border-white/10 hover:bg-white/5"
                 }`}
               >
@@ -454,7 +454,7 @@ function ApplyInner() {
             ))}
           </div>
 
-          <label className="block border-2 border-dashed border-white/10 rounded-xl p-6 text-center cursor-pointer hover:border-[#C4956A]/40 transition-all">
+          <label className="block border-2 border-dashed border-white/10 rounded-xl p-6 text-center cursor-pointer hover:border-[#6366F1]/40 transition-all">
             <Upload className="w-6 h-6 mx-auto text-slate-400" />
             <div className="text-sm text-white mt-2">Upload {pendingType}</div>
             <div className="text-[11px] text-slate-500">
@@ -462,7 +462,7 @@ function ApplyInner() {
               {pendingType === "Income Proof" && "Salary slip / bank statement / ITR"}
               {pendingType === "Medical" && "Health checkup / medical reports"}
             </div>
-            <div className="text-[10px] text-[#C4956A] mt-2">
+            <div className="text-[10px] text-[#6366F1] mt-2">
               Surname detection: include &quot;{name ? name.split(/\s+/).slice(-1)[0] : "yoursurname"}&quot; in the filename (e.g. &quot;{name ? name.split(/\s+/).slice(-1)[0].toLowerCase() : "kumar"}_aadhaar.pdf&quot;)
             </div>
             <input type="file" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />
@@ -534,7 +534,7 @@ function ApplyInner() {
                   onClick={() => setFrequency(f)}
                   className={`px-3 py-2 rounded-lg text-xs font-medium border ${
                     frequency === f
-                      ? "bg-[#C4956A]/15 text-[#C4956A] border-[#C4956A]/40"
+                      ? "bg-[#6366F1]/15 text-[#6366F1] border-[#6366F1]/40"
                       : "text-slate-400 border-white/10 hover:bg-white/5"
                   }`}
                 >
@@ -550,7 +550,7 @@ function ApplyInner() {
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="mt-1 w-full sm:w-auto rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#C4956A]/40"
+              className="mt-1 w-full sm:w-auto rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#6366F1]/40"
             />
             <p className="text-[10px] text-slate-500 mt-1">Subsequent installments fall on the same day of each {frequency === "Monthly" ? "month" : frequency === "Quarterly" ? "quarter" : frequency === "Half-Yearly" ? "half-year" : "year"}.</p>
           </div>
@@ -566,7 +566,7 @@ function ApplyInner() {
           {scheduleData && (
             <div className="mt-5">
               <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
-                <Calendar className="w-3.5 h-3.5 text-[#C4956A]" />
+                <Calendar className="w-3.5 h-3.5 text-[#6366F1]" />
                 <span>Upcoming schedule (first {Math.min(6, scheduleData.schedule.length)} of {scheduleData.totalInstallments})</span>
               </div>
               <div className="rounded-xl bg-white/5 border border-white/10 divide-y divide-white/5">
@@ -576,7 +576,7 @@ function ApplyInner() {
                     <span className="text-white flex-1 text-center">
                       {s.date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
                     </span>
-                    <span className="text-[#C4956A] font-semibold">
+                    <span className="text-[#6366F1] font-semibold">
                       ₹{s.amount.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -649,7 +649,7 @@ function ApplyInner() {
             <button
               disabled={submitting}
               onClick={submit}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#8B6247] to-[#C4956A] text-white text-sm font-semibold disabled:opacity-40"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#4338CA] to-[#6366F1] text-white text-sm font-semibold disabled:opacity-40"
             >
               {submitting ? "Submitting..." : "Submit Application"}
             </button>
@@ -672,7 +672,7 @@ function Card({
   return (
     <div className="glass rounded-2xl p-6 space-y-4">
       <div className="flex items-center gap-2 text-sm font-semibold text-white">
-        <Icon className="w-4 h-4 text-[#C4956A]" />
+        <Icon className="w-4 h-4 text-[#6366F1]" />
         {title}
       </div>
       {children}
@@ -705,7 +705,7 @@ function Field({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+        className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
       />
     </div>
   );
@@ -745,13 +745,13 @@ function OtpField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={verified}
-          className="flex-1 rounded-lg bg-white/5 border border-white/10 p-2.5 text-sm text-white focus:outline-none focus:border-[#C4956A]/40 disabled:opacity-70"
+          className="flex-1 rounded-lg bg-white/5 border border-white/10 p-2.5 text-sm text-white focus:outline-none focus:border-[#6366F1]/40 disabled:opacity-70"
         />
         {!verified && (
           <button
             onClick={onSend}
             disabled={!value}
-            className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#C4956A]/10 border border-[#C4956A]/30 text-[#C4956A] text-xs font-semibold disabled:opacity-40"
+            className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#6366F1]/10 border border-[#6366F1]/30 text-[#6366F1] text-xs font-semibold disabled:opacity-40"
           >
             <Send className="w-3 h-3" /> {sent ? "Resend" : "Send OTP"}
           </button>
@@ -763,7 +763,7 @@ function OtpField({
             value={otp}
             onChange={(e) => onOtpChange(e.target.value)}
             placeholder="Enter 4-digit OTP"
-            className="flex-1 rounded-lg bg-white/5 border border-white/10 p-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+            className="flex-1 rounded-lg bg-white/5 border border-white/10 p-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
           />
           <button
             onClick={onVerify}
@@ -799,7 +799,7 @@ function YesNo({
         onClick={() => onChange("yes")}
         className={`px-5 py-2 rounded-lg text-xs font-medium border ${
           value === "yes"
-            ? "bg-[#C4956A]/20 text-[#C4956A] border-[#C4956A]/40"
+            ? "bg-[#6366F1]/20 text-[#6366F1] border-[#6366F1]/40"
             : "text-slate-400 border-white/10 hover:bg-white/5"
         }`}
       >
@@ -809,7 +809,7 @@ function YesNo({
         onClick={() => onChange("no")}
         className={`px-5 py-2 rounded-lg text-xs font-medium border ${
           value === "no"
-            ? "bg-[#C4956A]/20 text-[#C4956A] border-[#C4956A]/40"
+            ? "bg-[#6366F1]/20 text-[#6366F1] border-[#6366F1]/40"
             : "text-slate-400 border-white/10 hover:bg-white/5"
         }`}
       >
@@ -840,7 +840,7 @@ function Nav({
       <button
         disabled={!canNext}
         onClick={onNext}
-        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8B6247] to-[#C4956A] text-white text-sm font-medium disabled:opacity-40"
+        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#4338CA] to-[#6366F1] text-white text-sm font-medium disabled:opacity-40"
       >
         Next
       </button>

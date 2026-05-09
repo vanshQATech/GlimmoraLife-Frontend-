@@ -205,7 +205,7 @@ export default function ExceptionsPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
           Exceptions & Escalations
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#8B6247] bg-[#C4956A]/15 border border-[#C4956A]/30 px-2 py-0.5 rounded-full">
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#4338CA] bg-[#6366F1]/15 border border-[#6366F1]/30 px-2 py-0.5 rounded-full">
             <Sparkles className="w-3 h-3" /> AI Pattern Detection
           </span>
         </h1>
@@ -229,9 +229,9 @@ export default function ExceptionsPage() {
 
       {/* Unusual patterns */}
       {unusual.length > 0 && (
-        <div className="rounded-2xl border border-[#C4956A]/30 bg-gradient-to-br from-[#C4956A]/10 via-white to-white p-5">
+        <div className="rounded-2xl border border-[#6366F1]/30 bg-gradient-to-br from-[#6366F1]/10 via-white to-white p-5">
           <div className="flex items-center gap-2 mb-3">
-            <Sparkles className="w-4 h-4 text-[#C4956A]" />
+            <Sparkles className="w-4 h-4 text-[#6366F1]" />
             <h3 className="text-sm font-semibold text-slate-900">AI — unusual patterns today</h3>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -253,7 +253,7 @@ export default function ExceptionsPage() {
       {/* Filters */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Filters</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -263,14 +263,14 @@ export default function ExceptionsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search case, applicant, reason..."
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <div className="relative">
             <select
               value={kindFilter}
               onChange={(e) => setKindFilter(e.target.value as typeof kindFilter)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All types</option>
               <option value="high-risk">High Risk</option>
@@ -286,7 +286,7 @@ export default function ExceptionsPage() {
             <select
               value={sevFilter}
               onChange={(e) => setSevFilter(e.target.value as typeof sevFilter)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All severities</option>
               <option value="critical">Critical</option>
@@ -321,7 +321,7 @@ export default function ExceptionsPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <Link href={`/underwriter/cases/${ex.app.id}`} className="text-sm text-slate-900 font-semibold hover:text-[#8B6247]">
+                        <Link href={`/underwriter/cases/${ex.app.id}`} className="text-sm text-slate-900 font-semibold hover:text-[#4338CA]">
                           {ex.app.customer.name}
                         </Link>
                         <span className="text-[11px] text-slate-500 font-mono">{ex.app.id}</span>
@@ -348,7 +348,7 @@ export default function ExceptionsPage() {
                     <div className="flex flex-col items-end gap-1.5 shrink-0">
                       <Link
                         href={`/underwriter/cases/${ex.app.id}`}
-                        className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247] font-semibold"
+                        className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA] font-semibold"
                       >
                         Review <ArrowRight className="w-3 h-3" />
                       </Link>

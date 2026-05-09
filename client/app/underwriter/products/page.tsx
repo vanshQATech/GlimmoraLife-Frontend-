@@ -149,7 +149,7 @@ export default function UnderwriterProductsPage() {
                 </div>
                 <div>
                   <div className="text-[9px] text-slate-500 uppercase tracking-wider">Premium</div>
-                  <div className="text-base font-semibold text-[#C4956A]">
+                  <div className="text-base font-semibold text-[#6366F1]">
                     ₹{(p.stats.totalPremium / 1000).toFixed(0)}k/yr
                   </div>
                 </div>

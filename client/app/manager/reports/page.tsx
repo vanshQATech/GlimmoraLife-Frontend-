@@ -110,7 +110,7 @@ function PerformanceInner() {
           <select
             value={selectedUw}
             onChange={(e) => setSelectedUw(e.target.value)}
-            className="appearance-none pl-4 pr-10 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+            className="appearance-none pl-4 pr-10 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
           >
             <option value="all">Entire team</option>
             {UW_TEAM.map((u) => (
@@ -123,13 +123,13 @@ function PerformanceInner() {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl border border-[#C4956A]/30 bg-gradient-to-br from-[#C4956A]/15 via-[#C4956A]/5 to-white p-5">
+      <div className="relative overflow-hidden rounded-2xl border border-[#6366F1]/30 bg-gradient-to-br from-[#6366F1]/15 via-[#6366F1]/5 to-white p-5">
         <div className="relative flex items-start gap-3">
-          <div className="p-2 rounded-xl bg-gradient-to-br from-[#D4A574] to-[#8B6247]">
+          <div className="p-2 rounded-xl bg-gradient-to-br from-[#818CF8] to-[#4338CA]">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div className="flex-1">
-            <div className="text-[10px] uppercase tracking-wider text-[#8B6247] font-semibold">AI Insight</div>
+            <div className="text-[10px] uppercase tracking-wider text-[#4338CA] font-semibold">AI Insight</div>
             <p className="text-sm text-slate-900 font-medium mt-0.5">
               {selectedUw === "all"
                 ? `Team handled ${kpis.decided} decisions · avg TAT ${kpis.avgTat}h · ${kpis.approvalRate}% approval rate · decision quality ${kpis.decisionQuality}/100.`
@@ -151,7 +151,7 @@ function PerformanceInner() {
       {/* Volume trend */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-[#C4956A]" />
+          <TrendingUp className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">14-day decision volume</h2>
         </div>
         <div className="p-5">
@@ -160,7 +160,7 @@ function PerformanceInner() {
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
                 <div className="w-full flex-1 flex items-end">
                   <div
-                    className="w-full rounded-t-md bg-gradient-to-t from-[#8B6247] via-[#C4956A] to-[#D4A574]"
+                    className="w-full rounded-t-md bg-gradient-to-t from-[#4338CA] via-[#6366F1] to-[#818CF8]"
                     style={{ height: `${Math.max(4, t.pct)}%` }}
                     title={`${t.n} decisions`}
                   />
@@ -179,7 +179,7 @@ function PerformanceInner() {
       {/* Team ranking table */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <BarChart3 className="w-4 h-4 text-[#C4956A]" />
+          <BarChart3 className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Team leaderboard</h2>
           <span className="ml-auto text-[10px] text-slate-500">Efficiency = decisions closed / assigned × TAT bonus</span>
         </div>
@@ -237,7 +237,7 @@ function PerformanceInner() {
                     <td className="px-5 py-3 text-right">
                       <Link
                         href={`/manager/reports?uw=${u.uw.id}`}
-                        className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247] font-semibold"
+                        className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA] font-semibold"
                       >
                         Drilldown <ArrowRight className="w-3 h-3" />
                       </Link>

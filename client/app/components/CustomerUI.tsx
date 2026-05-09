@@ -4,13 +4,16 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ChevronRight, ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 
-// Premium card shadow — hairline ring + a barely-there drop, with a
-// faint teal cast to thread the canvas to the sidebar accent.
+// Premium glass card — aurora fintech vibe. Translucent white with a strong
+// backdrop blur, a tri-color tinted shadow, and a top-edge highlight ring
+// so the card visibly "lifts" off the canvas.
 const softShadow =
-  "shadow-[0_1px_2px_rgba(15,42,56,0.04),0_2px_8px_rgba(15,108,116,0.05)]";
+  "shadow-[0_1px_0_rgba(255,255,255,0.95)_inset,0_2px_4px_rgba(15,23,42,0.04),0_12px_36px_rgba(99,102,241,0.10),0_2px_8px_rgba(236,72,153,0.04)]";
 
-export const cardCls = `bg-white rounded-xl ring-1 ring-[#E1ECEE] ${softShadow}`;
-export const innerCardCls = `bg-white rounded-lg ring-1 ring-[#E1ECEE] ${softShadow}`;
+export const cardCls =
+  `relative bg-white/75 backdrop-blur-2xl rounded-2xl border border-white/70 ${softShadow} transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/85 hover:border-indigo-200/70 hover:shadow-[0_1px_0_rgba(255,255,255,0.95)_inset,0_2px_4px_rgba(15,23,42,0.04),0_24px_48px_rgba(99,102,241,0.16),0_4px_12px_rgba(236,72,153,0.08)]`;
+export const innerCardCls =
+  `relative bg-white/95 rounded-xl border border-slate-100 ${softShadow}`;
 
 export function SectionCard({
   children,
@@ -89,7 +92,7 @@ export function TileCard({
 
 export function DashedTile({ label, href }: { label: string; href?: string }) {
   const inner = (
-    <div className="relative rounded-3xl h-40 border-2 border-dashed border-slate-300 bg-white/40 flex items-center justify-center hover:border-[#C4956A]/50 transition-colors cursor-pointer">
+    <div className="relative rounded-3xl h-40 border-2 border-dashed border-slate-300 bg-white/40 flex items-center justify-center hover:border-[#6366F1]/50 transition-colors cursor-pointer">
       <div className="flex flex-col items-center gap-1 text-slate-500">
         <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-xl leading-none">+</div>
         <div className="text-xs font-medium">{label}</div>
@@ -105,7 +108,7 @@ export function StatusPill({ tone, children }: { tone: "ok" | "warn" | "err" | "
     ok: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100",
     warn: "bg-amber-50 text-amber-700 ring-1 ring-amber-100",
     err: "bg-red-50 text-red-700 ring-1 ring-red-100",
-    info: "bg-[#E6F2F3] text-[#0F6C74] ring-1 ring-[#0F6C74]/15",
+    info: "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100",
     neutral: "bg-slate-50 text-slate-700 ring-1 ring-slate-200",
   };
   return <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold ${map[tone]}`}>{children}</span>;
@@ -134,10 +137,22 @@ export function PrimaryButton({
   href?: string;
   type?: "button" | "submit";
 }) {
-  const cls = `inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_1px_2px_rgba(15,108,116,0.3)] hover:from-[#16a0a8] hover:to-[#0F6C74] hover:shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_4px_12px_rgba(15,108,116,0.32)] transition-all`;
-  if (href) return <Link href={href} className={cls}>{children}</Link>;
+  const cls =
+    "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.22)_inset,0_4px_14px_rgba(99,102,241,0.30)] hover:shadow-[0_1px_0_rgba(255,255,255,0.22)_inset,0_8px_22px_rgba(99,102,241,0.42)] hover:-translate-y-0.5 transition-all bg-[length:200%_auto] hover:bg-right";
+  const style = {
+    backgroundImage:
+      "linear-gradient(110deg, #06b6d4 0%, #6366F1 50%, #8B5CF6 100%)",
+  } as React.CSSProperties;
+  if (href)
+    return (
+      <Link href={href} className={cls} style={style}>
+        {children}
+      </Link>
+    );
   return (
-    <button type={type} onClick={onClick} className={cls}>{children}</button>
+    <button type={type} onClick={onClick} className={cls} style={style}>
+      {children}
+    </button>
   );
 }
 
@@ -185,7 +200,7 @@ export const COLORS = {
   images: "#4A5FC1",
   videos: "#9DD3BF",
   free: "#1F2937",
-  primary: "#8B6247",
+  primary: "#4338CA",
 };
 
 // ─── Enterprise primitives ──────────────────────────────────────────────────
@@ -206,7 +221,10 @@ export function SectionHeader({
     <div className="flex items-end justify-between gap-4 mb-4">
       <div>
         {eyebrow && (
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-[#0F6C74] mb-1">
+          <div
+            className="text-[10px] font-bold uppercase tracking-widest mb-1 bg-clip-text text-transparent"
+            style={{ backgroundImage: "linear-gradient(110deg, #06b6d4, #6366F1, #8B5CF6)" }}
+          >
             {eyebrow}
           </div>
         )}
@@ -236,7 +254,7 @@ export function StatCard({
 }) {
   const accent = {
     default: "bg-slate-100 text-slate-700",
-    blue: "bg-[#E6F2F3] text-[#0F6C74]",
+    blue: "bg-indigo-50 text-indigo-700",
     emerald: "bg-emerald-50 text-emerald-700",
     amber: "bg-amber-50 text-amber-700",
     red: "bg-red-50 text-red-700",
@@ -324,12 +342,12 @@ export function Timeline({ nodes }: { nodes: TimelineNode[] }) {
           n.state === "done"
             ? "bg-emerald-500 ring-emerald-100"
             : n.state === "current"
-              ? "bg-[#0F6C74] ring-[#E6F2F3] animate-pulse"
+              ? "bg-indigo-600 ring-indigo-100 animate-pulse"
               : n.state === "rejected"
                 ? "bg-red-500 ring-red-100"
                 : "bg-slate-300 ring-slate-100";
         const lineCls =
-          n.state === "done" ? "bg-emerald-200" : n.state === "current" ? "bg-[#A7DADF]" : "bg-slate-200";
+          n.state === "done" ? "bg-emerald-200" : n.state === "current" ? "bg-indigo-200" : "bg-slate-200";
         return (
           <li key={i} className="relative pl-8 pb-5 last:pb-0">
             {!isLast && <span className={`absolute left-[7px] top-4 bottom-0 w-0.5 ${lineCls}`} />}
@@ -365,13 +383,21 @@ export function ProgressSteps({
                   done
                     ? "bg-emerald-500 text-white ring-emerald-100"
                     : current
-                      ? "bg-[#0F6C74] text-white ring-[#E6F2F3]"
+                      ? "text-white ring-indigo-100 shadow-md shadow-indigo-500/30"
                       : "bg-white text-slate-400 ring-slate-100 border border-slate-200"
                 }`}
+                style={
+                  current
+                    ? {
+                        background:
+                          "linear-gradient(135deg, #06b6d4 0%, #6366F1 50%, #8B5CF6 100%)",
+                      }
+                    : undefined
+                }
               >
                 {done ? "✓" : i + 1}
               </div>
-              <div className={`text-[11px] font-semibold tracking-wide ${current ? "text-[#0F6C74]" : done ? "text-slate-700" : "text-slate-400"}`}>
+              <div className={`text-[11px] font-semibold tracking-wide ${current ? "text-indigo-700" : done ? "text-slate-700" : "text-slate-400"}`}>
                 {s}
               </div>
             </div>
@@ -409,7 +435,7 @@ export function Tabs<T extends string>({
             type="button"
             onClick={() => onChange(t.id)}
             className={`relative px-4 py-2.5 text-[13px] font-semibold transition-colors ${
-              isActive ? "text-[#0F6C74]" : "text-slate-600 hover:text-slate-900"
+              isActive ? "text-indigo-700" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <span className="inline-flex items-center gap-2">
@@ -417,14 +443,19 @@ export function Tabs<T extends string>({
               {t.count !== undefined && (
                 <span
                   className={`text-[10px] font-bold rounded-full px-1.5 py-0.5 ${
-                    isActive ? "bg-[#E6F2F3] text-[#0F6C74]" : "bg-slate-100 text-slate-600"
+                    isActive ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-600"
                   }`}
                 >
                   {t.count}
                 </span>
               )}
             </span>
-            {isActive && <span className="absolute left-2 right-2 -bottom-px h-0.5 bg-[#0F6C74] rounded-full" />}
+            {isActive && (
+              <span
+                className="absolute left-2 right-2 -bottom-px h-0.5 rounded-full"
+                style={{ background: "linear-gradient(110deg, #06b6d4, #6366F1, #8B5CF6)" }}
+              />
+            )}
           </button>
         );
       })}
@@ -467,7 +498,7 @@ export function Breadcrumbs({
       {items.map((it, i) => (
         <span key={i} className="inline-flex items-center gap-1.5">
           {it.href ? (
-            <Link href={it.href} className="hover:text-[#0F6C74] transition-colors">
+            <Link href={it.href} className="hover:text-indigo-600 transition-colors">
               {it.label}
             </Link>
           ) : (
@@ -502,7 +533,7 @@ export function Badge({
   dot?: boolean;
 }) {
   const map = {
-    blue: { bg: "bg-[#E6F2F3] text-[#0F6C74] ring-[#0F6C74]/15", dot: "bg-[#0F6C74]" },
+    blue: { bg: "bg-indigo-50 text-indigo-700 ring-indigo-100", dot: "bg-indigo-500" },
     green: { bg: "bg-emerald-50 text-emerald-700 ring-emerald-100", dot: "bg-emerald-500" },
     amber: { bg: "bg-amber-50 text-amber-700 ring-amber-100", dot: "bg-amber-500" },
     red: { bg: "bg-red-50 text-red-700 ring-red-100", dot: "bg-red-500" },

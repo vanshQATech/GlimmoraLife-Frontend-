@@ -61,7 +61,7 @@ export default function ClaimProgressTracker({ claim }: { claim: Claim }) {
   return (
     <div className="glass rounded-2xl p-5">
       <div className="flex items-center gap-2 mb-5">
-        <Activity className="w-4 h-4 text-[#C4956A]" />
+        <Activity className="w-4 h-4 text-[#6366F1]" />
         <h3 className="text-sm font-semibold text-white">Claim Progress</h3>
         <span className="text-[9px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 rounded-full ml-auto inline-flex items-center gap-1">
           <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
@@ -76,7 +76,7 @@ export default function ClaimProgressTracker({ claim }: { claim: Claim }) {
             const isLast = i === stages.length - 1;
             const styleMap = {
               done: { bg: "bg-emerald-500", ring: "ring-emerald-500/40", text: "text-emerald-400", line: "bg-emerald-500/50" },
-              current: { bg: "bg-[#C4956A]", ring: "ring-[#C4956A]/40", text: "text-[#C4956A]", line: "bg-white/10" },
+              current: { bg: "bg-[#6366F1]", ring: "ring-[#6366F1]/40", text: "text-[#6366F1]", line: "bg-white/10" },
               pending: { bg: "bg-white/10", ring: "ring-white/5", text: "text-slate-500", line: "bg-white/10" },
               failed: { bg: "bg-red-500", ring: "ring-red-500/40", text: "text-red-400", line: "bg-red-500/50" },
             };
@@ -107,7 +107,7 @@ export default function ClaimProgressTracker({ claim }: { claim: Claim }) {
             const Icon = s.icon;
             const styleMap = {
               done: { bg: "bg-emerald-500", text: "text-emerald-400" },
-              current: { bg: "bg-[#C4956A]", text: "text-[#C4956A]" },
+              current: { bg: "bg-[#6366F1]", text: "text-[#6366F1]" },
               pending: { bg: "bg-white/10", text: "text-slate-500" },
               failed: { bg: "bg-red-500", text: "text-red-400" },
             };

@@ -79,7 +79,7 @@ export default function ProductsPage() {
             setForm(emptyForm);
             setShowForm(true);
           }}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity"
         >
           <Plus className="w-4 h-4" />
           Add Product
@@ -91,7 +91,7 @@ export default function ProductsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
           />
         </div>
 
@@ -100,7 +100,7 @@ export default function ProductsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="pl-10 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#C4956A]/40"
+            className="pl-10 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#6366F1]/40"
           >
             <option value="">All Statuses</option>
             {statusOptions.map((s) => (
@@ -146,7 +146,7 @@ export default function ProductsPage() {
           <div className="w-full max-w-2xl mx-4 rounded-2xl bg-[#0a0f1e] border border-slate-200 shadow-2xl">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
               <div className="flex items-center gap-2">
-                <PackagePlus className="w-5 h-5 text-[#C4956A]" />
+                <PackagePlus className="w-5 h-5 text-[#6366F1]" />
                 <h3 className="text-lg font-semibold text-slate-900">Add New Product</h3>
               </div>
               <button
@@ -167,7 +167,7 @@ export default function ProductsPage() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Term Life Shield"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
                 <div>
@@ -175,7 +175,7 @@ export default function ProductsPage() {
                   <select
                     value={form.type}
                     onChange={(e) => setForm({ ...form, type: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#6366F1]/40"
                   >
                     <option value="">Select Type</option>
                     {productTypes.map((t) => (
@@ -196,7 +196,7 @@ export default function ProductsPage() {
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Product description..."
                   rows={2}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 resize-none"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 resize-none"
                 />
               </div>
 
@@ -210,7 +210,7 @@ export default function ProductsPage() {
                     value={form.minSumAssured}
                     onChange={(e) => setForm({ ...form, minSumAssured: e.target.value })}
                     placeholder="e.g. 500000"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
                 <div>
@@ -222,7 +222,7 @@ export default function ProductsPage() {
                     value={form.maxSumAssured}
                     onChange={(e) => setForm({ ...form, maxSumAssured: e.target.value })}
                     placeholder="e.g. 50000000"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
               </div>
@@ -235,7 +235,7 @@ export default function ProductsPage() {
                     value={form.minAge}
                     onChange={(e) => setForm({ ...form, minAge: e.target.value })}
                     placeholder="18"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
                 <div>
@@ -245,7 +245,7 @@ export default function ProductsPage() {
                     value={form.maxAge}
                     onChange={(e) => setForm({ ...form, maxAge: e.target.value })}
                     placeholder="65"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
                 <div>
@@ -257,7 +257,7 @@ export default function ProductsPage() {
                     value={form.minTerm}
                     onChange={(e) => setForm({ ...form, minTerm: e.target.value })}
                     placeholder="5"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
                 <div>
@@ -269,7 +269,7 @@ export default function ProductsPage() {
                     value={form.maxTerm}
                     onChange={(e) => setForm({ ...form, maxTerm: e.target.value })}
                     placeholder="30"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 </div>
               </div>
@@ -283,7 +283,7 @@ export default function ProductsPage() {
                   onChange={(e) => setForm({ ...form, medicalRequirements: e.target.value })}
                   placeholder="Define medical examination requirements..."
                   rows={3}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 resize-none"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 resize-none"
                 />
               </div>
 
@@ -296,7 +296,7 @@ export default function ProductsPage() {
                   onChange={(e) => setForm({ ...form, eligibilityRules: e.target.value })}
                   placeholder="Define eligibility criteria..."
                   rows={3}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 resize-none"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 resize-none"
                 />
               </div>
 
@@ -329,7 +329,7 @@ export default function ProductsPage() {
               >
                 Cancel
               </button>
-              <button className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
+              <button className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
                 Create Product
               </button>
             </div>

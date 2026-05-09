@@ -120,10 +120,10 @@ export default function DecisionTrace() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Enter Case ID to trace decision..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
             />
           </div>
-          <button className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
+          <button className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
             Trace
           </button>
         </div>
@@ -144,11 +144,11 @@ export default function DecisionTrace() {
               <div key={step.step} className="relative flex gap-4">
                 {/* Vertical Line */}
                 <div className="flex flex-col items-center">
-                  <div className="w-10 h-10 rounded-full bg-[#0a0f1e] border-2 border-[#C4956A]/40 flex items-center justify-center z-10">
-                    <Icon className="w-4 h-4 text-[#C4956A]" />
+                  <div className="w-10 h-10 rounded-full bg-[#0a0f1e] border-2 border-[#6366F1]/40 flex items-center justify-center z-10">
+                    <Icon className="w-4 h-4 text-[#6366F1]" />
                   </div>
                   {idx < traceSteps.length - 1 && (
-                    <div className="w-px flex-1 bg-gradient-to-b from-[#C4956A]/30 to-white/5 min-h-[20px]" />
+                    <div className="w-px flex-1 bg-gradient-to-b from-[#6366F1]/30 to-white/5 min-h-[20px]" />
                   )}
                 </div>
 
@@ -157,7 +157,7 @@ export default function DecisionTrace() {
                   <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
                     <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold text-[#C4956A] bg-[#C4956A]/10 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-bold text-[#6366F1] bg-[#6366F1]/10 px-2 py-0.5 rounded-full">
                           STEP {step.step}
                         </span>
                         <h3 className="text-sm font-semibold text-slate-900">{step.title}</h3>

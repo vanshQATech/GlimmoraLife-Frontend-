@@ -129,7 +129,7 @@ export default function DecisionCenterPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
             Decision Center
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#8B6247] bg-[#C4956A]/15 border border-[#C4956A]/30 px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#4338CA] bg-[#6366F1]/15 border border-[#6366F1]/30 px-2 py-0.5 rounded-full">
               <Sparkles className="w-3 h-3" /> Core
             </span>
           </h1>
@@ -156,7 +156,7 @@ export default function DecisionCenterPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search applicant, case, plan..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
           />
         </div>
       </div>
@@ -164,7 +164,7 @@ export default function DecisionCenterPage() {
       {/* List */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <Gavel className="w-4 h-4 text-[#C4956A]" />
+          <Gavel className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Cases awaiting decision</h2>
           <span className="text-[10px] text-slate-500">({filtered.length})</span>
         </div>
@@ -187,7 +187,7 @@ export default function DecisionCenterPage() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <Link
                         href={`/underwriter/cases/${a.id}`}
-                        className="text-sm text-slate-900 font-semibold hover:text-[#8B6247]"
+                        className="text-sm text-slate-900 font-semibold hover:text-[#4338CA]"
                       >
                         {a.customer.name}
                       </Link>
@@ -211,7 +211,7 @@ export default function DecisionCenterPage() {
                   )}
                   <Link
                     href={`/underwriter/cases/${a.id}`}
-                    className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247] font-semibold"
+                    className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA] font-semibold"
                   >
                     Decide <ArrowRight className="w-3 h-3" />
                   </Link>

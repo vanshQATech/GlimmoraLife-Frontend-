@@ -22,7 +22,7 @@ const toneStyles: Record<InsightTone, { bg: string; border: string; text: string
 
 export default function AIInsightsCard({
   insights,
-  accentColor = "#C4956A",
+  accentColor = "#6366F1",
   title = "GlimmoraAI Insights",
 }: {
   insights: Insight[];

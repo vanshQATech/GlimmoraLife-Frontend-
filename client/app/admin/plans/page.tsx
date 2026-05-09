@@ -350,11 +350,11 @@ function FreqPill({ label, value, highlight }: { label: string; value?: number; 
   return (
     <div
       className={`rounded-lg p-1.5 text-center border ${
-        highlight ? "bg-[#C4956A]/10 border-[#C4956A]/30" : "bg-slate-50 border-slate-200"
+        highlight ? "bg-[#6366F1]/10 border-[#6366F1]/30" : "bg-slate-50 border-slate-200"
       }`}
     >
       <div className="text-[8px] text-slate-500 uppercase tracking-wider">{label}</div>
-      <div className={`text-[11px] font-semibold ${highlight ? "text-[#C4956A]" : "text-slate-900"}`}>
+      <div className={`text-[11px] font-semibold ${highlight ? "text-[#6366F1]" : "text-slate-900"}`}>
         {value ? `₹${value.toLocaleString("en-IN")}` : "—"}
       </div>
     </div>

@@ -106,7 +106,7 @@ export default function AuditPage() {
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#6366F1]/40"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function AuditPage() {
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#6366F1]/40"
               />
             </div>
           </div>
@@ -128,7 +128,7 @@ export default function AuditPage() {
               value={userFilter}
               onChange={(e) => setUserFilter(e.target.value)}
               placeholder="Filter by user..."
-              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <div>
@@ -136,7 +136,7 @@ export default function AuditPage() {
             <select
               value={actionFilter}
               onChange={(e) => setActionFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 appearance-none focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 appearance-none focus:outline-none focus:border-[#6366F1]/40"
             >
               <option value="">All Actions</option>
               {actionTypes.map((a) => (
@@ -153,7 +153,7 @@ export default function AuditPage() {
             <select
               value={resourceFilter}
               onChange={(e) => setResourceFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 appearance-none focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 appearance-none focus:outline-none focus:border-[#6366F1]/40"
             >
               <option value="">All Resources</option>
               {resourceTypes.map((r) => (
@@ -171,7 +171,7 @@ export default function AuditPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search events..."
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
               />
             </div>
           </div>

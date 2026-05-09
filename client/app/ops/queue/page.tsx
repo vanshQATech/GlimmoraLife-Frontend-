@@ -75,7 +75,7 @@ export default function WorkQueuePage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search case ID, customer, product..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
           />
         </div>
         <div className="relative">
@@ -83,7 +83,7 @@ export default function WorkQueuePage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="appearance-none pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+            className="appearance-none pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
           >
             <option value="all">All Status</option>
             <option value="New">New</option>
@@ -99,7 +99,7 @@ export default function WorkQueuePage() {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="appearance-none pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+            className="appearance-none pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
           >
             <option value="all">All Priority</option>
             <option value="High">High</option>
@@ -110,12 +110,12 @@ export default function WorkQueuePage() {
         </div>
         <input
           type="date"
-          className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#C4956A]/40"
+          className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#6366F1]/40"
           placeholder="From date"
         />
         <input
           type="date"
-          className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#C4956A]/40"
+          className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#6366F1]/40"
           placeholder="To date"
         />
       </div>
@@ -123,7 +123,7 @@ export default function WorkQueuePage() {
       {/* Table */}
       <div className="rounded-2xl bg-slate-50 backdrop-blur-xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 flex items-center gap-2">
-          <Inbox className="w-4 h-4 text-[#C4956A]" />
+          <Inbox className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">
             Cases ({filtered.length})
           </h2>
@@ -174,7 +174,7 @@ export default function WorkQueuePage() {
               <tbody className="divide-y divide-slate-100">
                 {filtered.map((item) => (
                   <tr key={item.caseId} className="hover:bg-slate-50">
-                    <td className="px-5 py-3 font-mono text-xs text-[#C4956A]">
+                    <td className="px-5 py-3 font-mono text-xs text-[#6366F1]">
                       {item.caseId}
                     </td>
                     <td className="px-5 py-3 text-slate-900">{item.customerName}</td>
@@ -193,7 +193,7 @@ export default function WorkQueuePage() {
                       <div className="flex items-center gap-2">
                         <div className="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[#C4956A]"
+                            className="h-full rounded-full bg-[#6366F1]"
                             style={{ width: `${item.completeness}%` }}
                           />
                         </div>

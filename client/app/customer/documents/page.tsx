@@ -35,7 +35,7 @@ export default function DocumentsPage() {
                   <p className="text-[11px] text-slate-500">{cat.description}</p>
                 </div>
               </div>
-              <div className="border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center hover:border-[#C4956A]/40 hover:bg-[#C4956A]/5 transition-all cursor-pointer">
+              <div className="border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center hover:border-[#6366F1]/40 hover:bg-[#6366F1]/5 transition-all cursor-pointer">
                 <Upload className="w-8 h-8 text-slate-400 mx-auto mb-2" />
                 <p className="text-xs text-slate-600 font-medium">Drag & drop files here</p>
                 <p className="text-[11px] text-slate-400 mt-1">or click to browse</p>
@@ -66,7 +66,7 @@ export default function DocumentsPage() {
                 <span className="text-xs text-slate-600">{doc.category}</span>
                 <span className="text-xs text-slate-500">{doc.uploadDate}</span>
                 <StatusPill tone="ok">{doc.status}</StatusPill>
-                <span className="text-xs text-[#8B6247] cursor-pointer hover:underline">View</span>
+                <span className="text-xs text-[#4338CA] cursor-pointer hover:underline">View</span>
               </div>
             ))}
           </div>

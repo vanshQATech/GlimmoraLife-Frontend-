@@ -122,7 +122,7 @@ export default function DocumentManagementPage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search filename, customer or case ID…"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
             />
           </div>
           <label className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 text-xs text-slate-700 cursor-pointer">
@@ -140,7 +140,7 @@ export default function DocumentManagementPage() {
               onClick={() => setTagFilter(t)}
               className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors ${
                 tagFilter === t
-                  ? "bg-[#FDF6ED] text-[#8B6247]"
+                  ? "bg-[#FDF6ED] text-[#4338CA]"
                   : "bg-slate-50 text-slate-600 hover:bg-slate-100"
               }`}
             >
@@ -172,7 +172,7 @@ export default function DocumentManagementPage() {
             {filtered.map(({ doc, app, tags, issues }) => (
               <div key={`${app.id}-${doc.uploadedAt}-${doc.name}`} className="grid grid-cols-[1.4fr,1fr,auto,auto,auto,auto] gap-3 px-5 py-3.5 items-center hover:bg-slate-50/70 transition-colors">
                 <div className="min-w-0 flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#8B6247] shrink-0" />
+                  <FileText className="w-4 h-4 text-[#4338CA] shrink-0" />
                   <div className="min-w-0">
                     <div className="text-sm font-semibold text-slate-900 truncate">{doc.name}</div>
                     <div className="text-[10px] text-slate-500">
@@ -189,7 +189,7 @@ export default function DocumentManagementPage() {
                   {tags.map((t) => (
                     <span
                       key={t}
-                      className="text-[9px] uppercase tracking-wider font-semibold text-[#8B6247] bg-[#F6EBDC]/70 rounded px-1.5 py-0.5"
+                      className="text-[9px] uppercase tracking-wider font-semibold text-[#4338CA] bg-[#F6EBDC]/70 rounded px-1.5 py-0.5"
                     >
                       {t}
                     </span>
@@ -224,7 +224,7 @@ export default function DocumentManagementPage() {
                   </a>
                   <Link
                     href={`/agent/proposals/${app.id}`}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium text-[#8B6247] bg-[#C4956A]/10 hover:bg-[#C4956A]/20"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium text-[#4338CA] bg-[#6366F1]/10 hover:bg-[#6366F1]/20"
                   >
                     Case
                   </Link>
@@ -238,7 +238,7 @@ export default function DocumentManagementPage() {
       {totals.issues > 0 && (
         <div className={`${cardCls} p-5`}>
           <div className="flex items-center gap-2 mb-3">
-            <Sparkles className="w-4 h-4 text-[#8B6247]" />
+            <Sparkles className="w-4 h-4 text-[#4338CA]" />
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">AI — Files worth checking</h3>
           </div>
           <ul className="space-y-2">
@@ -259,7 +259,7 @@ export default function DocumentManagementPage() {
                   </div>
                   <Link
                     href={`/agent/proposals/${f.app.id}`}
-                    className="text-[11px] font-semibold text-[#8B6247] shrink-0"
+                    className="text-[11px] font-semibold text-[#4338CA] shrink-0"
                   >
                     Open case →
                   </Link>

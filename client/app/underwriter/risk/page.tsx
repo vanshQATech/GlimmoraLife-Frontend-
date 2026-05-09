@@ -110,7 +110,7 @@ export default function RiskScoringPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-5">
           <div className="flex items-center gap-2 mb-4">
-            <BarChart3 className="w-4 h-4 text-[#C4956A]" />
+            <BarChart3 className="w-4 h-4 text-[#6366F1]" />
             <h3 className="text-sm font-semibold text-slate-900">Risk distribution</h3>
           </div>
           <div className="space-y-3">
@@ -123,7 +123,7 @@ export default function RiskScoringPage() {
 
         <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-5">
           <div className="flex items-center gap-2 mb-4">
-            <TrendingUp className="w-4 h-4 text-[#C4956A]" />
+            <TrendingUp className="w-4 h-4 text-[#6366F1]" />
             <h3 className="text-sm font-semibold text-slate-900">Risk factors in queue</h3>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -136,9 +136,9 @@ export default function RiskScoringPage() {
       </div>
 
       {/* Top risky cases */}
-      <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#C4956A]/25 overflow-hidden">
+      <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#6366F1]/25 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#C4956A]" />
+          <Sparkles className="w-4 h-4 text-[#6366F1]" />
           <h3 className="text-sm font-semibold text-slate-900">Highest-risk cases</h3>
         </div>
         {topRisky.length === 0 ? (
@@ -166,7 +166,7 @@ export default function RiskScoringPage() {
                 </span>
                 <Link
                   href={`/underwriter/cases/${a.id}`}
-                  className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247] font-semibold"
+                  className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA] font-semibold"
                 >
                   Decide <ArrowRight className="w-3 h-3" />
                 </Link>

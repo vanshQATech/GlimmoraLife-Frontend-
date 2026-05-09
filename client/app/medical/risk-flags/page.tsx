@@ -169,7 +169,7 @@ export default function RiskFlagsPage() {
       {/* Filters */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Filters</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -179,13 +179,13 @@ export default function RiskFlagsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search patient, case, note..."
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <select
             value={sev}
             onChange={(e) => setSev(e.target.value as typeof sev)}
-            className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
           >
             <option value="All">All severities</option>
             <option value="Critical">Critical</option>
@@ -196,7 +196,7 @@ export default function RiskFlagsPage() {
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as typeof kind)}
-            className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
           >
             <option value="All">All risk types</option>
             {FLAG_KINDS.map((k) => (
@@ -228,7 +228,7 @@ export default function RiskFlagsPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <Link href={`/medical/cases/${r.app.id}`} className="text-sm text-slate-900 font-semibold hover:text-[#8B6247]">
+                      <Link href={`/medical/cases/${r.app.id}`} className="text-sm text-slate-900 font-semibold hover:text-[#4338CA]">
                         {r.app.customer.name}
                       </Link>
                       <span className="text-[11px] text-slate-500 font-mono">{r.app.id}</span>
@@ -241,7 +241,7 @@ export default function RiskFlagsPage() {
                   </div>
                   <Link
                     href={`/medical/cases/${r.app.id}`}
-                    className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247]"
+                    className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA]"
                   >
                     Review <ArrowRight className="w-3 h-3" />
                   </Link>

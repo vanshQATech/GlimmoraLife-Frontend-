@@ -126,7 +126,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="text-right">
             <div className="text-[10px] text-slate-500 uppercase tracking-wider">Starting from</div>
-            <div className="text-2xl font-bold text-[#C4956A]">{startingPremium}</div>
+            <div className="text-2xl font-bold text-[#6366F1]">{startingPremium}</div>
             <div className="text-[10px] text-slate-500">Max cover {product.cover}</div>
           </div>
         </div>
@@ -272,7 +272,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                     <td className="px-5 py-3 text-sm text-slate-900">{a.customer.name}</td>
                     <td className="px-5 py-3 text-sm text-slate-700">{a.customer.age}</td>
                     <td className="px-5 py-3 text-sm text-slate-700">{a.plan.cover}</td>
-                    <td className="px-5 py-3 text-sm text-[#C4956A]">{a.plan.premium}</td>
+                    <td className="px-5 py-3 text-sm text-[#6366F1]">{a.plan.premium}</td>
                     <td className="px-5 py-3">
                       <span className={`text-xs font-mono ${a.riskScore < 30 ? "text-emerald-600" : a.riskScore < 60 ? "text-amber-600" : "text-red-600"}`}>
                         {a.riskScore}

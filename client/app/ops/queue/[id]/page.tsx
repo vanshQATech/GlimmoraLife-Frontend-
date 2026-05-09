@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useEffect, useMemo, useState } from "react";
+import { use, useMemo, useState } from "react";
 import {
   ArrowLeft,
   Phone,
@@ -26,15 +26,9 @@ import {
   STAGE_LABEL,
   advanceStage,
   addNote,
-  routeOpsDirectToUw,
   type Application,
   type CaseStage,
 } from "@/app/lib/applicationsStore";
-
-// Direct UW routing is an Ops-side privilege; managers/admins inherit it.
-const DIRECT_UW_ROLES = new Set(["ops", "manager", "admin"]);
-
-const DEFAULT_DIRECT_UW_NOTE = "Application complete. Direct UW review required.";
 
 const SLA_HOURS: Record<CaseStage, number> = {
   submitted: 24,
@@ -170,21 +164,6 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [errorToast, setErrorToast] = useState<string | null>(null);
-  const [role, setRole] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      const raw = window.localStorage.getItem("auth.user");
-      if (raw) {
-        const parsed = JSON.parse(raw) as { role?: string };
-        if (parsed?.role) setRole(parsed.role);
-      }
-    } catch {}
-  }, []);
-
-  const canDirectRouteToUw = role !== null && DIRECT_UW_ROLES.has(role);
 
   const checks = useMemo(() => {
     if (!app) return [];
@@ -210,7 +189,7 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
     return (
       <div className="max-w-2xl mx-auto text-center py-16">
         <p className="text-sm text-slate-500">Case not found.</p>
-        <Link href="/ops/queue" className="inline-block mt-4 text-sm text-[#8B6247]">
+        <Link href="/ops/queue" className="inline-block mt-4 text-sm text-[#4338CA]">
           ← Back
         </Link>
       </div>
@@ -219,14 +198,7 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
 
   const showToast = (m: string) => {
     setToast(m);
-    setErrorToast(null);
     setTimeout(() => setToast(null), 2200);
-  };
-
-  const showError = (m: string) => {
-    setErrorToast(m);
-    setToast(null);
-    setTimeout(() => setErrorToast(null), 4000);
   };
 
   const routeTo = async (stage: CaseStage, reason: string) => {
@@ -234,20 +206,6 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
     try {
       await advanceStage(app.id, stage, "Ops", reason);
       showToast(`✓ Case routed to ${STAGE_LABEL[stage]}`);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const routeDirectToUw = async () => {
-    setBusy(true);
-    try {
-      const reason = note.trim() || DEFAULT_DIRECT_UW_NOTE;
-      await routeOpsDirectToUw(app.id, reason);
-      showToast("✓ Case routed to Underwriter");
-      setNote("");
-    } catch (err) {
-      showError(err instanceof Error ? err.message : "Failed to route case to Underwriter");
     } finally {
       setBusy(false);
     }
@@ -267,7 +225,7 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <Link href="/ops/queue" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#8B6247]">
+      <Link href="/ops/queue" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-[#4338CA]">
         <ArrowLeft className="w-4 h-4" /> Back to Queue
       </Link>
 
@@ -277,17 +235,11 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
         </div>
       )}
 
-      {errorToast && (
-        <div className="rounded-2xl bg-red-50 text-red-700 text-sm px-4 py-3 flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4" /> {errorToast}
-        </div>
-      )}
-
       {/* Header card with KPIs */}
       <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-6">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div className="min-w-0">
-            <div className="text-xs font-mono text-[#8B6247]">{app.id}</div>
+            <div className="text-xs font-mono text-[#4338CA]">{app.id}</div>
             <h1 className="text-2xl font-bold text-slate-900 mt-1">{app.customer?.name}</h1>
             <p className="text-sm text-slate-500 mt-1">
               {app.plan?.name} · {app.stage ? STAGE_LABEL[app.stage] : app.status} · Submitted{" "}
@@ -337,7 +289,7 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
           {/* Documents */}
           <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-5">
             <div className="flex items-center gap-2 mb-3">
-              <FileText className="w-4 h-4 text-[#8B6247]" />
+              <FileText className="w-4 h-4 text-[#4338CA]" />
               <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Documents</h3>
             </div>
             {(app.documents ?? []).length === 0 ? (
@@ -367,7 +319,7 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
                             href={d.dataUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-[11px] font-semibold text-[#8B6247] hover:underline"
+                            className="text-[11px] font-semibold text-[#4338CA] hover:underline"
                           >
                             Open
                           </a>
@@ -390,7 +342,7 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
           {/* Completeness checklist */}
           <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-5">
             <div className="flex items-center gap-2 mb-3">
-              <ClipboardList className="w-4 h-4 text-[#8B6247]" />
+              <ClipboardList className="w-4 h-4 text-[#4338CA]" />
               <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Completeness</h3>
             </div>
             <div className="space-y-1.5">
@@ -411,7 +363,7 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
           {trust && trust.reasons.length > 0 && (
             <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-5">
               <div className="flex items-center gap-2 mb-3">
-                <ShieldCheck className="w-4 h-4 text-[#8B6247]" />
+                <ShieldCheck className="w-4 h-4 text-[#4338CA]" />
                 <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                   Trust flags ({trust.reasons.length})
                 </h3>
@@ -428,9 +380,9 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
           )}
 
           {/* Routing */}
-          <div className="rounded-2xl bg-gradient-to-br from-white to-[#F6EBDC]/50 ring-1 ring-[#C4956A]/20 p-5">
+          <div className="rounded-2xl bg-gradient-to-br from-white to-[#F6EBDC]/50 ring-1 ring-[#6366F1]/20 p-5">
             <div className="flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-[#8B6247]" />
+              <Sparkles className="w-4 h-4 text-[#4338CA]" />
               <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Route next stage</h3>
             </div>
             <div className="grid grid-cols-1 gap-2">
@@ -441,20 +393,13 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
               >
                 <HeartPulse className="w-3.5 h-3.5" /> Send to Medical
               </button>
-              {canDirectRouteToUw && (
-                <button
-                  onClick={routeDirectToUw}
-                  disabled={busy}
-                  title={
-                    note.trim()
-                      ? `Send to Underwriter with note: "${note.trim()}"`
-                      : `Send directly to Underwriter — bypass Medical (${DEFAULT_DIRECT_UW_NOTE})`
-                  }
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 disabled:opacity-60"
-                >
-                  <FileCheck className="w-3.5 h-3.5" /> Send to Underwriter
-                </button>
-              )}
+              <button
+                onClick={() => routeTo("uw_review", "Routed to Underwriting from case detail")}
+                disabled={busy}
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 disabled:opacity-60"
+              >
+                <FileCheck className="w-3.5 h-3.5" /> Send to Underwriter
+              </button>
               <button
                 onClick={async () => {
                   setBusy(true);
@@ -476,7 +421,7 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
           {/* Note composer */}
           <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-5">
             <div className="flex items-center gap-2 mb-3">
-              <Send className="w-4 h-4 text-[#8B6247]" />
+              <Send className="w-4 h-4 text-[#4338CA]" />
               <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Add note</h3>
             </div>
             <textarea
@@ -484,12 +429,12 @@ export default function OpsCaseDetail({ params }: { params: Promise<{ id: string
               onChange={(e) => setNote(e.target.value)}
               rows={3}
               placeholder="Note is visible to agent, medical, and underwriting…"
-              className="w-full rounded-xl bg-slate-50 p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+              className="w-full rounded-xl bg-slate-50 p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
             />
             <button
               onClick={sendFollowUp}
               disabled={busy || !note.trim()}
-              className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-br from-[#D4A574] to-[#8B6247] disabled:opacity-50"
+              className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-br from-[#818CF8] to-[#4338CA] disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" /> Post note
             </button>
@@ -556,7 +501,7 @@ function SectionCard({
   return (
     <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-5">
       <div className="flex items-center gap-2 mb-3">
-        <Icon className="w-4 h-4 text-[#8B6247]" />
+        <Icon className="w-4 h-4 text-[#4338CA]" />
         <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">{title}</h3>
       </div>
       <div className="grid grid-cols-2 gap-3">

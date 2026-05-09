@@ -176,7 +176,7 @@ export default function ReviewQueuePage() {
             Medical cases assigned to you — AI ranks them by urgency and clinical risk
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-xl bg-[#C4956A]/10 border border-[#C4956A]/25 px-3 py-1.5 text-[11px] font-semibold text-[#8B6247]">
+        <div className="inline-flex items-center gap-1.5 rounded-xl bg-[#6366F1]/10 border border-[#6366F1]/25 px-3 py-1.5 text-[11px] font-semibold text-[#4338CA]">
           <Sparkles className="h-3.5 w-3.5" /> AI-prioritized
         </div>
       </div>
@@ -184,7 +184,7 @@ export default function ReviewQueuePage() {
       {/* Filters */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Filters</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -194,14 +194,14 @@ export default function ReviewQueuePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search case ID, patient, plan..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <div className="relative">
             <select
               value={sevFilter}
               onChange={(e) => setSevFilter(e.target.value as SeverityFilter)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All severities</option>
               <option value="high">High severity</option>
@@ -214,7 +214,7 @@ export default function ReviewQueuePage() {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="priority">Sort: AI priority</option>
               <option value="sla">Sort: SLA remaining</option>
@@ -241,7 +241,7 @@ export default function ReviewQueuePage() {
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Inbox className="w-4 h-4 text-[#C4956A]" />
+            <Inbox className="w-4 h-4 text-[#6366F1]" />
             <h2 className="text-sm font-semibold text-slate-900">Cases</h2>
             <span className="text-[10px] text-slate-500">({cases.length})</span>
           </div>
@@ -278,7 +278,7 @@ export default function ReviewQueuePage() {
                     <tr key={a.id} className="hover:bg-slate-50/60">
                       <td className="px-5 py-3">
                         <Link href={`/medical/cases/${a.id}`} className="block group">
-                          <div className="text-slate-900 font-medium group-hover:text-[#8B6247]">{a.customer.name}</div>
+                          <div className="text-slate-900 font-medium group-hover:text-[#4338CA]">{a.customer.name}</div>
                           <div className="text-[11px] text-slate-500 font-mono">{a.id}</div>
                         </Link>
                       </td>
@@ -323,7 +323,7 @@ export default function ReviewQueuePage() {
                       <td className="px-5 py-3 text-right">
                         <Link
                           href={`/medical/cases/${a.id}`}
-                          className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247]"
+                          className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA]"
                         >
                           Review <ArrowRight className="w-3 h-3" />
                         </Link>
@@ -356,7 +356,7 @@ function Chip({
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition ${
         active
-          ? "bg-[#C4956A]/15 text-[#8B6247] border-[#C4956A]/40"
+          ? "bg-[#6366F1]/15 text-[#4338CA] border-[#6366F1]/40"
           : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
       }`}
     >

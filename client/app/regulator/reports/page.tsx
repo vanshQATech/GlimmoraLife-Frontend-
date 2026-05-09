@@ -138,7 +138,7 @@ export default function ReportingExport() {
                               type="date"
                               value={params.dateFrom || ""}
                               onChange={(e) => updateParam(report.id, "dateFrom", e.target.value)}
-                              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+                              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
                             />
                           </div>
                           <div>
@@ -147,7 +147,7 @@ export default function ReportingExport() {
                               type="date"
                               value={params.dateTo || ""}
                               onChange={(e) => updateParam(report.id, "dateTo", e.target.value)}
-                              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+                              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
                             />
                           </div>
                         </div>
@@ -160,7 +160,7 @@ export default function ReportingExport() {
                           <select
                             value={params.user || ""}
                             onChange={(e) => updateParam(report.id, "user", e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+                            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
                           >
                             <option value="">All Users</option>
                           </select>
@@ -178,7 +178,7 @@ export default function ReportingExport() {
                               value={params.caseId || ""}
                               onChange={(e) => updateParam(report.id, "caseId", e.target.value)}
                               placeholder="Enter Case ID..."
-                              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+                              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
                             />
                           </div>
                         </div>
@@ -190,7 +190,7 @@ export default function ReportingExport() {
 
                 {/* Generate Button and Download Area */}
                 <div className="flex items-center justify-between pt-2">
-                  <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity">
+                  <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity">
                     <FileBarChart className="w-3.5 h-3.5" />
                     Generate
                   </button>
@@ -207,7 +207,7 @@ export default function ReportingExport() {
       {/* Generated Reports Table */}
       <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <FileBarChart className="w-4 h-4 text-[#C4956A]" />
+          <FileBarChart className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Generated Reports</h2>
           <span className="text-[10px] text-slate-500">(0)</span>
         </div>

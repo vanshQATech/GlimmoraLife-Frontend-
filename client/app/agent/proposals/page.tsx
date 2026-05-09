@@ -111,7 +111,7 @@ export default function AgentProposalsPage() {
               type="button"
               onClick={exportCsv}
               disabled={filtered.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#8B6247] bg-[#C4956A]/10 hover:bg-[#C4956A]/20 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#4338CA] bg-[#6366F1]/10 hover:bg-[#6366F1]/20 disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" /> Export CSV
             </button>
@@ -130,7 +130,7 @@ export default function AgentProposalsPage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search by customer, case ID or plan…"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
             />
           </div>
           {activeFilters > 0 && (
@@ -151,7 +151,7 @@ export default function AgentProposalsPage() {
           <select
             value={stageFilter}
             onChange={(e) => setStageFilter(e.target.value as "All" | CaseStage)}
-            className="px-3 py-2 rounded-xl bg-slate-50 text-xs text-slate-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+            className="px-3 py-2 rounded-xl bg-slate-50 text-xs text-slate-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
           >
             {STAGE_OPTIONS.map((s) => (
               <option key={s} value={s}>{s === "All" ? "All stages" : STAGE_LABEL[s as CaseStage]}</option>
@@ -162,7 +162,7 @@ export default function AgentProposalsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-            className="px-3 py-2 rounded-xl bg-slate-50 text-xs text-slate-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+            className="px-3 py-2 rounded-xl bg-slate-50 text-xs text-slate-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
           >
             {STATUS_OPTIONS.map((s) => (
               <option key={s} value={s}>{s === "All" ? "All statuses" : s}</option>
@@ -179,7 +179,7 @@ export default function AgentProposalsPage() {
                 onClick={() => setDatePreset(p.key)}
                 className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors ${
                   datePreset === p.key
-                    ? "bg-white text-[#8B6247] shadow-sm"
+                    ? "bg-white text-[#4338CA] shadow-sm"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -229,12 +229,12 @@ export default function AgentProposalsPage() {
                   </StatusPill>
                   <div className="flex items-center gap-2">
                     <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                      <div className={`h-full ${pct >= 80 ? "bg-emerald-500" : pct >= 50 ? "bg-[#C4956A]" : "bg-red-400"}`} style={{ width: `${pct}%` }} />
+                      <div className={`h-full ${pct >= 80 ? "bg-emerald-500" : pct >= 50 ? "bg-[#6366F1]" : "bg-red-400"}`} style={{ width: `${pct}%` }} />
                     </div>
                     <span className="text-[11px] text-slate-600 font-semibold">{pct}%</span>
                   </div>
                   <span className="text-[11px] text-slate-500">{new Date(a.updatedAt).toLocaleDateString()}</span>
-                  <Link href={`/agent/proposals/${a.id}`} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-[#8B6247] bg-[#C4956A]/10 hover:bg-[#C4956A]/20">
+                  <Link href={`/agent/proposals/${a.id}`} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-[#4338CA] bg-[#6366F1]/10 hover:bg-[#6366F1]/20">
                     <Eye className="w-3.5 h-3.5" /> Open
                   </Link>
                 </div>

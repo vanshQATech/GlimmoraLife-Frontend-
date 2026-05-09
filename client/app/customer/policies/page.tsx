@@ -55,8 +55,8 @@ export default function CustomerPolicies() {
 
       <div className={`${cardCls} p-5 bg-gradient-to-br from-white to-[#F6EBDC]/60`}>
         <div className="flex items-center gap-2 mb-2">
-          <Bot className="w-4 h-4 text-[#8B6247]" />
-          <span className="text-xs font-semibold text-[#8B6247] uppercase tracking-wider">AI Recommendation</span>
+          <Bot className="w-4 h-4 text-[#4338CA]" />
+          <span className="text-xs font-semibold text-[#4338CA] uppercase tracking-wider">AI Recommendation</span>
         </div>
         <p className="text-sm text-slate-700">Based on your profile (Age 42, Family of 4), we suggest adding a <b>₹50L Super Top-Up Health</b> plan — your current ₹10L coverage may be insufficient for metro hospitalizations. Estimated premium: ₹8,200/year.</p>
       </div>

@@ -21,17 +21,17 @@ export default function FinancialSummaryCard({
       : `₹${v.toLocaleString("en-IN")}`;
 
   return (
-    <div className="relative rounded-2xl p-6 border border-[#C4956A]/30 overflow-hidden bg-gradient-to-br from-[#0a0f1e] via-[#0a0f1e] to-[#8B6247]/10">
+    <div className="relative rounded-2xl p-6 border border-[#6366F1]/30 overflow-hidden bg-gradient-to-br from-[#0a0f1e] via-[#0a0f1e] to-[#4338CA]/10">
       {/* Glow */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#C4956A]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#6366F1]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative">
         <div className="flex items-center gap-2 mb-4">
-          <div className="p-1.5 rounded-lg bg-[#C4956A]/15 border border-[#C4956A]/40">
-            <IndianRupee className="w-4 h-4 text-[#C4956A]" />
+          <div className="p-1.5 rounded-lg bg-[#6366F1]/15 border border-[#6366F1]/40">
+            <IndianRupee className="w-4 h-4 text-[#6366F1]" />
           </div>
           <h3 className="text-sm font-bold text-white">Financial Summary</h3>
-          <span className="text-[9px] text-[#C4956A] bg-[#C4956A]/10 border border-[#C4956A]/30 px-1.5 py-0.5 rounded-full ml-auto">
+          <span className="text-[9px] text-[#6366F1] bg-[#6366F1]/10 border border-[#6366F1]/30 px-1.5 py-0.5 rounded-full ml-auto">
             Live
           </span>
         </div>
@@ -41,7 +41,7 @@ export default function FinancialSummaryCard({
           <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">
             Total Coverage
           </div>
-          <div className="text-5xl font-black bg-gradient-to-r from-[#C4956A] via-[#D4A574] to-[#C4956A] bg-clip-text text-transparent mt-1 tracking-tight">
+          <div className="text-5xl font-black bg-gradient-to-r from-[#6366F1] via-[#818CF8] to-[#6366F1] bg-clip-text text-transparent mt-1 tracking-tight">
             {formatRupees(totalCover)}
           </div>
           <div className="text-[11px] text-emerald-400 mt-1 flex items-center gap-1">

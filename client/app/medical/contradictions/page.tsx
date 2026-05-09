@@ -203,7 +203,7 @@ export default function ContradictionsPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
             Contradictions Detector
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#8B6247] bg-[#C4956A]/15 border border-[#C4956A]/30 px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#4338CA] bg-[#6366F1]/15 border border-[#6366F1]/30 px-2 py-0.5 rounded-full">
               <Sparkles className="w-3 h-3" /> USP
             </span>
           </h1>
@@ -229,7 +229,7 @@ export default function ContradictionsPage() {
       {/* Filters */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Filters</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -239,13 +239,13 @@ export default function ContradictionsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search case, patient, message..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <select
             value={sevFilter}
             onChange={(e) => setSevFilter(e.target.value as typeof sevFilter)}
-            className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
           >
             <option value="all">All severities</option>
             <option value="critical">Critical only</option>
@@ -254,7 +254,7 @@ export default function ContradictionsPage() {
           <select
             value={kindFilter}
             onChange={(e) => setKindFilter(e.target.value as typeof kindFilter)}
-            className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
           >
             <option value="all">All contradiction types</option>
             <option value="non-disclosure">Non-disclosure</option>
@@ -269,7 +269,7 @@ export default function ContradictionsPage() {
       {/* Rows */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <GitCompareArrows className="w-4 h-4 text-[#C4956A]" />
+          <GitCompareArrows className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Detected contradictions</h2>
           <span className="text-[10px] text-slate-500">({rows.length})</span>
         </div>
@@ -297,7 +297,7 @@ export default function ContradictionsPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <Link href={`/medical/cases/${app.id}`} className="text-sm text-slate-900 font-semibold hover:text-[#8B6247]">
+                        <Link href={`/medical/cases/${app.id}`} className="text-sm text-slate-900 font-semibold hover:text-[#4338CA]">
                           {app.customer.name}
                         </Link>
                         <span className="text-[11px] text-slate-500 font-mono">{app.id}</span>
@@ -320,7 +320,7 @@ export default function ContradictionsPage() {
                     <div className="flex flex-col items-end gap-2 shrink-0">
                       <Link
                         href={`/medical/cases/${app.id}`}
-                        className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247]"
+                        className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA]"
                       >
                         Open case <ArrowRight className="w-3 h-3" />
                       </Link>

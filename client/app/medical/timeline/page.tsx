@@ -127,7 +127,7 @@ export default function MedicalTimelinePage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[#C4956A]" />
+            <Calendar className="w-4 h-4 text-[#6366F1]" />
             <h2 className="text-sm font-semibold text-slate-900">Medical cases</h2>
           </div>
           <div className="p-3 border-b border-slate-100">
@@ -137,7 +137,7 @@ export default function MedicalTimelinePage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search..."
-                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
               />
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function MedicalTimelinePage() {
                   <li key={a.id}>
                     <button
                       onClick={() => setCaseId(a.id)}
-                      className={`w-full text-left px-5 py-3 hover:bg-slate-50 ${active ? "bg-[#C4956A]/5" : ""}`}
+                      className={`w-full text-left px-5 py-3 hover:bg-slate-50 ${active ? "bg-[#6366F1]/5" : ""}`}
                     >
                       <div className="text-sm text-slate-900 font-medium truncate">{a.customer.name}</div>
                       <div className="text-[11px] text-slate-500 font-mono">{a.id}</div>
@@ -166,7 +166,7 @@ export default function MedicalTimelinePage() {
         <div className="lg:col-span-2">
           {!selected ? (
             <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-12 text-center">
-              <Calendar className="w-10 h-10 text-[#C4956A] mx-auto mb-3" />
+              <Calendar className="w-10 h-10 text-[#6366F1] mx-auto mb-3" />
               <h3 className="text-sm font-semibold text-slate-900">Pick a case to see its chronology</h3>
               <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                 AI builds a chronological view of diagnoses, procedures, medications and labs so you can assess disease progression in seconds.
@@ -177,7 +177,7 @@ export default function MedicalTimelinePage() {
               <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-5">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
-                    <div className="text-xs font-mono text-[#C4956A]">{selected.id}</div>
+                    <div className="text-xs font-mono text-[#6366F1]">{selected.id}</div>
                     <h3 className="text-base font-semibold text-slate-900 mt-1">{selected.customer.name}</h3>
                     <div className="text-xs text-slate-500 mt-0.5">
                       Age {selected.customer.age} · {selected.plan?.name}
@@ -185,21 +185,21 @@ export default function MedicalTimelinePage() {
                   </div>
                   <Link
                     href={`/medical/cases/${selected.id}`}
-                    className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247]"
+                    className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA]"
                   >
                     Open full review <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>
               </div>
 
-              <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#C4956A]/30 p-5">
+              <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#6366F1]/30 p-5">
                 <div className="flex items-center gap-2 mb-4">
-                  <Sparkles className="w-4 h-4 text-[#C4956A]" />
+                  <Sparkles className="w-4 h-4 text-[#6366F1]" />
                   <h3 className="text-sm font-semibold text-slate-900">AI-assembled chronology</h3>
                   <span className="ml-auto text-[10px] text-slate-500">{events.length} events</span>
                 </div>
                 <div className="relative pl-4">
-                  <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-[#C4956A]/40 via-slate-200 to-transparent" />
+                  <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-[#6366F1]/40 via-slate-200 to-transparent" />
                   <ol className="space-y-4">
                     {events.map((e, i) => {
                       const Icon = typeIcon[e.type];

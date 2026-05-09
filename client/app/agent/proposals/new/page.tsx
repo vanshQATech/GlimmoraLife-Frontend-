@@ -276,7 +276,7 @@ export default function NewProposalPage() {
     }
   };
 
-  const inputCls = "w-full px-3 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30";
+  const inputCls = "w-full px-3 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30";
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -294,7 +294,7 @@ export default function NewProposalPage() {
               type="button"
               onClick={saveDraft}
               disabled={!draftLoaded}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#8B6247] bg-[#C4956A]/10 hover:bg-[#C4956A]/20 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-[#4338CA] bg-[#6366F1]/10 hover:bg-[#6366F1]/20 disabled:opacity-50"
             >
               <Save className="w-3.5 h-3.5" /> Save draft
             </button>
@@ -329,7 +329,7 @@ export default function NewProposalPage() {
               <Field label="Smoker / tobacco?">
                 <div className="flex gap-2">
                   {[{ k: true, l: "Yes" }, { k: false, l: "No" }].map((o) => (
-                    <button key={o.l} type="button" onClick={() => set("smoker", o.k)} className={`flex-1 px-3 py-2 rounded-xl text-sm font-medium ${f.smoker === o.k ? "bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-white" : "bg-slate-50 text-slate-700 hover:bg-slate-100"}`}>{o.l}</button>
+                    <button key={o.l} type="button" onClick={() => set("smoker", o.k)} className={`flex-1 px-3 py-2 rounded-xl text-sm font-medium ${f.smoker === o.k ? "bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white" : "bg-slate-50 text-slate-700 hover:bg-slate-100"}`}>{o.l}</button>
                   ))}
                 </div>
               </Field>
@@ -361,7 +361,7 @@ export default function NewProposalPage() {
           </Section>
 
           <Section title="Documents" icon={FileText}>
-            <label className="block border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center cursor-pointer hover:border-[#C4956A]/40 hover:bg-[#F6EBDC]/20 transition-colors">
+            <label className="block border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center cursor-pointer hover:border-[#6366F1]/40 hover:bg-[#F6EBDC]/20 transition-colors">
               <Upload className="w-6 h-6 mx-auto text-slate-400" />
               <div className="text-sm text-slate-700 mt-2 font-medium">Drop files or click to upload</div>
               <div className="text-[11px] text-slate-500">
@@ -388,7 +388,7 @@ export default function NewProposalPage() {
                       key={i}
                       className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50"
                     >
-                      <FileText className="w-4 h-4 text-[#8B6247] shrink-0" />
+                      <FileText className="w-4 h-4 text-[#4338CA] shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="text-xs font-semibold text-slate-900 truncate">{d.name}</div>
                         <div className="flex items-center gap-1.5 mt-0.5">
@@ -449,7 +449,7 @@ export default function NewProposalPage() {
         <div className="space-y-5">
           <div className={`${cardCls} p-5 sticky top-[5.5rem]`}>
             <div className="flex items-center gap-2 mb-4">
-              <Bot className="w-4 h-4 text-[#8B6247]" />
+              <Bot className="w-4 h-4 text-[#4338CA]" />
               <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Pre-submission checks</h3>
             </div>
             <div className="space-y-2">
@@ -480,7 +480,7 @@ export default function NewProposalPage() {
             <button
               onClick={submit}
               disabled={submitting || blockers.length > 0}
-              className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] shadow-sm shadow-[#C4956A]/30 disabled:opacity-50"
+              className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] shadow-sm shadow-[#6366F1]/30 disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
               {submitting ? "Submitting…" : blockers.length > 0 ? `${blockers.length} blocker(s) — fix first` : "Submit proposal"}
@@ -500,7 +500,7 @@ function Section({ title, icon: Icon, children }: { title: string; icon: typeof 
   return (
     <div className={`${cardCls} p-5`}>
       <div className="flex items-center gap-2 mb-4">
-        <div className="w-8 h-8 rounded-xl bg-[#FDF6ED] text-[#8B6247] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-xl bg-[#FDF6ED] text-[#4338CA] flex items-center justify-center">
           <Icon className="w-4 h-4" />
         </div>
         <h3 className="text-sm font-bold text-slate-900">{title}</h3>
@@ -518,7 +518,7 @@ function Field({ label, children, required }: { label: string; children: React.R
   return (
     <div className="space-y-1">
       <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
-        {label} {required && <span className="text-[#C4956A]">*</span>}
+        {label} {required && <span className="text-[#6366F1]">*</span>}
       </label>
       {children}
     </div>

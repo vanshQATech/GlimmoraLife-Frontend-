@@ -30,7 +30,7 @@ export default function EvidencePackViewer() {
           </p>
         </div>
         {caseFound && (
-          <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
+          <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
             <Download className="w-4 h-4" />
             Export Evidence Pack
           </button>
@@ -46,10 +46,10 @@ export default function EvidencePackViewer() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Enter Case ID to load evidence pack..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40 transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40 transition-colors"
             />
           </div>
-          <button className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
+          <button className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
             Load
           </button>
         </div>
@@ -67,7 +67,7 @@ export default function EvidencePackViewer() {
           {/* Section 1: Application Data */}
           <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#C4956A]" />
+              <FileText className="w-4 h-4 text-[#6366F1]" />
               <h2 className="text-sm font-semibold text-slate-900">Application Data</h2>
             </div>
             <div className="p-5">
@@ -85,7 +85,7 @@ export default function EvidencePackViewer() {
           {/* Section 2: Documents */}
           <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-              <FileImage className="w-4 h-4 text-[#C4956A]" />
+              <FileImage className="w-4 h-4 text-[#6366F1]" />
               <h2 className="text-sm font-semibold text-slate-900">Documents</h2>
             </div>
             <div className="overflow-x-auto">
@@ -112,7 +112,7 @@ export default function EvidencePackViewer() {
           {/* Section 3: Medical Summary */}
           <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-              <Stethoscope className="w-4 h-4 text-[#C4956A]" />
+              <Stethoscope className="w-4 h-4 text-[#6366F1]" />
               <h2 className="text-sm font-semibold text-slate-900">Medical Summary</h2>
             </div>
             <div className="p-5">
@@ -130,7 +130,7 @@ export default function EvidencePackViewer() {
           {/* Section 4: Rule Results */}
           <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-              <Scale className="w-4 h-4 text-[#C4956A]" />
+              <Scale className="w-4 h-4 text-[#6366F1]" />
               <h2 className="text-sm font-semibold text-slate-900">Rule Results</h2>
             </div>
             <div className="overflow-x-auto">
@@ -154,7 +154,7 @@ export default function EvidencePackViewer() {
           {/* Section 5: Decision Record */}
           <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-              <ClipboardList className="w-4 h-4 text-[#C4956A]" />
+              <ClipboardList className="w-4 h-4 text-[#6366F1]" />
               <h2 className="text-sm font-semibold text-slate-900">Decision Record</h2>
             </div>
             <div className="p-5">
@@ -172,7 +172,7 @@ export default function EvidencePackViewer() {
           {/* Section 6: Audit Trail */}
           <div className="rounded-2xl bg-[#0a0f1e]/80 backdrop-blur-sm border border-slate-200 overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-              <History className="w-4 h-4 text-[#C4956A]" />
+              <History className="w-4 h-4 text-[#6366F1]" />
               <h2 className="text-sm font-semibold text-slate-900">Audit Trail</h2>
             </div>
             <div className="overflow-x-auto">

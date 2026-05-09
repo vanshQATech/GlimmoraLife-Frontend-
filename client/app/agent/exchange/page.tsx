@@ -217,7 +217,7 @@ export default function PartnerExchangePage() {
             type="button"
             onClick={fullResync}
             disabled={resyncing}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-br from-[#D4A574] to-[#8B6247] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-br from-[#818CF8] to-[#4338CA] disabled:opacity-60"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${resyncing ? "animate-spin" : ""}`} />
             {resyncing ? "Resyncing…" : "Full resync"}
@@ -249,7 +249,7 @@ export default function PartnerExchangePage() {
       <div className={`${cardCls} p-5`}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <Link2 className="w-4 h-4 text-[#8B6247]" />
+            <Link2 className="w-4 h-4 text-[#4338CA]" />
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">API endpoints</h3>
           </div>
           <span className="text-[11px] text-slate-500" title="client time">Now: {new Date(now).toLocaleTimeString()}</span>
@@ -294,7 +294,7 @@ export default function PartnerExchangePage() {
                       e.latencyMs <= 400
                         ? "text-emerald-700"
                         : e.latencyMs <= 1500
-                        ? "text-[#8B6247]"
+                        ? "text-[#4338CA]"
                         : "text-red-700"
                     }`}
                   >
@@ -305,7 +305,7 @@ export default function PartnerExchangePage() {
                   <button
                     type="button"
                     onClick={() => testEndpoint(e)}
-                    className="text-[11px] font-semibold text-[#8B6247] bg-[#C4956A]/10 hover:bg-[#C4956A]/20 rounded-full px-2.5 py-1.5"
+                    className="text-[11px] font-semibold text-[#4338CA] bg-[#6366F1]/10 hover:bg-[#6366F1]/20 rounded-full px-2.5 py-1.5"
                   >
                     Test
                   </button>
@@ -320,7 +320,7 @@ export default function PartnerExchangePage() {
         <div className={`${cardCls} p-5`}>
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#8B6247]" />
+              <Activity className="w-4 h-4 text-[#4338CA]" />
               <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Sync event stream</h3>
             </div>
             <span className="text-[11px] text-slate-500">last {events.length} events</span>
@@ -359,7 +359,7 @@ export default function PartnerExchangePage() {
 
         <div className={`${cardCls} p-5`}>
           <div className="flex items-center gap-2 mb-4">
-            <Webhook className="w-4 h-4 text-[#8B6247]" />
+            <Webhook className="w-4 h-4 text-[#4338CA]" />
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Configuration</h3>
           </div>
           <dl className="space-y-3 text-[12px]">
@@ -373,7 +373,7 @@ export default function PartnerExchangePage() {
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
               href="/agent/notifications"
-              className="text-[11px] font-semibold text-[#8B6247] bg-[#C4956A]/10 hover:bg-[#C4956A]/20 rounded-full px-3 py-1.5"
+              className="text-[11px] font-semibold text-[#4338CA] bg-[#6366F1]/10 hover:bg-[#6366F1]/20 rounded-full px-3 py-1.5"
             >
               View DLQ
             </Link>
@@ -409,7 +409,7 @@ export default function PartnerExchangePage() {
 
       <div className={`${cardCls} p-4 bg-gradient-to-br from-white to-[#F6EBDC]/60`}>
         <div className="flex items-start gap-2.5">
-          <Sparkles className="w-4 h-4 text-[#8B6247] mt-0.5 shrink-0" />
+          <Sparkles className="w-4 h-4 text-[#4338CA] mt-0.5 shrink-0" />
           <p className="text-sm text-slate-700">
             <span className="font-semibold text-slate-900">Note:</span> This page is a partner-exchange
             simulation — endpoints, latencies, and statuses are mocked for the demo. In production the

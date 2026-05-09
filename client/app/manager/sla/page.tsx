@@ -161,7 +161,7 @@ export default function SlaMonitorPage() {
       {/* TAT trend bars */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-[#C4956A]" />
+          <TrendingUp className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">7-day decision volume & TAT</h2>
           <span className="ml-auto text-[10px] text-slate-500">SLA compliance {stats.compliance}%</span>
         </div>
@@ -171,7 +171,7 @@ export default function SlaMonitorPage() {
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
                 <div className="w-full flex-1 flex items-end">
                   <div
-                    className="w-full rounded-t-lg bg-gradient-to-t from-[#8B6247] via-[#C4956A] to-[#D4A574]"
+                    className="w-full rounded-t-lg bg-gradient-to-t from-[#4338CA] via-[#6366F1] to-[#818CF8]"
                     style={{ height: `${Math.max(6, t.pct)}%` }}
                     title={`${t.n} decisions · avg TAT ${t.avgTat}h`}
                   />
@@ -187,7 +187,7 @@ export default function SlaMonitorPage() {
       {/* Filters */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Filters</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -197,14 +197,14 @@ export default function SlaMonitorPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search case, customer..."
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <div className="relative">
             <select
               value={stageFilter}
               onChange={(e) => setStageFilter(e.target.value as typeof stageFilter)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All stages</option>
               <option value="submitted">Submitted</option>
@@ -219,7 +219,7 @@ export default function SlaMonitorPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All statuses</option>
               <option value="safe">🟢 Safe</option>
@@ -235,7 +235,7 @@ export default function SlaMonitorPage() {
       {/* Table */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <Clock className="w-4 h-4 text-[#C4956A]" />
+          <Clock className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Per-case SLA</h2>
           <span className="text-[10px] text-slate-500">({rows.length})</span>
         </div>
@@ -301,7 +301,7 @@ export default function SlaMonitorPage() {
                       <td className="px-5 py-3 text-right">
                         <Link
                           href={`/manager/queue`}
-                          className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247] font-semibold"
+                          className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA] font-semibold"
                         >
                           Manage <ArrowRight className="w-3 h-3" />
                         </Link>

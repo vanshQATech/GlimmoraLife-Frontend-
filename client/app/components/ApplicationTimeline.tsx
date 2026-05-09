@@ -83,9 +83,9 @@ export default function ApplicationTimeline({ app }: { app: Application }) {
   return (
     <div className="glass rounded-2xl p-5">
       <div className="flex items-center gap-2 mb-5">
-        <Clock className="w-4 h-4 text-[#C4956A]" />
+        <Clock className="w-4 h-4 text-[#6366F1]" />
         <h3 className="text-sm font-semibold text-white">Application Journey</h3>
-        <span className="text-[9px] text-[#C4956A] bg-[#C4956A]/10 border border-[#C4956A]/30 px-1.5 py-0.5 rounded-full ml-auto">
+        <span className="text-[9px] text-[#6366F1] bg-[#6366F1]/10 border border-[#6366F1]/30 px-1.5 py-0.5 rounded-full ml-auto">
           {stages.filter((s) => s.state === "done").length} of 4 stages
         </span>
       </div>
@@ -97,7 +97,7 @@ export default function ApplicationTimeline({ app }: { app: Application }) {
             const isLast = i === stages.length - 1;
             const styleMap = {
               done: { ring: "ring-emerald-500/40", bg: "bg-emerald-500", text: "text-emerald-400", line: "bg-emerald-500/50" },
-              current: { ring: "ring-[#C4956A]/40", bg: "bg-[#C4956A]", text: "text-[#C4956A]", line: "bg-white/10" },
+              current: { ring: "ring-[#6366F1]/40", bg: "bg-[#6366F1]", text: "text-[#6366F1]", line: "bg-white/10" },
               pending: { ring: "ring-white/10", bg: "bg-white/10", text: "text-slate-500", line: "bg-white/10" },
               failed: { ring: "ring-red-500/40", bg: "bg-red-500", text: "text-red-400", line: "bg-red-500/50" },
             };
@@ -130,7 +130,7 @@ export default function ApplicationTimeline({ app }: { app: Application }) {
             const Icon = s.icon;
             const styleMap = {
               done: { bg: "bg-emerald-500", text: "text-emerald-400" },
-              current: { bg: "bg-[#C4956A]", text: "text-[#C4956A]" },
+              current: { bg: "bg-[#6366F1]", text: "text-[#6366F1]" },
               pending: { bg: "bg-white/10", text: "text-slate-500" },
               failed: { bg: "bg-red-500", text: "text-red-400" },
             };

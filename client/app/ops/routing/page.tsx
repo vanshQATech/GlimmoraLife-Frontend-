@@ -19,8 +19,8 @@ import {
   STAGE_LABEL,
   advanceStage,
   addNote,
-  routeOpsDirectToUw,
   type Application,
+  type CaseStage,
 } from "@/app/lib/applicationsStore";
 
 type RouteTarget = "medical" | "underwriter" | "agent";
@@ -128,27 +128,17 @@ export default function CaseRoutingPage() {
     const picks = scored.filter(({ a }) => selected.has(a.id));
     if (picks.length === 0) return;
     setBusy(true);
-    let failures = 0;
     try {
       for (const { a, s } of picks) {
-        try {
-          if (s.to === "medical") {
-            await advanceStage(a.id, "medical_review", "Ops", `AI-suggested route · ${s.reason}`);
-          } else if (s.to === "underwriter") {
-            await routeOpsDirectToUw(a.id, `AI-suggested route · ${s.reason}`);
-          } else {
-            await addNote(a.id, "ops", "Ops", `Returned to agent · ${s.reason}`);
-          }
-        } catch {
-          failures += 1;
+        if (s.to === "medical") {
+          await advanceStage(a.id, "medical_review", "Ops", `AI-suggested route · ${s.reason}`);
+        } else if (s.to === "underwriter") {
+          await advanceStage(a.id, "uw_review", "Ops", `AI-suggested route · ${s.reason}`);
+        } else {
+          await addNote(a.id, "ops", "Ops", `Returned to agent · ${s.reason}`);
         }
       }
-      const ok = picks.length - failures;
-      if (failures === 0) {
-        showToast(`✓ Applied AI routing to ${ok} case${ok === 1 ? "" : "s"}`);
-      } else {
-        showToast(`Routed ${ok}/${picks.length} — ${failures} failed; check case state`);
-      }
+      showToast(`✓ Applied AI routing to ${picks.length} case${picks.length > 1 ? "s" : ""}`);
       setSelected(new Set());
     } finally {
       setBusy(false);
@@ -158,17 +148,10 @@ export default function CaseRoutingPage() {
   const manualRoute = async (a: Application, target: RouteTarget) => {
     setBusy(true);
     try {
-      if (target === "medical") {
-        await advanceStage(a.id, "medical_review", "Ops", "Manually routed to Medical");
-      } else if (target === "underwriter") {
-        await routeOpsDirectToUw(a.id, "Manually routed to Underwriting");
-      } else {
-        await addNote(a.id, "ops", "Ops", "Manually returned to agent");
-      }
+      if (target === "medical") await advanceStage(a.id, "medical_review", "Ops", "Manually routed to Medical");
+      else if (target === "underwriter") await advanceStage(a.id, "uw_review", "Ops", "Manually routed to Underwriting");
+      else await addNote(a.id, "ops", "Ops", "Manually returned to agent");
       showToast(`✓ Routed ${a.customer?.name}`);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Failed to route case";
-      showToast(`✗ ${msg}`);
     } finally {
       setBusy(false);
     }
@@ -220,9 +203,9 @@ export default function CaseRoutingPage() {
         />
       </div>
 
-      <div className="rounded-2xl bg-gradient-to-br from-white to-[#F6EBDC]/50 ring-1 ring-[#C4956A]/20 p-5">
+      <div className="rounded-2xl bg-gradient-to-br from-white to-[#F6EBDC]/50 ring-1 ring-[#6366F1]/20 p-5">
         <div className="flex items-start gap-3 flex-wrap">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-white flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white flex items-center justify-center shrink-0">
             <Sparkles className="w-5 h-5" />
           </div>
           <div className="flex-1 min-w-[220px]">
@@ -235,7 +218,7 @@ export default function CaseRoutingPage() {
             type="button"
             onClick={applyAiRouting}
             disabled={busy || selected.size === 0}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-br from-[#D4A574] to-[#8B6247] disabled:opacity-50 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-br from-[#818CF8] to-[#4338CA] disabled:opacity-50 whitespace-nowrap"
           >
             <Send className="w-3.5 h-3.5" />
             Apply AI to {selected.size || "selected"}
@@ -253,7 +236,7 @@ export default function CaseRoutingPage() {
             key={b}
             onClick={() => setFilter(b)}
             className={`px-3 py-1.5 rounded-lg text-[11px] font-medium capitalize transition-colors ${
-              filter === b ? "bg-white ring-1 ring-[#C4956A]/40 text-[#8B6247]" : "bg-white ring-1 ring-slate-100 text-slate-600 hover:bg-slate-100"
+              filter === b ? "bg-white ring-1 ring-[#6366F1]/40 text-[#4338CA]" : "bg-white ring-1 ring-slate-100 text-slate-600 hover:bg-slate-100"
             }`}
           >
             {b === "all" ? "All" : b} ({counts[b]})
@@ -261,7 +244,7 @@ export default function CaseRoutingPage() {
         ))}
         <button
           onClick={toggleAllVisible}
-          className="ml-auto text-[11px] text-[#8B6247] font-semibold hover:underline"
+          className="ml-auto text-[11px] text-[#4338CA] font-semibold hover:underline"
         >
           {filtered.every(({ a }) => selected.has(a.id)) && filtered.length > 0 ? "Deselect all" : "Select all visible"}
         </button>
@@ -302,7 +285,7 @@ export default function CaseRoutingPage() {
                     type="checkbox"
                     checked={selectedRow}
                     onChange={() => toggle(a.id)}
-                    className="mt-1.5 accent-[#C4956A]"
+                    className="mt-1.5 accent-[#6366F1]"
                   />
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900 truncate">{a.customer?.name}</div>
@@ -368,7 +351,7 @@ export default function CaseRoutingPage() {
       </div>
 
       <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-4 flex items-start gap-2.5">
-        <AlertTriangle className="w-4 h-4 text-[#8B6247] mt-0.5 shrink-0" />
+        <AlertTriangle className="w-4 h-4 text-[#4338CA] mt-0.5 shrink-0" />
         <p className="text-[12px] text-slate-700">
           <span className="font-semibold text-slate-900">Tip:</span> Ticking multiple rows and hitting{" "}
           <span className="font-semibold">Apply AI</span> batches the suggestion across every selected case — perfect for clearing the 9-am intake burst.

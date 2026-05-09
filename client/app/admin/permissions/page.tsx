@@ -29,13 +29,13 @@ export default function PermissionsPage() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-[#C4956A]/30 bg-gradient-to-br from-[#C4956A]/10 via-white to-white p-5">
+      <div className="rounded-2xl border border-[#6366F1]/30 bg-gradient-to-br from-[#6366F1]/10 via-white to-white p-5">
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-xl bg-gradient-to-br from-[#D4A574] to-[#8B6247]">
+          <div className="p-2 rounded-xl bg-gradient-to-br from-[#818CF8] to-[#4338CA]">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-[#8B6247] font-semibold">Principle of Least Privilege</div>
+            <div className="text-[10px] uppercase tracking-wider text-[#4338CA] font-semibold">Principle of Least Privilege</div>
             <p className="text-sm text-slate-900 font-medium mt-0.5">
               Every change here is logged to the Audit Log with actor, timestamp and previous value.
             </p>
@@ -45,7 +45,7 @@ export default function PermissionsPage() {
 
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <Lock className="w-4 h-4 text-[#C4956A]" />
+          <Lock className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Role capabilities</h2>
         </div>
         <div className="overflow-x-auto">
@@ -64,7 +64,7 @@ export default function PermissionsPage() {
                 <tr key={r.id} className="hover:bg-slate-50/60">
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-2">
-                      <Shield className="w-4 h-4 text-[#C4956A]" />
+                      <Shield className="w-4 h-4 text-[#6366F1]" />
                       <span className="text-slate-900 font-semibold">{r.role}</span>
                     </div>
                   </td>

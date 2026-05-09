@@ -215,7 +215,7 @@ export default function AgentClientsPage() {
           <button
             type="button"
             onClick={() => setShowAdd(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] shadow-sm shadow-[#C4956A]/25"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] shadow-sm shadow-[#6366F1]/25"
           >
             <UserPlus className="w-4 h-4" /> Add customer
           </button>
@@ -235,7 +235,7 @@ export default function AgentClientsPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search by name, email, phone or occupation…"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
           />
         </div>
       </div>
@@ -256,7 +256,7 @@ export default function AgentClientsPage() {
             return (
               <div key={c.key} className={`${cardCls} p-5`}>
                 <div className="flex items-start gap-3 mb-4">
-                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] flex items-center justify-center text-xs font-bold text-white shadow-sm shadow-[#C4956A]/20">
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] flex items-center justify-center text-xs font-bold text-white shadow-sm shadow-[#6366F1]/20">
                     {(c.name || "C").split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -292,7 +292,7 @@ export default function AgentClientsPage() {
                       </Link>
                     ))}
                     {c.proposals.length > 3 && (
-                      <Link href={`/agent/proposals?q=${encodeURIComponent(c.name)}`} className="text-[11px] text-[#8B6247] font-medium px-2">
+                      <Link href={`/agent/proposals?q=${encodeURIComponent(c.name)}`} className="text-[11px] text-[#4338CA] font-medium px-2">
                         + {c.proposals.length - 3} more →
                       </Link>
                     )}
@@ -321,7 +321,7 @@ export default function AgentClientsPage() {
           >
             <div className="flex items-start justify-between p-5 border-b border-slate-100 sticky top-0 bg-white rounded-t-3xl z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-white flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white flex items-center justify-center">
                   <UserPlus className="w-5 h-5" />
                 </div>
                 <div>
@@ -355,7 +355,7 @@ export default function AgentClientsPage() {
               )}
 
               <div>
-                <label className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#C4956A]/10 text-xs font-medium text-[#8B6247] hover:bg-[#C4956A]/20 cursor-pointer w-fit">
+                <label className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#6366F1]/10 text-xs font-medium text-[#4338CA] hover:bg-[#6366F1]/20 cursor-pointer w-fit">
                   <Upload className="w-3.5 h-3.5" />
                   {nc.kycFileName ? "Replace KYC file" : "Upload Aadhaar / PAN for OCR autofill"}
                   <input
@@ -374,7 +374,7 @@ export default function AgentClientsPage() {
                   </div>
                 )}
                 {ocrMsg && (
-                  <div className="mt-2 flex items-start gap-1.5 text-[11px] text-[#8B6247] bg-[#F6EBDC]/50 px-2.5 py-1.5 rounded-lg">
+                  <div className="mt-2 flex items-start gap-1.5 text-[11px] text-[#4338CA] bg-[#F6EBDC]/50 px-2.5 py-1.5 rounded-lg">
                     <Sparkles className="w-3 h-3 mt-0.5 shrink-0" /> {ocrMsg}
                   </div>
                 )}
@@ -432,7 +432,7 @@ export default function AgentClientsPage() {
                       <button
                         type="button"
                         onClick={sendOtp}
-                        className="px-3 py-2 rounded-xl bg-[#C4956A]/15 text-[#8B6247] text-xs font-semibold whitespace-nowrap"
+                        className="px-3 py-2 rounded-xl bg-[#6366F1]/15 text-[#4338CA] text-xs font-semibold whitespace-nowrap"
                       >
                         Send OTP
                       </button>
@@ -440,7 +440,7 @@ export default function AgentClientsPage() {
                   </div>
                   {otpSent && !phoneVerified && (
                     <div className="mt-2 p-2.5 rounded-xl bg-slate-50 space-y-2">
-                      <div className="text-[10px] text-[#8B6247] uppercase tracking-wider font-semibold">
+                      <div className="text-[10px] text-[#4338CA] uppercase tracking-wider font-semibold">
                         Demo OTP: {otpDemo} (SMS not wired — enter this code)
                       </div>
                       <div className="flex gap-2">
@@ -516,7 +516,7 @@ export default function AgentClientsPage() {
                 type="button"
                 onClick={save}
                 disabled={!saveOk}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] shadow-sm shadow-[#C4956A]/25 disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] shadow-sm shadow-[#6366F1]/25 disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" /> Save customer
               </button>
@@ -529,7 +529,7 @@ export default function AgentClientsPage() {
 }
 
 const modalInputCls =
-  "w-full px-3 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30 disabled:opacity-60";
+  "w-full px-3 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30 disabled:opacity-60";
 
 function ModalField({ label, children }: { label: string; children: React.ReactNode }) {
   return (

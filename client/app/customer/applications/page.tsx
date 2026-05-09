@@ -53,7 +53,7 @@ export default function MyApplicationsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by Case ID or product…"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
           />
         </div>
         <div className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export default function MyApplicationsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as (typeof statusOptions)[number] | "All")}
-            className="px-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+            className="px-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
           >
             {statusOptions.map((opt) => (
               <option key={opt} value={opt}>{opt}</option>
@@ -92,7 +92,7 @@ export default function MyApplicationsPage() {
                 <span className="text-xs text-slate-500">{app.submittedDate}</span>
                 <span className="text-xs text-slate-500">{app.lastUpdated}</span>
                 <span>
-                  <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#8B6247] bg-[#C4956A]/10 hover:bg-[#C4956A]/20 transition-colors">
+                  <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#4338CA] bg-[#6366F1]/10 hover:bg-[#6366F1]/20 transition-colors">
                     <Eye className="w-3.5 h-3.5" /> View
                   </button>
                 </span>

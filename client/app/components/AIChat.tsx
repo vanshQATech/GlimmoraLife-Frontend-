@@ -924,9 +924,9 @@ export default function AIChat() {
         >
           <div className="relative">
             {/* Outer pulse rings */}
-            <div className="absolute inset-0 rounded-full bg-[#C4956A] animate-ping opacity-20" />
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#C4956A] to-[#8B6247] animate-pulse opacity-30" />
-            <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-[#C4956A] to-[#8B6247] flex items-center justify-center shadow-lg shadow-[#C4956A]/40 group-hover:shadow-[#C4956A]/60 group-hover:scale-110 transition-all ai-pulse">
+            <div className="absolute inset-0 rounded-full bg-[#6366F1] animate-ping opacity-20" />
+            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#6366F1] to-[#4338CA] animate-pulse opacity-30" />
+            <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-[#6366F1] to-[#4338CA] flex items-center justify-center shadow-lg shadow-[#6366F1]/40 group-hover:shadow-[#6366F1]/60 group-hover:scale-110 transition-all ai-pulse">
               <Bot className="w-7 h-7 text-white" />
             </div>
             {/* Badge */}
@@ -952,14 +952,14 @@ export default function AIChat() {
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-white/5 shrink-0">
             <div className="flex items-center gap-3">
-              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#C4956A] to-[#8B6247] flex items-center justify-center">
+              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#6366F1] to-[#4338CA] flex items-center justify-center">
                 <Bot className="w-4.5 h-4.5 text-white" />
                 <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-[#0f172a]" />
               </div>
               <div>
                 <div className="text-sm font-semibold text-white flex items-center gap-1.5">
                   GlimmoraAI
-                  <Sparkles className="w-3 h-3 text-[#C4956A]" />
+                  <Sparkles className="w-3 h-3 text-[#6366F1]" />
                 </div>
                 <div className="text-[10px] text-emerald-400 flex items-center gap-1">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -973,7 +973,7 @@ export default function AIChat() {
                 title={autoSpeak ? "Voice replies on — click to mute" : "Click to have AI read replies aloud"}
                 className={`p-2 rounded-lg transition-all ${
                   autoSpeak
-                    ? "text-[#C4956A] bg-[#C4956A]/10"
+                    ? "text-[#6366F1] bg-[#6366F1]/10"
                     : "text-slate-400 hover:text-white hover:bg-white/5"
                 }`}
               >
@@ -1005,22 +1005,22 @@ export default function AIChat() {
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "ai" && (
-                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#C4956A]/20 to-[#8B6247]/20 flex items-center justify-center mr-2 mt-1 shrink-0">
-                    <Bot className="w-3.5 h-3.5 text-[#C4956A]" />
+                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#6366F1]/20 to-[#4338CA]/20 flex items-center justify-center mr-2 mt-1 shrink-0">
+                    <Bot className="w-3.5 h-3.5 text-[#6366F1]" />
                   </div>
                 )}
                 <div
                   className={`max-w-[80%] ${
                     msg.role === "user"
-                      ? "bg-gradient-to-r from-[#8B6247] to-[#C4956A] rounded-2xl rounded-br-md px-4 py-2.5"
+                      ? "bg-gradient-to-r from-[#4338CA] to-[#6366F1] rounded-2xl rounded-br-md px-4 py-2.5"
                       : "bg-white/5 rounded-2xl rounded-bl-md px-4 py-2.5 border border-white/5"
                   }`}
                 >
                   {msg.typing ? (
                     <div className="flex items-center gap-1.5 py-1">
-                      <div className="w-2 h-2 rounded-full bg-[#C4956A] animate-bounce" style={{ animationDelay: "0ms" }} />
-                      <div className="w-2 h-2 rounded-full bg-[#C4956A] animate-bounce" style={{ animationDelay: "150ms" }} />
-                      <div className="w-2 h-2 rounded-full bg-[#C4956A] animate-bounce" style={{ animationDelay: "300ms" }} />
+                      <div className="w-2 h-2 rounded-full bg-[#6366F1] animate-bounce" style={{ animationDelay: "0ms" }} />
+                      <div className="w-2 h-2 rounded-full bg-[#6366F1] animate-bounce" style={{ animationDelay: "150ms" }} />
+                      <div className="w-2 h-2 rounded-full bg-[#6366F1] animate-bounce" style={{ animationDelay: "300ms" }} />
                     </div>
                   ) : (
                     <>
@@ -1057,7 +1057,7 @@ export default function AIChat() {
                                   key={i}
                                   href={detailHrefFor(role, tok.idType, tok.id)}
                                   onClick={() => setOpen(false)}
-                                  className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded-md bg-[#C4956A]/15 border border-[#C4956A]/30 text-[#D4A574] hover:bg-[#C4956A]/25 hover:text-white font-mono text-[11px] transition-all"
+                                  className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded-md bg-[#6366F1]/15 border border-[#6366F1]/30 text-[#818CF8] hover:bg-[#6366F1]/25 hover:text-white font-mono text-[11px] transition-all"
                                 >
                                   {tok.label}
                                 </Link>
@@ -1074,7 +1074,7 @@ export default function AIChat() {
                               key={a.id}
                               href={`/customer/claims/new?fromApp=${a.id}`}
                               onClick={() => setOpen(false)}
-                              className="block p-3 rounded-xl bg-gradient-to-r from-emerald-500/10 to-[#C4956A]/10 border border-emerald-500/30 hover:border-emerald-500/60 transition-all group"
+                              className="block p-3 rounded-xl bg-gradient-to-r from-emerald-500/10 to-[#6366F1]/10 border border-emerald-500/30 hover:border-emerald-500/60 transition-all group"
                             >
                               <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-2.5 min-w-0">
@@ -1106,13 +1106,13 @@ export default function AIChat() {
                                 key={a.href}
                                 href={a.href}
                                 onClick={() => setOpen(false)}
-                                className="flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-r from-[#C4956A]/10 to-[#8B6247]/5 border border-[#C4956A]/20 hover:border-[#C4956A]/50 hover:from-[#C4956A]/15 transition-all group"
+                                className="flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-r from-[#6366F1]/10 to-[#4338CA]/5 border border-[#6366F1]/20 hover:border-[#6366F1]/50 hover:from-[#6366F1]/15 transition-all group"
                               >
-                                <div className="p-1.5 rounded-lg bg-[#C4956A]/20 shrink-0">
-                                  <Icon className="w-3.5 h-3.5 text-[#C4956A]" />
+                                <div className="p-1.5 rounded-lg bg-[#6366F1]/20 shrink-0">
+                                  <Icon className="w-3.5 h-3.5 text-[#6366F1]" />
                                 </div>
                                 <span className="text-[11px] font-medium text-white truncate flex-1">{a.label}</span>
-                                <ArrowRight className="w-3 h-3 text-[#C4956A] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                                <ArrowRight className="w-3 h-3 text-[#6366F1] shrink-0 group-hover:translate-x-0.5 transition-transform" />
                               </Link>
                             );
                           })}
@@ -1125,22 +1125,22 @@ export default function AIChat() {
                               key={p.key}
                               href={`/customer/buy/apply?plan=${p.key}`}
                               onClick={() => setOpen(false)}
-                              className="block p-3 rounded-xl bg-gradient-to-r from-[#C4956A]/10 to-[#8B6247]/5 border border-[#C4956A]/20 hover:border-[#C4956A]/50 hover:from-[#C4956A]/15 transition-all group"
+                              className="block p-3 rounded-xl bg-gradient-to-r from-[#6366F1]/10 to-[#4338CA]/5 border border-[#6366F1]/20 hover:border-[#6366F1]/50 hover:from-[#6366F1]/15 transition-all group"
                             >
                               <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-2.5 min-w-0">
-                                  <div className="p-1.5 rounded-lg bg-[#C4956A]/20 shrink-0">
-                                    <Shield className="w-3.5 h-3.5 text-[#C4956A]" />
+                                  <div className="p-1.5 rounded-lg bg-[#6366F1]/20 shrink-0">
+                                    <Shield className="w-3.5 h-3.5 text-[#6366F1]" />
                                   </div>
                                   <div className="min-w-0">
                                     <div className="text-xs font-semibold text-white truncate">{p.name}</div>
                                     <div className="text-[10px] text-slate-400 truncate">{p.tagline}</div>
-                                    <div className="text-[10px] text-[#C4956A] mt-1">
+                                    <div className="text-[10px] text-[#6366F1] mt-1">
                                       Cover {p.cover} · {p.premium}
                                     </div>
                                   </div>
                                 </div>
-                                <div className="flex items-center gap-1 text-[10px] text-[#C4956A] font-medium shrink-0 group-hover:translate-x-0.5 transition-transform">
+                                <div className="flex items-center gap-1 text-[10px] text-[#6366F1] font-medium shrink-0 group-hover:translate-x-0.5 transition-transform">
                                   Apply <ArrowRight className="w-3 h-3" />
                                 </div>
                               </div>
@@ -1166,8 +1166,8 @@ export default function AIChat() {
                             title={speakingId === msg.id ? "Stop reading" : "Read aloud"}
                             className={`flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] transition-all ${
                               speakingId === msg.id
-                                ? "bg-[#C4956A]/20 text-[#C4956A]"
-                                : "text-slate-500 hover:text-[#C4956A] hover:bg-white/5"
+                                ? "bg-[#6366F1]/20 text-[#6366F1]"
+                                : "text-slate-500 hover:text-[#6366F1] hover:bg-white/5"
                             }`}
                           >
                             {speakingId === msg.id ? (
@@ -1198,7 +1198,7 @@ export default function AIChat() {
                 <button
                   key={action}
                   onClick={() => sendMessage(action)}
-                  className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-400 hover:text-white hover:border-[#C4956A]/30 hover:bg-[#C4956A]/5 transition-all"
+                  className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-400 hover:text-white hover:border-[#6366F1]/30 hover:bg-[#6366F1]/5 transition-all"
                 >
                   {action}
                 </button>
@@ -1225,7 +1225,7 @@ export default function AIChat() {
               </div>
             )}
             <div className="flex items-center gap-2">
-              <button className="p-2 rounded-lg text-slate-500 hover:text-[#C4956A] hover:bg-white/5 transition-all shrink-0">
+              <button className="p-2 rounded-lg text-slate-500 hover:text-[#6366F1] hover:bg-white/5 transition-all shrink-0">
                 <Paperclip className="w-4 h-4" />
               </button>
               <div className="flex-1 relative">
@@ -1236,7 +1236,7 @@ export default function AIChat() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={listening ? "Listening…" : "Ask GlimmoraAI anything…"}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40 focus:ring-1 focus:ring-[#C4956A]/10 transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40 focus:ring-1 focus:ring-[#6366F1]/10 transition-all"
                 />
               </div>
               <button
@@ -1245,7 +1245,7 @@ export default function AIChat() {
                 className={`p-2 rounded-lg transition-all shrink-0 ${
                   listening
                     ? "text-white bg-red-500 hover:bg-red-600 animate-pulse"
-                    : "text-slate-500 hover:text-[#C4956A] hover:bg-white/5"
+                    : "text-slate-500 hover:text-[#6366F1] hover:bg-white/5"
                 }`}
               >
                 {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -1253,13 +1253,13 @@ export default function AIChat() {
               <button
                 onClick={() => sendMessage()}
                 disabled={!input.trim()}
-                className="p-2.5 rounded-xl bg-gradient-to-r from-[#8B6247] to-[#C4956A] text-white hover:opacity-90 transition-all disabled:opacity-30 disabled:cursor-not-allowed shrink-0"
+                className="p-2.5 rounded-xl bg-gradient-to-r from-[#4338CA] to-[#6366F1] text-white hover:opacity-90 transition-all disabled:opacity-30 disabled:cursor-not-allowed shrink-0"
               >
                 <Send className="w-4 h-4" />
               </button>
             </div>
             <div className="flex items-center justify-center gap-1 mt-2">
-              <Sparkles className="w-2.5 h-2.5 text-[#C4956A]/40" />
+              <Sparkles className="w-2.5 h-2.5 text-[#6366F1]/40" />
               <span className="text-[9px] text-slate-600">
                 Powered by GlimmoraAI — AGI-native intelligence · voice input & output ready
               </span>

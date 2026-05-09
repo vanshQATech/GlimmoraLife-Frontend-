@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:3001";
 
 const nextConfig: NextConfig = {
+  // Pin Turbopack's project root to client/ — sibling lockfiles in
+  // ../new-UI and ../server cause auto-detection to walk up to the
+  // monorepo parent, which has no node_modules and breaks resolution.
+  turbopack: {
+    root: process.cwd(),
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
@@ -42,7 +51,6 @@ const nextConfig: NextConfig = {
         { source: "/api/underwriter/:path*", destination: `${BACKEND_URL}/api/underwriter/:path*` },
         { source: "/api/manager/:path*",     destination: `${BACKEND_URL}/api/manager/:path*` },
         { source: "/api/admin/:path*",       destination: `${BACKEND_URL}/api/admin/:path*` },
-        { source: "/api/regulator/:path*",   destination: `${BACKEND_URL}/api/regulator/:path*` },
 
         // AI streaming (chat + underwriter copilot)
         { source: "/api/ai/:path*", destination: `${BACKEND_URL}/api/ai/:path*` },

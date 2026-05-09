@@ -65,29 +65,50 @@ export default function SidebarLight({
         key={item.href}
         href={item.href}
         data-tour-item={item.href}
-        className={`relative flex items-center gap-3 pl-[18px] pr-3 py-[8px] text-[12.5px] tracking-[-0.005em] transition-colors ${
+        className={`group relative mx-2.5 my-[3px] flex items-center gap-3 pl-3.5 pr-3 py-[10px] rounded-xl text-[14px] tracking-[-0.005em] transition-all ${
           isActive
-            ? "bg-[#E6F2F3]/65 text-[#0F6C74] font-semibold"
-            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
+            ? "text-indigo-700 font-semibold shadow-[0_4px_16px_rgba(99,102,241,0.14)]"
+            : "text-slate-700 hover:bg-white/80 hover:text-indigo-700 hover:shadow-sm font-medium"
         }`}
+        style={
+          isActive
+            ? {
+                background:
+                  "linear-gradient(135deg, rgba(99,102,241,0.18) 0%, rgba(139,92,246,0.14) 60%, rgba(34,211,238,0.14) 100%)",
+              }
+            : undefined
+        }
       >
         {isActive && (
-          <span className="absolute left-0 top-[8px] bottom-[8px] w-[3px] rounded-r bg-[#0F6C74]" />
+          <span
+            className="absolute left-[-10px] top-[10px] bottom-[10px] w-[4px] rounded-r"
+            style={{
+              background: "linear-gradient(180deg, #06b6d4, #6366F1, #8B5CF6)",
+              boxShadow: "0 0 12px rgba(99,102,241,0.5)",
+            }}
+          />
         )}
         <Icon
-          className={`w-[18px] h-[18px] shrink-0 ${isActive ? "text-[#0F6C74]" : "text-slate-500 group-hover:text-slate-700"}`}
-          strokeWidth={isActive ? 2.1 : 1.7}
+          className={`w-[20px] h-[20px] shrink-0 ${isActive ? "text-indigo-600" : "text-slate-500 group-hover:text-indigo-600"}`}
+          strokeWidth={isActive ? 2.2 : 1.8}
         />
         <span className="flex-1 truncate leading-tight">{item.label}</span>
         {item.badge !== undefined && (
           <span
-            className={`shrink-0 text-[9px] font-bold uppercase tracking-wider rounded-full px-1.5 py-[1px] leading-none ${
+            className={`shrink-0 text-[10px] font-bold uppercase tracking-wider rounded-full px-2 py-[2px] leading-none ${
               tone === "gold"
                 ? "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
                 : isActive
-                  ? "bg-[#0F6C74] text-white"
-                  : "bg-slate-100 text-slate-500"
+                  ? "text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600"
             }`}
+            style={
+              tone !== "gold" && isActive
+                ? {
+                    background: "linear-gradient(110deg, #6366F1 0%, #8B5CF6 100%)",
+                  }
+                : undefined
+            }
           >
             {item.badge}
           </span>
@@ -97,27 +118,37 @@ export default function SidebarLight({
   };
 
   return (
-    <aside className="hidden lg:flex w-[224px] shrink-0 flex-col sticky top-0 self-start h-screen bg-[#FBFCFD] border-r border-[#E1ECEE]">
-      {/* Logo + caption — tighter than before */}
-      <div className="px-5 h-16 flex flex-col justify-center border-b border-[#E1ECEE]">
+    <aside
+      className="hidden lg:flex w-[260px] shrink-0 flex-col sticky top-0 self-start h-screen border-r border-white/60 backdrop-blur-xl"
+      style={{
+        background:
+          "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(243,242,255,0.85) 60%, rgba(252,231,243,0.4) 100%)",
+        boxShadow: "1px 0 28px rgba(99,102,241,0.08)",
+      }}
+    >
+      {/* Logo + caption */}
+      <div className="px-5 h-16 flex flex-col justify-center border-b border-white/60 shrink-0">
         <Link href={basePath} aria-label="Go to dashboard" className="inline-flex items-center">
-          <GlimmoraLogo size={24} showText textSize="small" nameColor="#0F6C74" subColor="#64748b" />
+          <GlimmoraLogo size={28} showText textSize="default" nameColor="#4338ca" subColor="#64748b" />
         </Link>
-        <span className="mt-[1px] text-[8.5px] font-semibold uppercase tracking-[0.22em] text-[#0F6C74]/70">
+        <span
+          className="mt-1 text-[9px] font-bold uppercase tracking-[0.22em] bg-clip-text text-transparent"
+          style={{ backgroundImage: "linear-gradient(110deg, #06b6d4, #6366F1, #8B5CF6)" }}
+        >
           Insurance Portal
         </span>
       </div>
 
-      {/* Nav body */}
-      <nav className="flex-1 overflow-y-auto py-3.5">
-        <div className="px-5 mb-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
+      {/* Nav body — scrollable, takes remaining height */}
+      <nav className="flex-1 min-h-0 overflow-y-auto py-4 sidebar-scroll">
+        <div className="px-5 mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
           {navSectionTitle}
         </div>
         <div>{primary.map(Row)}</div>
 
         {secondary.length > 0 && (
           <>
-            <div className="px-5 mt-4 mb-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
+            <div className="px-5 mt-5 mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
               {secondarySectionTitle}
             </div>
             <div>{secondary.map(Row)}</div>
@@ -125,13 +156,13 @@ export default function SidebarLight({
         )}
       </nav>
 
-      {/* Compact footer — no profile card, just sign-out */}
-      <div className="border-t border-[#E1ECEE] py-2 px-5">
+      {/* Footer — sign out */}
+      <div className="shrink-0 border-t border-white/60 py-3 px-5 bg-white/40 backdrop-blur">
         <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-red-600 transition-colors"
+          href="/login"
+          className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-slate-600 hover:text-rose-600 transition-colors"
         >
-          <LogOut className="w-3.5 h-3.5" /> Sign out
+          <LogOut className="w-4 h-4" /> Sign out
         </Link>
       </div>
     </aside>

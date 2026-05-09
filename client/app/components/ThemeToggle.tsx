@@ -9,7 +9,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="relative p-2 rounded-lg text-slate-500 hover:text-[#8B6247] hover:bg-[#C4956A]/10 transition-all"
+      className="relative p-2 rounded-lg text-slate-500 hover:text-[#4338CA] hover:bg-[#6366F1]/10 transition-all"
       title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {theme === "dark" ? (

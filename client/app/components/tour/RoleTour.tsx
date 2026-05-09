@@ -241,7 +241,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
               <button
                 type="button"
                 onClick={startTour}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-sm hover:from-[#16a0a8] hover:to-[#0F6C74] transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-sm hover:from-[#8B5CF6] hover:to-[#0F6C74] transition-all"
               >
                 <Play className="w-3.5 h-3.5" /> Start tour
               </button>
@@ -366,7 +366,7 @@ export default function RoleTour({ basePath, roleName, navItems }: RoleTourProps
               <button
                 type="button"
                 onClick={next}
-                className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg text-[12px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-sm hover:from-[#16a0a8] hover:to-[#0F6C74] transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg text-[12px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-sm hover:from-[#8B5CF6] hover:to-[#0F6C74] transition-all"
               >
                 {stepIdx >= totalSteps - 1 ? "Finish" : "Next"} <ChevronRight className="w-3.5 h-3.5" />
               </button>

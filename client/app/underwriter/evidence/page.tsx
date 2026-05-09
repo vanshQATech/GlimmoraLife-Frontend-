@@ -82,7 +82,7 @@ export default function EvidencePanelPage() {
       {/* Filters */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Filters</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -92,14 +92,14 @@ export default function EvidencePanelPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search applicant, case, file..."
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <div className="relative">
             <select
               value={docType}
               onChange={(e) => setDocType(e.target.value as typeof docType)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All document types</option>
               <option value="ID Proof">ID Proof</option>
@@ -114,7 +114,7 @@ export default function EvidencePanelPage() {
               type="checkbox"
               checked={onlyFlagged}
               onChange={(e) => setOnlyFlagged(e.target.checked)}
-              className="accent-[#C4956A]"
+              className="accent-[#6366F1]"
             />
             <span className="text-sm text-slate-700">Flagged only</span>
           </label>
@@ -124,7 +124,7 @@ export default function EvidencePanelPage() {
       {/* Table */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <FileSearch className="w-4 h-4 text-[#C4956A]" />
+          <FileSearch className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Documents</h2>
           <span className="text-[10px] text-slate-500">({rows.length})</span>
         </div>
@@ -146,7 +146,7 @@ export default function EvidencePanelPage() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <Link
                         href={`/underwriter/cases/${r.app.id}`}
-                        className="text-sm text-slate-900 font-semibold hover:text-[#8B6247]"
+                        className="text-sm text-slate-900 font-semibold hover:text-[#4338CA]"
                       >
                         {r.app.customer.name}
                       </Link>
@@ -172,14 +172,14 @@ export default function EvidencePanelPage() {
                   <a
                     href={r.doc.dataUrl}
                     download={r.doc.name}
-                    className="text-slate-400 hover:text-[#C4956A] p-1"
+                    className="text-slate-400 hover:text-[#6366F1] p-1"
                     title="Download"
                   >
                     <Download className="w-4 h-4" />
                   </a>
                   <Link
                     href={`/underwriter/cases/${r.app.id}`}
-                    className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247] font-semibold"
+                    className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA] font-semibold"
                   >
                     Open case <ArrowRight className="w-3 h-3" />
                   </Link>

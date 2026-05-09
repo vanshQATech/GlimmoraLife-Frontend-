@@ -20,7 +20,7 @@ export default function PolicyHealthScore({
 
   const color =
     total >= 80 ? "#10b981"
-    : total >= 60 ? "#C4956A"
+    : total >= 60 ? "#6366F1"
     : total >= 40 ? "#f59e0b"
     : "#ef4444";
 
@@ -30,11 +30,11 @@ export default function PolicyHealthScore({
   const dash = (total / 100) * circumference;
 
   return (
-    <div className="rounded-2xl bg-[#0a0f1e] border border-white/10 p-5 hover:border-[#C4956A]/30 transition-all">
+    <div className="rounded-2xl bg-[#0a0f1e] border border-white/10 p-5 hover:border-[#6366F1]/30 transition-all">
       <div className="flex items-center gap-2 mb-3">
-        <Shield className="w-4 h-4 text-[#C4956A]" />
+        <Shield className="w-4 h-4 text-[#6366F1]" />
         <h3 className="text-sm font-semibold text-white">Policy Health Score</h3>
-        <span className="text-[9px] text-[#C4956A] bg-[#C4956A]/10 border border-[#C4956A]/30 px-1.5 py-0.5 rounded-full ml-auto">AI</span>
+        <span className="text-[9px] text-[#6366F1] bg-[#6366F1]/10 border border-[#6366F1]/30 px-1.5 py-0.5 rounded-full ml-auto">AI</span>
       </div>
 
       <div className="flex items-center gap-5">
@@ -45,7 +45,7 @@ export default function PolicyHealthScore({
               <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#ef4444" />
                 <stop offset="33%" stopColor="#f59e0b" />
-                <stop offset="66%" stopColor="#C4956A" />
+                <stop offset="66%" stopColor="#6366F1" />
                 <stop offset="100%" stopColor="#10b981" />
               </linearGradient>
             </defs>
@@ -80,9 +80,9 @@ export default function PolicyHealthScore({
 
         {/* Subscores */}
         <div className="flex-1 space-y-2.5 min-w-0">
-          <SubScore icon={Shield} label="Coverage" value={coverageScore} color="#C4956A" />
-          <SubScore icon={HeartPulse} label="Health" value={healthScore} color="#8B6247" />
-          <SubScore icon={AlertCircle} label="Risk" value={100 - riskScore} color="#D4A574" />
+          <SubScore icon={Shield} label="Coverage" value={coverageScore} color="#6366F1" />
+          <SubScore icon={HeartPulse} label="Health" value={healthScore} color="#4338CA" />
+          <SubScore icon={AlertCircle} label="Risk" value={100 - riskScore} color="#818CF8" />
         </div>
       </div>
 

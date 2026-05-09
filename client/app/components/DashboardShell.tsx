@@ -32,14 +32,16 @@ export default function DashboardShell({
     actionHref ? (
       <Link
         href={actionHref}
-        className="inline-flex items-center gap-1.5 px-3.5 py-[7px] rounded-full text-[12px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-sm hover:from-[#16a0a8] transition-colors"
+        className="inline-flex items-center gap-1.5 px-4 py-[8px] rounded-full text-[12px] font-semibold text-white shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all"
+        style={{ backgroundImage: "linear-gradient(110deg, #06b6d4 0%, #6366F1 50%, #8B5CF6 100%)" }}
       >
         <Plus className="w-3.5 h-3.5" /> {actionLabel}
       </Link>
     ) : (
       <button
         type="button"
-        className="inline-flex items-center gap-1.5 px-3.5 py-[7px] rounded-full text-[12px] font-semibold text-white bg-gradient-to-b from-[#138a91] to-[#0F6C74] shadow-sm hover:from-[#16a0a8] transition-colors"
+        className="inline-flex items-center gap-1.5 px-4 py-[8px] rounded-full text-[12px] font-semibold text-white shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all"
+        style={{ backgroundImage: "linear-gradient(110deg, #06b6d4 0%, #6366F1 50%, #8B5CF6 100%)" }}
       >
         <Plus className="w-3.5 h-3.5" /> {actionLabel}
       </button>
@@ -51,17 +53,25 @@ export default function DashboardShell({
       {/* Greeting bar — single tight row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-semibold text-slate-900 tracking-tight leading-tight">{greeting}</h1>
-          <p className="text-[12px] text-slate-500 mt-0.5">{subtitle}</p>
+          <h1 className="text-[24px] font-bold tracking-tight leading-tight">
+            <span className="text-slate-900">{greeting.replace(/[!,]?$/, "")}</span>
+            <span
+              className="ml-1 bg-clip-text text-transparent"
+              style={{ backgroundImage: "linear-gradient(110deg, #06b6d4 0%, #6366F1 50%, #8B5CF6 100%)" }}
+            >
+              ✨
+            </span>
+          </h1>
+          <p className="text-[13px] text-slate-500 mt-1">{subtitle}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           {action}
-          <div className="inline-flex items-center gap-1 px-2.5 py-[6px] rounded-full bg-white border border-slate-200 text-[11.5px] font-medium text-slate-700">
-            <button type="button" className="p-0.5 rounded text-slate-400 hover:text-slate-700" aria-label="Previous period">
+          <div className="inline-flex items-center gap-1 px-2.5 py-[6px] rounded-full bg-white/80 backdrop-blur border border-white/70 text-[11.5px] font-medium text-slate-700 shadow-sm">
+            <button type="button" className="p-0.5 rounded text-slate-400 hover:text-indigo-600" aria-label="Previous period">
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
             <span className="px-1.5 whitespace-nowrap tabular-nums">{dateRange}</span>
-            <button type="button" className="p-0.5 rounded text-slate-400 hover:text-slate-700" aria-label="Next period">
+            <button type="button" className="p-0.5 rounded text-slate-400 hover:text-indigo-600" aria-label="Next period">
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>

@@ -58,7 +58,7 @@ export default function CustomerClaimsPage() {
                   <span className="font-semibold text-slate-800">Claims Officer:</span> {c.reviewerComment}
                 </div>
               )}
-              <div className="mt-2 flex items-center gap-1 text-[12px] text-[#8B6247] font-medium">
+              <div className="mt-2 flex items-center gap-1 text-[12px] text-[#4338CA] font-medium">
                 View details <ArrowRight className="w-3 h-3" />
               </div>
             </Link>

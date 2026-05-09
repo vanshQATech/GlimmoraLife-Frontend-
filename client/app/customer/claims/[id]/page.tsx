@@ -44,7 +44,7 @@ export default function ClaimDetailPage({ params }: { params: Promise<{ id: stri
     return (
       <div className="max-w-2xl mx-auto text-center py-16">
         <p className="text-sm text-slate-400">Claim not found.</p>
-        <Link href="/customer/claims" className="inline-block mt-4 text-sm text-[#C4956A]">← Back to claims</Link>
+        <Link href="/customer/claims" className="inline-block mt-4 text-sm text-[#6366F1]">← Back to claims</Link>
       </div>
     );
   }
@@ -197,7 +197,7 @@ function Section({ title, icon: Icon, children }: { title: string; icon: React.C
   return (
     <div className="glass rounded-2xl p-5">
       <div className="flex items-center gap-2 text-sm font-semibold text-white mb-3">
-        <Icon className="w-4 h-4 text-[#C4956A]" />
+        <Icon className="w-4 h-4 text-[#6366F1]" />
         {title}
       </div>
       <dl className="text-xs space-y-2">{children}</dl>

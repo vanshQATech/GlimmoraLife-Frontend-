@@ -18,7 +18,7 @@ export default function AgentCommission() {
           { label: "Pending Payout", value: "₹42,800", change: "", icon: DollarSign },
         ].map((s) => (
           <div key={s.label} className="stat-card bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-xl p-4">
-            <s.icon className="w-4 h-4 text-[#C4956A] mb-2" />
+            <s.icon className="w-4 h-4 text-[#6366F1] mb-2" />
             <div className="text-xl font-bold text-slate-900">{s.value}</div>
             <div className="flex items-center justify-between mt-0.5">
               <span className="text-xs text-slate-500">{s.label}</span>
@@ -52,8 +52,8 @@ export default function AgentCommission() {
         </div>
       </div>
 
-      <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-xl p-5 border border-[#C4956A]/10">
-        <div className="flex items-center gap-2 mb-2"><Bot className="w-4 h-4 text-[#C4956A]" /><span className="text-xs font-semibold text-[#C4956A]">AI Earnings Forecast</span></div>
+      <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-xl p-5 border border-[#6366F1]/10">
+        <div className="flex items-center gap-2 mb-2"><Bot className="w-4 h-4 text-[#6366F1]" /><span className="text-xs font-semibold text-[#6366F1]">AI Earnings Forecast</span></div>
         <p className="text-xs text-slate-700">Based on your pipeline (3 pending proposals, 5 renewals due), estimated commission for May 2026 is ₹2,15,000 — a potential 17% increase. Focus on closing Anil Sharma&apos;s pending proposal for highest impact.</p>
       </div>
     </div>

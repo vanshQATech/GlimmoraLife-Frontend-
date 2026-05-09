@@ -4,49 +4,35 @@ import Link from "next/link";
 import { use, useMemo, useState } from "react";
 import {
   ArrowLeft,
-  FileText,
-  Stethoscope,
-  Calendar,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-  ClipboardList,
-  Brain,
-  Download,
-  Pill,
-  Activity,
   Sparkles,
-  GitCompareArrows,
+  CheckCircle2,
+  AlertTriangle,
+  Stethoscope,
+  FileText,
   HeartPulse,
+  User,
   Send,
-  Flag,
   RotateCcw,
+  Calendar,
+  Activity,
+  Download,
+  Brain,
+  GitCompareArrows,
+  ClipboardList,
+  Flag,
+  ShieldAlert,
+  Pill,
   Clock,
   FileWarning,
-  ShieldAlert,
 } from "lucide-react";
 import {
   useApplication,
   advanceStage,
-  requestDocument,
   addNote,
+  requestDocument,
   type Application,
   type CaseStage,
 } from "@/app/lib/applicationsStore";
-
-type ExtractedFact = {
-  label: string;
-  value: string;
-  confidence: number;
-  flag?: "normal" | "warning" | "critical";
-};
-
-type ChronologyEvent = {
-  when: string;
-  type: "diagnosis" | "procedure" | "medication" | "lab" | "note";
-  title: string;
-  detail: string;
-};
 
 const SLA_HOURS: Record<CaseStage, number> = {
   submitted: 24,
@@ -77,7 +63,9 @@ function bmiOf(a: Application): number | null {
   return w / Math.pow(h / 100, 2);
 }
 
-function severity(a: Application): { level: "low" | "medium" | "high"; score: number } {
+type Severity = "low" | "medium" | "high";
+
+function severity(a: Application): { level: Severity; score: number } {
   const risk = a.riskScore ?? 0;
   const pre = (a.medical?.preExisting ?? "").toLowerCase();
   const chronic = pre && pre !== "none";
@@ -92,9 +80,16 @@ function severity(a: Application): { level: "low" | "medium" | "high"; score: nu
   const bmi = bmiOf(a);
   if (bmi && bmi >= 30) score += 10;
   else if (bmi && bmi >= 25) score += 5;
-  const level = score >= 55 ? "high" : score >= 25 ? "medium" : "low";
+  const level: Severity = score >= 55 ? "high" : score >= 25 ? "medium" : "low";
   return { level, score: Math.min(100, score) };
 }
+
+type ExtractedFact = {
+  label: string;
+  value: string;
+  confidence: number;
+  flag?: "normal" | "warning" | "critical";
+};
 
 function buildFacts(a: Application): ExtractedFact[] {
   const facts: ExtractedFact[] = [
@@ -138,17 +133,24 @@ function buildFacts(a: Application): ExtractedFact[] {
   return facts;
 }
 
+type ChronologyEvent = {
+  when: string;
+  type: "diagnosis" | "procedure" | "medication" | "lab" | "note";
+  title: string;
+  detail: string;
+};
+
 function buildChronology(a: Application): ChronologyEvent[] {
   const events: ChronologyEvent[] = [];
   const pre = (a.medical?.preExisting ?? "").toLowerCase();
   if (pre.includes("diabet")) {
-    events.push({ when: "≈3 years ago", type: "diagnosis", title: "Type 2 Diabetes diagnosed", detail: "Started oral hypoglycemics — inferred from declaration" });
-    events.push({ when: "≈2 years ago", type: "lab", title: "HbA1c follow-up", detail: "Reviewer should verify recent HbA1c within 3 months" });
+    events.push({ when: "~3 years ago", type: "diagnosis", title: "Type 2 Diabetes diagnosed", detail: "Started oral hypoglycemics — inferred from declaration" });
+    events.push({ when: "~2 years ago", type: "lab", title: "HbA1c follow-up required", detail: "Reviewer should verify recent HbA1c within 3 months" });
     events.push({ when: "Ongoing", type: "medication", title: "Metformin or equivalent", detail: "Standard first-line therapy" });
   }
   if (pre.includes("hypertension") || pre.includes("cardiac") || pre.includes("heart") || pre.includes("bp")) {
-    events.push({ when: "≈4 years ago", type: "diagnosis", title: "Hypertension / cardiac event", detail: "Declared on proposal form" });
-    events.push({ when: "≈3 years ago", type: "medication", title: "Antihypertensive therapy started", detail: "Amlodipine / Telmisartan likely" });
+    events.push({ when: "~4 years ago", type: "diagnosis", title: "Hypertension / cardiac event", detail: "Declared on proposal form" });
+    events.push({ when: "~3 years ago", type: "medication", title: "Antihypertensive therapy started", detail: "Amlodipine / Telmisartan likely" });
     events.push({ when: "Past year", type: "lab", title: "Lipid profile recommended", detail: "Verify LDL, triglycerides" });
   }
   if (pre.includes("asthma")) {
@@ -159,9 +161,8 @@ function buildChronology(a: Application): ChronologyEvent[] {
     events.push({ when: "Historical", type: "diagnosis", title: "Thyroid disorder", detail: "Verify TSH / free T4" });
   }
   if (a.medical?.smoker) {
-    events.push({ when: "Ongoing lifestyle", type: "note", title: "Active tobacco use", detail: "Flag for pulmonary screening if > 35 years old" });
+    events.push({ when: "Ongoing lifestyle", type: "note", title: "Active tobacco use", detail: "Flag for pulmonary screening if age > 35" });
   }
-  // Stage history
   (a.stageHistory ?? []).forEach((s) => {
     events.push({
       when: new Date(s.at).toLocaleDateString(),
@@ -179,40 +180,40 @@ function buildChronology(a: Application): ChronologyEvent[] {
 function contradictionsFor(a: Application): string[] {
   const out: string[] = [];
   const pre = (a.medical?.preExisting ?? "").toLowerCase();
-  const medicalDocCount = (a.documents ?? []).filter((d) => d.docType === "Medical").length;
+  const medCount = (a.documents ?? []).filter((d) => d.docType === "Medical").length;
   if (!a.medical?.smoker && (pre.includes("copd") || pre.includes("emphysema"))) {
-    out.push("Customer declared non-smoker, but medical record mentions COPD / emphysema — possible non-disclosure.");
+    out.push("Non-smoker declaration contradicts COPD / emphysema history — possible non-disclosure.");
   }
   if ((a.customer?.age ?? 0) < 30 && pre && pre !== "none") {
-    out.push(`Chronic condition "${a.medical.preExisting}" declared at young age (${a.customer.age}) — require specialist confirmation.`);
+    out.push(`Chronic condition declared at young age (${a.customer.age}) — require specialist confirmation.`);
   }
-  if (pre.includes("diabet") && medicalDocCount === 0) {
+  if (pre.includes("diabet") && medCount === 0) {
     out.push("Diabetes declared but no HbA1c / glucose report uploaded.");
   }
   if (pre === "none" && (a.riskScore ?? 0) >= 75) {
-    out.push("Customer declared no disease but underlying risk score is ≥ 75 — re-verify declarations.");
+    out.push("No disease declared but risk score is ≥ 75 — re-verify declarations.");
   }
-  if ((a.riskScore ?? 0) >= 60 && medicalDocCount === 0) {
-    out.push("Risk score is elevated with no medical documents on file.");
+  if ((a.riskScore ?? 0) >= 60 && medCount === 0) {
+    out.push("Elevated risk score with no medical documents on file.");
   }
   const bmi = bmiOf(a);
   if (bmi && bmi >= 35 && pre === "none") {
-    out.push(`BMI ${bmi.toFixed(1)} is morbidly obese but customer declared no conditions — check for co-morbidities.`);
+    out.push(`BMI ${bmi.toFixed(1)} is in morbid obesity range but no conditions declared — check for co-morbidities.`);
   }
   return out;
 }
 
 function missingEvidenceFor(a: Application): string[] {
   const evidence: string[] = [];
-  const medicalDocCount = (a.documents ?? []).filter((d) => d.docType === "Medical").length;
+  const medCount = (a.documents ?? []).filter((d) => d.docType === "Medical").length;
   const pre = (a.medical?.preExisting ?? "").toLowerCase();
-  if (medicalDocCount === 0) evidence.push("Current medical report / full physical");
+  if (medCount === 0) evidence.push("Current medical report / full physical");
   if (a.medical?.smoker) evidence.push("Pulmonary function test (PFT)");
   if (pre.includes("diabet")) evidence.push("Recent HbA1c report (< 3 months)");
   if (pre.includes("heart") || pre.includes("cardiac")) evidence.push("ECG + cardiac stress test");
   if (pre.includes("hypertension") || pre.includes("bp")) evidence.push("BP log / ambulatory BP monitoring");
   if (pre.includes("thyroid")) evidence.push("TSH / Free T4 / T3 report");
-  if ((a.customer?.age ?? 0) >= 50 && medicalDocCount === 0) evidence.push("Full health checkup (senior applicant)");
+  if ((a.customer?.age ?? 0) >= 50 && medCount === 0) evidence.push("Full health checkup (senior applicant)");
   return evidence;
 }
 
@@ -239,6 +240,14 @@ function buildAiSummary(a: Application): string[] {
   return lines;
 }
 
+const chronIconMap = {
+  diagnosis: Stethoscope,
+  procedure: Activity,
+  medication: Pill,
+  lab: ClipboardList,
+  note: FileText,
+} as const;
+
 export default function MedicalCaseDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const app = useApplication(id);
@@ -260,9 +269,13 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
 
   if (!app) {
     return (
-      <div className="max-w-2xl mx-auto text-center py-16">
-        <p className="text-sm text-slate-500">Case not found.</p>
-        <Link href="/medical/cases" className="inline-block mt-4 text-sm text-[#C4956A]">← Back</Link>
+      <div className="aurora-bg -m-6 p-6 min-h-screen flex items-center justify-center">
+        <div className="aurora-card p-8 text-center">
+          <p className="text-slate-500 text-[13px]">Case not found.</p>
+          <Link href="/medical/cases" className="mt-4 inline-block text-[13px] text-indigo-600 hover:underline">
+            ← Review Queue
+          </Link>
+        </div>
       </div>
     );
   }
@@ -275,16 +288,16 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
     setBusy(true);
     try {
       if (action === "approve") {
-        const note = summary || `Medical review approved — recommendation: ${recommendation || "standard"}.`;
+        const note = summary || `Medical review complete — recommendation: ${recommendation || "standard"}.`;
         await advanceStage(app.id, "uw_review", "Medical Reviewer", note);
-        setFlash("Sent to Underwriter");
+        setFlash("Case sent to Underwriter");
       } else if (action === "refer") {
         const note = summary || "Referred for senior medical review";
         await advanceStage(app.id, "referred", "Medical Reviewer", note);
         setFlash("Referred to senior reviewer");
       } else if (action === "flag") {
         await addNote(app.id, "medical", "Medical Reviewer", summary || "High risk — flagged for attention");
-        setFlash("Flagged high risk");
+        setFlash("Flagged as high risk");
       }
       setTimeout(() => setFlash(null), 2200);
     } finally {
@@ -307,110 +320,95 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
     }
   }
 
-  const chronIconMap = {
-    diagnosis: Stethoscope,
-    procedure: Activity,
-    medication: Pill,
-    lab: ClipboardList,
-    note: FileText,
-  } as const;
-
   return (
-    <div className="space-y-6 animate-fade-in">
-      <Link href="/medical/cases" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900">
-        <ArrowLeft className="w-4 h-4" /> Back to Queue
+    <div className="aurora-bg space-y-5 -m-6 p-6 min-h-screen animate-fade-in">
+      {/* Back link */}
+      <Link href="/medical/cases" className="inline-flex items-center gap-2 text-[13px] text-slate-500 hover:text-slate-800">
+        <ArrowLeft className="w-4 h-4" /> Review Queue
       </Link>
 
       {flash && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700 flex items-center gap-2">
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-50 px-4 py-2.5 text-[13px] text-emerald-700 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4" /> {flash}
         </div>
       )}
 
-      {/* Header */}
-      <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-6">
-        <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <div className="text-xs font-mono text-[#C4956A]">{app.id}</div>
-            <h1 className="text-2xl font-bold text-slate-900 mt-1">{app.customer.name}</h1>
-            <p className="text-sm text-slate-500 mt-1">
-              Age {app.customer.age} · {app.plan?.name} · Risk score {app.riskScore}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {sev && (
-              <span
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border ${
-                  sev.level === "high"
-                    ? "bg-red-50 border-red-500/30 text-red-700"
-                    : sev.level === "medium"
-                    ? "bg-amber-50 border-amber-500/30 text-amber-700"
-                    : "bg-emerald-50 border-emerald-500/30 text-emerald-700"
-                }`}
-              >
-                <HeartPulse className="w-3.5 h-3.5" />
-                {sev.level === "high" ? "High Severity" : sev.level === "medium" ? "Medium Severity" : "Low Severity"}
-              </span>
-            )}
-            {sla !== null && (
-              <span
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border ${
-                  sla < 0
-                    ? "bg-red-50 border-red-500/30 text-red-700"
-                    : sla < 12
-                    ? "bg-amber-50 border-amber-500/30 text-amber-700"
-                    : "bg-slate-50 border-slate-200 text-slate-600"
-                }`}
-              >
-                <Clock className="w-3.5 h-3.5" />
-                {sla < 0 ? `${Math.abs(Math.round(sla))}h past SLA` : `${Math.round(sla)}h left`}
-              </span>
-            )}
-          </div>
+      {/* Page header */}
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-[26px] font-bold text-slate-900 tracking-tight">
+            Medical Review — {app.id}
+          </h1>
+          <p className="text-[13px] text-slate-500 mt-1">Evidence review and medical summary</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {sev && (
+            <span className={`text-[11px] font-semibold px-3 py-1.5 rounded-full border inline-flex items-center gap-1 ${
+              sev.level === "high"
+                ? "bg-red-50 text-red-700 border-red-500/30"
+                : sev.level === "medium"
+                ? "bg-amber-50 text-amber-700 border-amber-500/30"
+                : "bg-emerald-50 text-emerald-700 border-emerald-500/30"
+            }`}>
+              <HeartPulse className="w-3.5 h-3.5" />
+              {sev.level === "high" ? "High Severity" : sev.level === "medium" ? "Medium Severity" : "Low Severity"}
+            </span>
+          )}
+          {sla !== null && (
+            <span className={`text-[11px] font-semibold px-3 py-1.5 rounded-full border inline-flex items-center gap-1 ${
+              sla < 0
+                ? "bg-red-50 text-red-700 border-red-500/30"
+                : sla < 12
+                ? "bg-amber-50 text-amber-700 border-amber-500/30"
+                : "bg-slate-50 text-slate-600 border-slate-200"
+            }`}>
+              <Clock className="w-3.5 h-3.5" />
+              {sla < 0 ? `${Math.abs(Math.round(sla))}h past SLA` : `${Math.round(sla)}h left`}
+            </span>
+          )}
         </div>
       </div>
 
-      {/* AI Medical Summary — star feature */}
-      <div className="rounded-2xl border border-[#C4956A]/30 bg-gradient-to-br from-[#C4956A]/10 via-white to-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)]">
-        <div className="flex items-center gap-2 mb-3">
-          <Sparkles className="w-4 h-4 text-[#C4956A]" />
-          <h2 className="text-sm font-semibold text-slate-900">AI Medical Summary</h2>
-          <span className="ml-auto text-[9px] font-semibold text-[#8B6247] bg-white/80 border border-[#C4956A]/30 px-2 py-0.5 rounded-full">
-            DECISION READY
-          </span>
+      {/* AI banner */}
+      <div className="aurora-ai-banner p-4 flex items-start gap-3">
+        <div className="aurora-icon shrink-0">
+          <Sparkles className="w-4 h-4 text-white" />
         </div>
-        <ul className="space-y-1.5">
+        <div className="flex-1">
+          <div className="flex items-center gap-2 flex-wrap mb-1">
+            <span className="text-[11px] font-bold text-white uppercase tracking-wider">AI Medical Summary</span>
+            <span className="aurora-confidence">89% confidence</span>
+          </div>
           {aiSummary.map((line, i) => (
-            <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
-              <span className="mt-1 w-1.5 h-1.5 rounded-full bg-[#C4956A] shrink-0" />
-              <span>{line}</span>
-            </li>
+            <p key={i} className="text-[13px] text-white/90 leading-relaxed">{line}</p>
           ))}
-        </ul>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* LEFT: Chronology + Facts + Contradictions + Docs */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-5">
           {/* Smart Chronology */}
-          <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-5">
+          <div className="aurora-card p-5">
             <div className="flex items-center gap-2 mb-4">
-              <Calendar className="w-4 h-4 text-[#C4956A]" />
-              <h3 className="text-sm font-semibold text-slate-900">Smart Chronology</h3>
-              <span className="ml-auto text-[10px] text-slate-400">Auto-built from declarations & documents</span>
+              <div className="aurora-icon">
+                <Calendar className="w-4 h-4 text-white" />
+              </div>
+              <h3 className="text-[14px] font-semibold text-slate-900">Medical Chronology</h3>
+              <span className="ml-auto text-[10px] text-slate-400">Auto-built from declarations &amp; documents</span>
             </div>
             <div className="relative">
-              <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-[#C4956A]/40 via-slate-200 to-transparent" />
+              <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-indigo-300/50 via-slate-200 to-transparent" />
               <div className="space-y-3">
                 {chronology.map((e, i) => {
                   const Icon = chronIconMap[e.type];
                   return (
                     <div key={i} className="flex items-start gap-3">
-                      <div className="relative z-10 p-1.5 rounded-full bg-[#C4956A]/10 border border-[#C4956A]/30 shrink-0">
-                        <Icon className="w-3 h-3 text-[#8B6247]" />
+                      <div className="relative z-10 p-1.5 rounded-full bg-indigo-50 border border-indigo-200 shrink-0">
+                        <Icon className="w-3 h-3 text-indigo-600" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-xs text-slate-900 font-semibold">{e.title}</div>
+                        <div className="text-[12px] text-slate-900 font-semibold">{e.title}</div>
                         <div className="text-[11px] text-slate-600 mt-0.5">{e.detail}</div>
                         <div className="text-[10px] text-slate-400 mt-0.5">{e.when} · {e.type}</div>
                       </div>
@@ -422,28 +420,34 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Contradiction detector */}
-          <div
-            className={`rounded-2xl border p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ${
-              contradictions.length > 0 ? "bg-red-50 border-red-500/30" : "bg-white border-slate-200 ring-1 ring-slate-100"
-            }`}
-          >
+          <div className={`aurora-card p-5 ${contradictions.length > 0 ? "border border-red-200" : ""}`}>
             <div className="flex items-center gap-2 mb-3">
-              <GitCompareArrows className={`w-4 h-4 ${contradictions.length > 0 ? "text-red-600" : "text-emerald-600"}`} />
-              <h3 className="text-sm font-semibold text-slate-900">Contradiction Detector</h3>
-              <span className="ml-auto text-[10px] text-slate-500">
+              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-sm ${
+                contradictions.length > 0
+                  ? "bg-gradient-to-br from-red-500 to-rose-600"
+                  : "bg-gradient-to-br from-emerald-500 to-teal-600"
+              }`}>
+                <GitCompareArrows className="w-4 h-4 text-white" />
+              </div>
+              <h3 className="text-[14px] font-semibold text-slate-900">Contradiction Detector</h3>
+              <span className="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+                contradictions.length === 0
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-500/30'
+                  : 'bg-red-50 text-red-700 border-red-500/30'
+              }">
                 {contradictions.length === 0 ? "No mismatches" : `${contradictions.length} flagged`}
               </span>
             </div>
             {contradictions.length === 0 ? (
-              <p className="text-xs text-emerald-700 flex items-center gap-2">
+              <p className="text-[12px] text-emerald-700 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4" /> Declarations and supporting records agree.
               </p>
             ) : (
               <ul className="space-y-2">
                 {contradictions.map((c, i) => (
-                  <li key={i} className="text-xs text-red-700 flex gap-2 items-start">
-                    <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                    <span>{c}</span>
+                  <li key={i} className="flex gap-2 items-start rounded-xl bg-red-50/60 border border-red-200 px-3 py-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5" />
+                    <span className="text-[12px] text-red-800">{c}</span>
                   </li>
                 ))}
               </ul>
@@ -451,10 +455,12 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Extracted Facts */}
-          <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-5">
+          <div className="aurora-card p-5">
             <div className="flex items-center gap-2 mb-4">
-              <ClipboardList className="w-4 h-4 text-[#C4956A]" />
-              <h3 className="text-sm font-semibold text-slate-900">Extracted Medical Facts</h3>
+              <div className="aurora-icon">
+                <ClipboardList className="w-4 h-4 text-white" />
+              </div>
+              <h3 className="text-[14px] font-semibold text-slate-900">Extracted Medical Facts</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {facts.map((f, i) => {
@@ -463,24 +469,18 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
                     ? "bg-red-50 border-red-500/30"
                     : f.flag === "warning"
                     ? "bg-amber-50 border-amber-500/30"
-                    : "bg-slate-50 border-slate-200";
+                    : "bg-slate-50/70 border-slate-200";
                 return (
-                  <div key={i} className={`rounded-lg p-2.5 border ${flagStyle}`}>
+                  <div key={i} className={`rounded-xl border px-3 py-2.5 ${flagStyle}`}>
                     <div className="flex items-center justify-between gap-2">
-                      <div className="text-[10px] text-slate-500 uppercase tracking-wider">{f.label}</div>
-                      <span className="text-[9px] text-slate-500 font-mono">{f.confidence}%</span>
+                      <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">{f.label}</p>
+                      <span className="text-[9px] text-slate-400 font-mono">{f.confidence}%</span>
                     </div>
-                    <div
-                      className={`text-sm mt-0.5 ${
-                        f.flag === "critical"
-                          ? "text-red-700 font-semibold"
-                          : f.flag === "warning"
-                          ? "text-amber-700 font-semibold"
-                          : "text-slate-900"
-                      }`}
-                    >
+                    <p className={`text-[13px] mt-0.5 ${
+                      f.flag === "critical" ? "text-red-700 font-semibold" : f.flag === "warning" ? "text-amber-700 font-semibold" : "text-slate-900"
+                    }`}>
                       {f.value}
-                    </div>
+                    </p>
                   </div>
                 );
               })}
@@ -488,41 +488,37 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Document viewer */}
-          <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-5">
+          <div className="aurora-card p-5">
             <div className="flex items-center gap-2 mb-3">
-              <FileText className="w-4 h-4 text-[#C4956A]" />
-              <h3 className="text-sm font-semibold text-slate-900">Medical Documents</h3>
-              <span className="ml-auto text-[10px] text-slate-500">
+              <div className="aurora-icon">
+                <FileText className="w-4 h-4 text-white" />
+              </div>
+              <h3 className="text-[14px] font-semibold text-slate-900">Medical Documents</h3>
+              <span className="ml-auto text-[11px] text-slate-500">
                 {medicalDocs.length} medical · {otherDocs.length} other
               </span>
             </div>
             {medicalDocs.length === 0 && otherDocs.length === 0 ? (
               <div className="rounded-xl bg-amber-50 border border-amber-500/30 p-4 text-center">
                 <AlertTriangle className="w-5 h-5 text-amber-600 mx-auto mb-2" />
-                <div className="text-sm text-amber-700 font-semibold">No documents on file</div>
+                <p className="text-[13px] text-amber-700 font-semibold">No documents on file</p>
+                <p className="text-[11px] text-amber-600 mt-1">Request required reports from the applicant.</p>
               </div>
             ) : (
               <div className="space-y-2">
                 {[...medicalDocs, ...otherDocs].map((d, i) => (
-                  <div key={i} className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center gap-3">
-                    <div className="w-10 h-14 rounded bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center shrink-0">
-                      <FileText className="w-5 h-5 text-slate-500" />
+                  <div key={i} className="rounded-xl bg-slate-50/70 border border-slate-200 p-3 flex items-center gap-3">
+                    <div className="w-10 h-12 rounded-lg bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center shrink-0">
+                      <FileText className="w-5 h-5 text-indigo-500" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm text-slate-900 truncate">{d.name}</div>
-                      <div className="text-[10px] text-slate-500">
-                        {(d.size / 1024).toFixed(1)} KB · {d.docType ?? "Other"}
-                      </div>
-                      <div className="text-[10px] text-emerald-600 mt-0.5">
-                        {d.verified === false ? "⚠ Unverified" : "✓ OCR processed · 94% confidence"}
-                      </div>
+                      <p className="text-[13px] text-slate-900 font-medium truncate">{d.name}</p>
+                      <p className="text-[10px] text-slate-500">{(d.size / 1024).toFixed(1)} KB · {d.docType ?? "Other"}</p>
+                      <p className="text-[10px] text-emerald-600 mt-0.5">
+                        {d.verified === false ? "Unverified" : "OCR processed · 94% confidence"}
+                      </p>
                     </div>
-                    <a
-                      href={d.dataUrl}
-                      download={d.name}
-                      className="text-[#C4956A] hover:text-[#8B6247] p-1"
-                      title="Download"
-                    >
+                    <a href={d.dataUrl} download={d.name} className="text-slate-400 hover:text-indigo-600 p-1" title="Download">
                       <Download className="w-4 h-4" />
                     </a>
                   </div>
@@ -532,123 +528,132 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
           </div>
         </div>
 
-        {/* RIGHT: Severity + Missing + Actions */}
-        <div className="space-y-6">
-          <div className="lg:sticky lg:top-20 space-y-6">
-            {/* Severity */}
-            <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-[#C4956A]/30 p-5">
+        {/* RIGHT: Severity + Missing + Decision */}
+        <div className="space-y-5">
+          <div className="lg:sticky lg:top-20 space-y-5">
+            {/* Severity scoring */}
+            <div className="aurora-card p-5">
               <div className="flex items-center gap-2 mb-3">
-                <Brain className="w-4 h-4 text-[#C4956A]" />
-                <h3 className="text-sm font-semibold text-slate-900">Severity Scoring</h3>
+                <div className="aurora-icon">
+                  <Brain className="w-4 h-4 text-white" />
+                </div>
+                <h3 className="text-[14px] font-semibold text-slate-900">Severity Scoring</h3>
                 {sev && <span className="ml-auto text-[11px] font-mono text-slate-500">{sev.score}/100</span>}
               </div>
               <div className="space-y-2.5">
-                <SeverityRow
-                  label="Chronic Conditions"
-                  level={app.medical?.preExisting && app.medical.preExisting.toLowerCase() !== "none" ? "high" : "low"}
-                />
-                <SeverityRow label="Lifestyle Risk" level={app.medical?.smoker ? "high" : "low"} />
-                <SeverityRow
-                  label="Age Factor"
-                  level={app.customer.age >= 55 ? "high" : app.customer.age >= 40 ? "medium" : "low"}
-                />
-                <SeverityRow
-                  label="BMI Risk"
-                  level={(() => {
-                    const b = bmiOf(app);
-                    if (!b) return "low";
-                    return b >= 30 ? "high" : b >= 25 ? "medium" : "low";
-                  })()}
-                />
-                <SeverityRow label="Overall Case Risk" level={app.riskScore >= 70 ? "high" : app.riskScore >= 40 ? "medium" : "low"} />
+                {[
+                  { label: "Chronic Conditions", level: (app.medical?.preExisting && app.medical.preExisting.toLowerCase() !== "none" ? "high" : "low") as Severity },
+                  { label: "Lifestyle Risk", level: (app.medical?.smoker ? "high" : "low") as Severity },
+                  { label: "Age Factor", level: (app.customer.age >= 55 ? "high" : app.customer.age >= 40 ? "medium" : "low") as Severity },
+                  { label: "BMI Risk", level: (() => { const b = bmiOf(app); if (!b) return "low" as Severity; return b >= 30 ? "high" : b >= 25 ? "medium" : "low"; })() },
+                  { label: "Overall Case Risk", level: (app.riskScore >= 70 ? "high" : app.riskScore >= 40 ? "medium" : "low") as Severity },
+                ].map(({ label, level }) => {
+                  const map = {
+                    low: { text: "text-emerald-600", bg: "bg-emerald-500", pill: "LOW", fill: 30 },
+                    medium: { text: "text-amber-600", bg: "bg-amber-500", pill: "MED", fill: 60 },
+                    high: { text: "text-red-600", bg: "bg-red-500", pill: "HIGH", fill: 90 },
+                  }[level];
+                  return (
+                    <div key={label}>
+                      <div className="flex items-center justify-between text-[11px] mb-1">
+                        <span className="text-slate-700">{label}</span>
+                        <span className={`font-mono font-semibold ${map.text}`}>{map.pill}</span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                        <div className={`h-full rounded-full ${map.bg} transition-all`} style={{ width: `${map.fill}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Missing Evidence */}
-            <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-amber-500/30 p-5">
+            {/* Missing evidence */}
+            <div className="aurora-card p-5">
               <div className="flex items-center gap-2 mb-3">
-                <FileWarning className="w-4 h-4 text-amber-600" />
-                <h3 className="text-sm font-semibold text-slate-900">Missing Evidence Check</h3>
+                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center">
+                  <FileWarning className="w-4 h-4 text-amber-600" />
+                </div>
+                <h3 className="text-[14px] font-semibold text-slate-900">Missing Evidence</h3>
               </div>
               {missingEvidence.length === 0 ? (
-                <p className="text-xs text-emerald-700 flex items-center gap-2">
+                <p className="text-[12px] text-emerald-700 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" /> All required reports present.
                 </p>
               ) : (
-                <ul className="space-y-1.5">
+                <ul className="space-y-1.5 mb-3">
                   {missingEvidence.map((m, i) => (
                     <li key={i} className="text-[11px] text-amber-700 flex gap-1.5">
-                      <span>•</span>
+                      <span className="shrink-0">•</span>
                       {m}
                     </li>
                   ))}
                 </ul>
               )}
               <button
-                onClick={() => {
-                  setReqOpen(true);
-                  if (missingEvidence[0]) setReqLabel(missingEvidence[0]);
-                }}
-                className="w-full mt-3 px-3 py-2 rounded-lg border border-amber-500/40 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 inline-flex items-center justify-center gap-1.5"
+                onClick={() => { setReqOpen(true); if (missingEvidence[0]) setReqLabel(missingEvidence[0]); }}
+                className="w-full px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-50 text-[12px] font-semibold text-amber-700 hover:bg-amber-100 inline-flex items-center justify-center gap-1.5 transition-all"
               >
-                <FileText className="w-3.5 h-3.5" /> Request missing report
+                <Send className="w-3.5 h-3.5" /> Request missing report
               </button>
             </div>
 
-            {/* Final action panel */}
-            <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-[#C4956A]/30 p-5">
-              <h3 className="text-sm font-semibold text-slate-900 mb-3">Reviewer Summary & Decision</h3>
+            {/* Final decision panel */}
+            <div className="aurora-card p-5 border border-indigo-200/60">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="aurora-icon">
+                  <HeartPulse className="w-4 h-4 text-white" />
+                </div>
+                <h3 className="text-[14px] font-semibold text-slate-900">Reviewer Decision</h3>
+              </div>
+              <label className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Medical Notes</label>
               <textarea
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
                 placeholder="Write your medical review summary and recommendation to the underwriter..."
                 rows={4}
-                className="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full mt-1.5 rounded-xl bg-slate-50 border border-slate-200 p-3 text-[13px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-400/50 resize-none"
               />
-              <div className="mt-3">
-                <label className="text-[10px] uppercase tracking-wider text-slate-500">Recommendation</label>
-                <div className="grid grid-cols-2 gap-2 mt-2">
-                  {(
-                    [
-                      { k: "standard", label: "Standard" },
-                      { k: "loading", label: "With Loading" },
-                      { k: "refer", label: "Refer Senior" },
-                      { k: "decline", label: "Decline" },
-                    ] as const
-                  ).map((r) => (
-                    <button
-                      key={r.k}
-                      onClick={() => setRecommendation(r.k)}
-                      className={`px-3 py-2 rounded-lg text-[11px] font-semibold border ${
-                        recommendation === r.k
-                          ? "bg-[#C4956A]/15 text-[#8B6247] border-[#C4956A]/40"
-                          : "text-slate-600 border-slate-200 hover:bg-slate-50"
-                      }`}
-                    >
-                      {r.label}
-                    </button>
-                  ))}
-                </div>
+              <label className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mt-3 block">Recommendation</label>
+              <div className="grid grid-cols-2 gap-2 mt-2">
+                {([
+                  { k: "standard", label: "Standard" },
+                  { k: "loading", label: "With Loading" },
+                  { k: "refer", label: "Refer Senior" },
+                  { k: "decline", label: "Decline" },
+                ] as const).map((r) => (
+                  <button
+                    key={r.k}
+                    onClick={() => setRecommendation(r.k)}
+                    className={`px-3 py-2 rounded-xl text-[11px] font-semibold border transition-all ${
+                      recommendation === r.k
+                        ? "bg-indigo-50 text-indigo-700 border-indigo-400/50"
+                        : "text-slate-600 border-slate-200 hover:bg-slate-50"
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                ))}
               </div>
               <div className="mt-3 space-y-2">
                 <button
                   onClick={() => submitDecision("approve")}
                   disabled={busy || !recommendation}
-                  className="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A574] via-[#C4956A] to-[#8B6247] text-white text-sm font-semibold disabled:opacity-40 inline-flex items-center justify-center gap-2"
+                  className="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white text-[13px] font-semibold disabled:opacity-40 inline-flex items-center justify-center gap-2 hover:from-indigo-600 hover:to-violet-700 transition-all"
                 >
                   <Send className="w-4 h-4" /> Send to Underwriter
                 </button>
                 <button
                   onClick={() => submitDecision("flag")}
                   disabled={busy || !summary.trim()}
-                  className="w-full px-4 py-2 rounded-xl border border-red-500/40 bg-red-50 text-red-700 text-xs font-semibold disabled:opacity-40 inline-flex items-center justify-center gap-2 hover:bg-red-100"
+                  className="w-full px-4 py-2 rounded-xl border border-red-500/40 bg-red-50 text-red-700 text-[12px] font-semibold disabled:opacity-40 inline-flex items-center justify-center gap-2 hover:bg-red-100 transition-all"
                 >
                   <Flag className="w-3.5 h-3.5" /> Flag high risk
                 </button>
                 <button
                   onClick={() => submitDecision("refer")}
                   disabled={busy}
-                  className="w-full px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 inline-flex items-center justify-center gap-2"
+                  className="w-full px-4 py-2 rounded-xl border border-slate-200 text-[12px] font-semibold text-slate-700 hover:bg-slate-50 inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Refer to senior reviewer
                 </button>
@@ -660,38 +665,44 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
 
       {/* Request doc modal */}
       {reqOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setReqOpen(false)}>
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setReqOpen(false)}
+        >
+          <div
+            className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center gap-2 mb-4">
               <ShieldAlert className="w-4 h-4 text-amber-600" />
-              <h3 className="text-sm font-semibold text-slate-900">Request missing medical report</h3>
+              <h3 className="text-[14px] font-semibold text-slate-900">Request missing medical report</h3>
             </div>
             <label className="text-[10px] uppercase tracking-wider text-slate-500">Report name</label>
             <input
               value={reqLabel}
               onChange={(e) => setReqLabel(e.target.value)}
               placeholder="e.g. HbA1c report (within 3 months)"
-              className="w-full mt-1 mb-3 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full mt-1 mb-3 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[13px] focus:outline-none focus:border-indigo-400/50"
             />
             <label className="text-[10px] uppercase tracking-wider text-slate-500">Reason (optional)</label>
             <textarea
               value={reqReason}
               onChange={(e) => setReqReason(e.target.value)}
               rows={3}
-              placeholder="Why the reviewer needs this document..."
-              className="w-full mt-1 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              placeholder="Why this document is needed for the medical review..."
+              className="w-full mt-1 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[13px] focus:outline-none focus:border-indigo-400/50 resize-none"
             />
             <div className="mt-4 flex gap-2 justify-end">
               <button
                 onClick={() => setReqOpen(false)}
-                className="px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-600 hover:bg-slate-50"
+                className="px-3 py-2 rounded-lg border border-slate-200 text-[12px] text-slate-600 hover:bg-slate-50"
               >
                 Cancel
               </button>
               <button
                 onClick={sendDocRequest}
                 disabled={busy || !reqLabel.trim()}
-                className="px-3 py-2 rounded-lg bg-gradient-to-r from-[#D4A574] via-[#C4956A] to-[#8B6247] text-white text-xs font-semibold disabled:opacity-40 inline-flex items-center gap-1.5"
+                className="px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white text-[12px] font-semibold disabled:opacity-40 inline-flex items-center gap-1.5 hover:from-indigo-600 hover:to-violet-700 transition-all"
               >
                 <Send className="w-3.5 h-3.5" /> Send request
               </button>
@@ -699,25 +710,6 @@ export default function MedicalCaseDetail({ params }: { params: Promise<{ id: st
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-function SeverityRow({ label, level }: { label: string; level: "low" | "medium" | "high" }) {
-  const map = {
-    low: { text: "text-emerald-600", bg: "bg-emerald-500", label: "LOW", fill: 30 },
-    medium: { text: "text-amber-600", bg: "bg-amber-500", label: "MED", fill: 60 },
-    high: { text: "text-red-600", bg: "bg-red-500", label: "HIGH", fill: 90 },
-  }[level];
-  return (
-    <div>
-      <div className="flex items-center justify-between text-[11px] mb-1">
-        <span className="text-slate-700">{label}</span>
-        <span className={`font-mono ${map.text}`}>{map.label}</span>
-      </div>
-      <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-        <div className={`h-full rounded-full ${map.bg}`} style={{ width: `${map.fill}%` }} />
-      </div>
     </div>
   );
 }

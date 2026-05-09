@@ -310,7 +310,7 @@ export default function ExceptionsPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search case, customer, or description…"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white ring-1 ring-slate-100 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-[#C4956A]/40"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white ring-1 ring-slate-100 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-[#6366F1]/40"
           />
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -318,7 +318,7 @@ export default function ExceptionsPage() {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as "all" | ExceptionType)}
-            className="px-3 py-2 rounded-xl bg-white ring-1 ring-slate-100 text-xs text-slate-700 focus:outline-none focus:ring-[#C4956A]/40"
+            className="px-3 py-2 rounded-xl bg-white ring-1 ring-slate-100 text-xs text-slate-700 focus:outline-none focus:ring-[#6366F1]/40"
           >
             <option value="all">All types</option>
             {(Object.keys(TYPE_TONES) as ExceptionType[]).map((t) => (
@@ -328,7 +328,7 @@ export default function ExceptionsPage() {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value as "all" | Priority)}
-            className="px-3 py-2 rounded-xl bg-white ring-1 ring-slate-100 text-xs text-slate-700 focus:outline-none focus:ring-[#C4956A]/40"
+            className="px-3 py-2 rounded-xl bg-white ring-1 ring-slate-100 text-xs text-slate-700 focus:outline-none focus:ring-[#6366F1]/40"
           >
             <option value="all">All priority</option>
             <option value="Critical">Critical</option>
@@ -391,7 +391,7 @@ export default function ExceptionsPage() {
                     <button
                       onClick={() => assignSenior(e)}
                       disabled={busy}
-                      className="p-1.5 rounded-lg bg-[#C4956A]/10 text-[#8B6247] hover:bg-[#C4956A]/20 disabled:opacity-50"
+                      className="p-1.5 rounded-lg bg-[#6366F1]/10 text-[#4338CA] hover:bg-[#6366F1]/20 disabled:opacity-50"
                       title="Assign to senior"
                     >
                       <UserCheck className="w-3.5 h-3.5" />
@@ -430,7 +430,7 @@ export default function ExceptionsPage() {
       </div>
 
       <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-4 flex items-start gap-2.5">
-        <Sparkles className="w-4 h-4 text-[#8B6247] mt-0.5 shrink-0" />
+        <Sparkles className="w-4 h-4 text-[#4338CA] mt-0.5 shrink-0" />
         <p className="text-[12px] text-slate-700">
           <span className="font-semibold text-slate-900">How AI classifies:</span> Trust score &lt; 55 with multiple
           documents → Fraud Suspect. Edited/tiny/unverified files → Document Invalid. BMI or age outside plausible

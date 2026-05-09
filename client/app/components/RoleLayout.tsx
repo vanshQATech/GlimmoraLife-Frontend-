@@ -63,7 +63,28 @@ export default function RoleLayout({
 
   if (light) {
     return (
-      <div className="min-h-screen flex bg-[#F1F6F7]">
+      <div
+        className="min-h-screen flex relative"
+        style={{
+          background:
+            "radial-gradient(ellipse at 12% 14%, #E0F2FE 0%, transparent 55%)," +
+            "radial-gradient(ellipse at 92% 88%, #FCE7F3 0%, transparent 55%)," +
+            "radial-gradient(ellipse at 76% 6%,  #EDE9FE 0%, transparent 40%)," +
+            "#F7F9FC",
+        }}
+      >
+        {/* Soft floating glow orbs in the canvas */}
+        <div
+          aria-hidden
+          className="pointer-events-none fixed top-[-10%] right-[-8%] w-[480px] h-[480px] rounded-full opacity-40"
+          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.35) 0%, transparent 65%)", filter: "blur(80px)" }}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none fixed bottom-[-12%] left-[10%] w-[520px] h-[520px] rounded-full opacity-30"
+          style={{ background: "radial-gradient(circle, rgba(34,211,238,0.32) 0%, transparent 65%)", filter: "blur(90px)" }}
+        />
+
         <SidebarLight
           basePath={basePath}
           navItems={navItems}
@@ -71,8 +92,14 @@ export default function RoleLayout({
         />
 
         {/* Main content */}
-        <div className="flex-1 min-w-0 flex flex-col">
-          <header className="sticky top-0 z-30 bg-white border-b border-[#E1ECEE] shadow-[0_1px_2px_rgba(15,42,56,0.04)]">
+        <div className="flex-1 min-w-0 flex flex-col relative z-10">
+          <header
+            className="sticky top-0 z-30 backdrop-blur-xl border-b border-white/60"
+            style={{
+              background: "rgba(255,255,255,0.72)",
+              boxShadow: "0 1px 24px rgba(99,102,241,0.06)",
+            }}
+          >
             <div className="px-4 sm:px-8">
               <div className="flex items-center justify-between h-16 gap-4">
                 <Link href={basePath} className="lg:hidden flex items-center gap-2">
@@ -84,7 +111,8 @@ export default function RoleLayout({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search cases, documents..."
-                    className="w-full pl-10 pr-4 py-2 rounded-lg text-[13px] bg-slate-50 text-slate-800 placeholder-slate-400 border border-slate-200 focus:border-[#0F6C74] focus:bg-white focus:ring-2 focus:ring-[#0F6C74]/15 focus:outline-none transition-all"
+                    className="w-full pl-10 pr-4 py-2 rounded-xl text-[13px] bg-white/70 text-slate-800 placeholder-slate-400 border border-slate-200 focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-200/60 focus:outline-none transition-all shadow-sm"
+                    suppressHydrationWarning
                   />
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -94,7 +122,11 @@ export default function RoleLayout({
                     onClick={() => window.dispatchEvent(new CustomEvent("glimmora:replay-tour"))}
                     title="Replay onboarding tour"
                     aria-label="Replay onboarding tour"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-[#0F6C74] bg-[#E6F2F3] hover:bg-[#D2EAEC] ring-1 ring-[#0F6C74]/15 transition-colors"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold text-white shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all"
+                    style={{
+                      background:
+                        "linear-gradient(110deg, #06b6d4 0%, #6366F1 50%, #8B5CF6 100%)",
+                    }}
                   >
                     <Sparkles className="w-3.5 h-3.5" /> Tour
                   </button>
@@ -103,16 +135,21 @@ export default function RoleLayout({
                     href={`${basePath}/notifications`}
                     title="Notifications"
                     aria-label="Notifications"
-                    className="relative p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer transition-colors"
+                    className="relative p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/70 cursor-pointer transition-colors"
                   >
                     <Bell className="w-[18px] h-[18px]" />
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#0F6C74] ring-2 ring-white" />
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-gradient-to-br from-pink-500 to-violet-500 ring-2 ring-white" />
                   </Link>
                   <Link
                     href={`${basePath}/profile`}
                     title="My profile"
                     aria-label="My profile"
-                    className="ml-1 w-8 h-8 rounded-full bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] flex items-center justify-center text-[10px] font-bold text-white ring-2 ring-white shadow-sm hover:ring-[#0F6C74]/30 cursor-pointer transition-all"
+                    className="ml-1 w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-bold text-white ring-2 ring-white cursor-pointer transition-all hover:ring-indigo-300/60 hover:-translate-y-0.5"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #06b6d4 0%, #6366F1 50%, #8B5CF6 100%)",
+                      boxShadow: "0 6px 18px rgba(99,102,241,0.30)",
+                    }}
                   >
                     {roleShort}
                   </Link>
@@ -122,7 +159,7 @@ export default function RoleLayout({
           </header>
 
           {/* Mobile nav */}
-          <div className="lg:hidden bg-white border-b border-slate-200 px-2 py-2 flex gap-1 overflow-x-auto">
+          <div className="lg:hidden bg-white/70 backdrop-blur-xl border-b border-white/60 px-2 py-2 flex gap-1 overflow-x-auto">
             {navItems.map((item) => {
               const active = item.href === activeHref;
               const Icon = item.icon;
@@ -130,9 +167,19 @@ export default function RoleLayout({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-medium whitespace-nowrap ${
-                    active ? "bg-[#E6F2F3] text-[#0F6C74]" : "text-slate-600 hover:bg-slate-50"
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition-colors ${
+                    active
+                      ? "text-white shadow-sm"
+                      : "text-slate-600 hover:bg-indigo-50"
                   }`}
+                  style={
+                    active
+                      ? {
+                          background:
+                            "linear-gradient(110deg, #06b6d4 0%, #6366F1 50%, #8B5CF6 100%)",
+                        }
+                      : undefined
+                  }
                 >
                   <Icon className="w-3.5 h-3.5" />
                   {item.label}
@@ -141,7 +188,7 @@ export default function RoleLayout({
             })}
           </div>
 
-          <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 text-slate-800 w-full">{children}</main>
+          <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 text-slate-800 w-full relative">{children}</main>
         </div>
         <AIChat />
         <RoleTour basePath={basePath} roleName={roleName} navItems={navItems.map((n) => ({ href: n.href, label: n.label }))} />
@@ -158,9 +205,9 @@ export default function RoleLayout({
           <Link href={basePath} className="flex items-center gap-2 mb-3">
             <GlimmoraLogo size={38} showText={true} textSize="small" />
           </Link>
-          <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#C4956A]/10 border border-[#C4956A]/20">
-            <RoleIcon className="w-3 h-3 text-[#C4956A]" />
-            <span className="text-[9px] text-[#C4956A] font-semibold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#6366F1]/10 border border-[#6366F1]/20">
+            <RoleIcon className="w-3 h-3 text-[#6366F1]" />
+            <span className="text-[9px] text-[#6366F1] font-semibold uppercase tracking-widest">
               {roleName}
             </span>
           </div>
@@ -180,17 +227,17 @@ export default function RoleLayout({
                 data-tour-item={item.href}
                 className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   active
-                    ? "text-[#C4956A] bg-[#C4956A]/10"
+                    ? "text-[#6366F1] bg-[#6366F1]/10"
                     : "text-slate-400 hover:text-white hover:bg-white/5"
                 }`}
               >
                 {active && (
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-gradient-to-b from-[#D4A574] to-[#8B6247]" />
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-gradient-to-b from-[#818CF8] to-[#4338CA]" />
                 )}
                 <div
                   className={`relative p-1.5 rounded-lg transition-all ${
                     active
-                      ? "bg-gradient-to-br from-[#D4A574] to-[#8B6247] shadow-md shadow-[#C4956A]/30"
+                      ? "bg-gradient-to-br from-[#818CF8] to-[#4338CA] shadow-md shadow-[#6366F1]/30"
                       : "bg-white/5 group-hover:bg-white/10"
                   }`}
                 >
@@ -200,7 +247,7 @@ export default function RoleLayout({
                 </div>
                 <span className="relative font-semibold">{item.label}</span>
                 {active && (
-                  <div className="absolute right-3 w-1.5 h-1.5 rounded-full bg-[#C4956A] animate-pulse" />
+                  <div className="absolute right-3 w-1.5 h-1.5 rounded-full bg-[#6366F1] animate-pulse" />
                 )}
               </Link>
             );
@@ -212,28 +259,28 @@ export default function RoleLayout({
             href={`${basePath}/profile`}
             className={`group block rounded-xl p-3 border mb-2 transition-all ${
               pathname.startsWith(`${basePath}/profile`)
-                ? "bg-[#C4956A]/10 border-[#C4956A]/40"
-                : "bg-white/5 border-white/10 hover:bg-white/[0.08] hover:border-[#C4956A]/30"
+                ? "bg-[#6366F1]/10 border-[#6366F1]/40"
+                : "bg-white/5 border-white/10 hover:bg-white/[0.08] hover:border-[#6366F1]/30"
             }`}
             title="Open profile"
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] flex items-center justify-center text-xs font-bold text-white shadow-md shadow-[#C4956A]/30">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] flex items-center justify-center text-xs font-bold text-white shadow-md shadow-[#6366F1]/30">
                 {roleShort}
               </div>
               <div className="text-left min-w-0 flex-1">
                 <div className="text-sm font-bold text-white leading-tight truncate">
                   {roleName}
                 </div>
-                <div className="text-[9px] text-[#C4956A] truncate font-semibold">
+                <div className="text-[9px] text-[#6366F1] truncate font-semibold">
                   {roleSubtitle}
                 </div>
               </div>
-              <User className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#C4956A] transition-colors" />
+              <User className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#6366F1] transition-colors" />
             </div>
           </Link>
           <Link
-            href="/"
+            href="/login"
             className="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-red-400 hover:bg-red-500/5 border border-white/10 hover:border-red-500/30 transition-all"
           >
             <LogOut className="w-3 h-3" /> Sign out
@@ -255,7 +302,8 @@ export default function RoleLayout({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search cases, documents..."
-                  className={`w-full pl-10 pr-4 py-2 rounded-xl text-sm focus:outline-none ${light ? "bg-slate-100 text-slate-800 placeholder-slate-400 border border-transparent focus:border-[#C4956A]/40 focus:bg-white" : "bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:border-[#C4956A]/40"}`}
+                  className={`w-full pl-10 pr-4 py-2 rounded-xl text-sm focus:outline-none ${light ? "bg-slate-100 text-slate-800 placeholder-slate-400 border border-transparent focus:border-[#6366F1]/40 focus:bg-white" : "bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:border-[#6366F1]/40"}`}
+                  suppressHydrationWarning
                 />
               </div>
               <div className="flex items-center gap-1">
@@ -267,13 +315,13 @@ export default function RoleLayout({
                   className={`relative p-2 rounded-lg cursor-pointer transition-colors ${light ? "text-slate-600 hover:text-slate-900 hover:bg-slate-100" : "text-slate-400 hover:text-white hover:bg-white/5"}`}
                 >
                   <Bell className="w-[18px] h-[18px]" />
-                  <span className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#C4956A] ${light ? "ring-2 ring-white" : "ring-2 ring-[#0a0f1e]"}`} />
+                  <span className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#6366F1] ${light ? "ring-2 ring-white" : "ring-2 ring-[#0a0f1e]"}`} />
                 </Link>
                 <Link
                   href={`${basePath}/profile`}
                   title="My profile"
                   aria-label="My profile"
-                  className="ml-1 w-8 h-8 rounded-full bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] flex items-center justify-center text-[10px] font-bold text-white shadow-md shadow-[#C4956A]/30 hover:ring-2 hover:ring-[#C4956A]/40 cursor-pointer transition-all"
+                  className="ml-1 w-8 h-8 rounded-full bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] flex items-center justify-center text-[10px] font-bold text-white shadow-md shadow-[#6366F1]/30 hover:ring-2 hover:ring-[#6366F1]/40 cursor-pointer transition-all"
                 >
                   {roleShort}
                 </Link>
@@ -293,7 +341,7 @@ export default function RoleLayout({
                 href={item.href}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap ${
                   active
-                    ? "bg-[#C4956A]/15 text-[#8B6247]"
+                    ? "bg-[#6366F1]/15 text-[#4338CA]"
                     : light ? "text-slate-600" : "text-slate-400"
                 }`}
               >

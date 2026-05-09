@@ -165,7 +165,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
     return (
       <div className="max-w-2xl mx-auto text-center py-16">
         <p className="text-sm text-slate-500">Case not found.</p>
-        <Link href="/underwriter/cases" className="inline-block mt-4 text-sm text-[#C4956A]">
+        <Link href="/underwriter/cases" className="inline-block mt-4 text-sm text-[#6366F1]">
           ← Back
         </Link>
       </div>
@@ -243,7 +243,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
       <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-6">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <div className="text-xs font-mono text-[#C4956A]">{app.id}</div>
+            <div className="text-xs font-mono text-[#6366F1]">{app.id}</div>
             <h1 className="text-2xl font-bold text-slate-900 mt-1">{app.customer.name}</h1>
             <p className="text-sm text-slate-500 mt-1">
               Age {app.customer.age} · {app.plan?.name} · Premium {app.plan?.premium}/yr
@@ -284,15 +284,15 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
 
       {/* AI Recommendation */}
       {rec && (
-        <div className="relative overflow-hidden rounded-2xl border border-[#C4956A]/30 bg-gradient-to-br from-[#C4956A]/15 via-[#C4956A]/5 to-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)]">
-          <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-[#C4956A]/10 blur-2xl" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#6366F1]/30 bg-gradient-to-br from-[#6366F1]/15 via-[#6366F1]/5 to-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)]">
+          <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-[#6366F1]/10 blur-2xl" />
           <div className="relative flex items-start gap-3">
-            <div className="p-2 rounded-xl bg-gradient-to-br from-[#D4A574] to-[#8B6247]">
+            <div className="p-2 rounded-xl bg-gradient-to-br from-[#818CF8] to-[#4338CA]">
               <Sparkles className="w-4 h-4 text-white" />
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <div className="text-[10px] uppercase tracking-wider text-[#8B6247] font-semibold">AI Recommendation</div>
+                <div className="text-[10px] uppercase tracking-wider text-[#4338CA] font-semibold">AI Recommendation</div>
                 <span
                   className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                     rec.action === "approve"
@@ -321,7 +321,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
               {rec.action === "approve_loading" && (
                 <button
                   onClick={() => setLoading(String(rec.loadingPct ?? 0))}
-                  className="mt-2 text-[11px] text-[#8B6247] hover:text-[#6a4633] font-semibold inline-flex items-center gap-1"
+                  className="mt-2 text-[11px] text-[#4338CA] hover:text-[#6a4633] font-semibold inline-flex items-center gap-1"
                 >
                   Apply suggested loading <ArrowRight className="w-3 h-3" />
                 </button>
@@ -337,7 +337,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
           {/* Applicant profile */}
           <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-5">
             <div className="flex items-center gap-2 mb-4">
-              <User className="w-4 h-4 text-[#C4956A]" />
+              <User className="w-4 h-4 text-[#6366F1]" />
               <h3 className="text-sm font-semibold text-slate-900">Applicant Profile</h3>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -366,15 +366,15 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
           {/* Medical summary */}
           <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-5">
             <div className="flex items-center gap-2 mb-3">
-              <Stethoscope className="w-4 h-4 text-[#C4956A]" />
+              <Stethoscope className="w-4 h-4 text-[#6366F1]" />
               <h3 className="text-sm font-semibold text-slate-900">Medical Review</h3>
               <span className="ml-auto text-[10px] text-slate-500">
                 {medicalDocs.length} medical doc{medicalDocs.length === 1 ? "" : "s"}
               </span>
             </div>
             {medRecText ? (
-              <div className="rounded-xl bg-[#C4956A]/5 border border-[#C4956A]/30 p-3">
-                <div className="text-[10px] uppercase tracking-wider text-[#8B6247] font-semibold mb-1">
+              <div className="rounded-xl bg-[#6366F1]/5 border border-[#6366F1]/30 p-3">
+                <div className="text-[10px] uppercase tracking-wider text-[#4338CA] font-semibold mb-1">
                   Medical reviewer note
                 </div>
                 <p className="text-sm text-slate-800 whitespace-pre-wrap">{medRecText}</p>
@@ -389,7 +389,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
           {/* Documents */}
           <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-5">
             <div className="flex items-center gap-2 mb-3">
-              <FileText className="w-4 h-4 text-[#C4956A]" />
+              <FileText className="w-4 h-4 text-[#6366F1]" />
               <h3 className="text-sm font-semibold text-slate-900">Evidence on file</h3>
               <span className="ml-auto text-[10px] text-slate-500">{app.documents.length} total</span>
             </div>
@@ -404,7 +404,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
           {/* Case timeline */}
           <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 p-5">
             <div className="flex items-center gap-2 mb-3">
-              <TrendingUp className="w-4 h-4 text-[#C4956A]" />
+              <TrendingUp className="w-4 h-4 text-[#6366F1]" />
               <h3 className="text-sm font-semibold text-slate-900">Case Journey</h3>
             </div>
             {timelineStages.length === 0 ? (
@@ -413,7 +413,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
               <ol className="space-y-2">
                 {timelineStages.map((s, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <div className="mt-0.5 w-1.5 h-1.5 rounded-full bg-[#C4956A]" />
+                    <div className="mt-0.5 w-1.5 h-1.5 rounded-full bg-[#6366F1]" />
                     <div className="flex-1">
                       <div className="text-[12px] text-slate-900 font-semibold">
                         {s.stage}
@@ -433,9 +433,9 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
         <div className="space-y-6">
           <div className="lg:sticky lg:top-20 space-y-6">
             {/* Decision panel */}
-            <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-[#C4956A]/30 p-5">
+            <div className="rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] border border-[#6366F1]/30 p-5">
               <div className="flex items-center gap-2 mb-3">
-                <Gavel className="w-4 h-4 text-[#C4956A]" />
+                <Gavel className="w-4 h-4 text-[#6366F1]" />
                 <h3 className="text-sm font-semibold text-slate-900">Underwriting Decision</h3>
               </div>
 
@@ -445,7 +445,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
                 onChange={(e) => setComment(e.target.value)}
                 rows={4}
                 placeholder="Document your reasoning — this goes to the customer and audit log..."
-                className="w-full mt-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-sm focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full mt-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-sm focus:outline-none focus:border-[#6366F1]/40"
               />
 
               <div className="mt-3">
@@ -459,7 +459,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
                     max={150}
                     value={loading}
                     onChange={(e) => setLoading(e.target.value)}
-                    className="w-24 rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-24 rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#6366F1]/40"
                   />
                   <div className="flex-1 text-[11px] text-slate-500">
                     Applied only when approving. AI suggests{" "}
@@ -472,7 +472,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
                 <button
                   onClick={() => doDecide("Approved")}
                   disabled={busy}
-                  className="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A574] via-[#C4956A] to-[#8B6247] text-white text-sm font-semibold disabled:opacity-40 inline-flex items-center justify-center gap-2"
+                  className="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#4338CA] text-white text-sm font-semibold disabled:opacity-40 inline-flex items-center justify-center gap-2"
                 >
                   <CheckCircle2 className="w-4 h-4" /> Approve
                   {parseInt(loading, 10) > 0 ? ` (+${parseInt(loading, 10)}%)` : ""}
@@ -551,7 +551,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
               value={reqLabel}
               onChange={(e) => setReqLabel(e.target.value)}
               placeholder="e.g. Latest income tax return"
-              className="w-full mt-1 mb-3 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full mt-1 mb-3 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
             <label className="text-[10px] uppercase tracking-wider text-slate-500">Reason (optional)</label>
             <textarea
@@ -559,7 +559,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
               onChange={(e) => setReqReason(e.target.value)}
               rows={3}
               placeholder="Why you need this document..."
-              className="w-full mt-1 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full mt-1 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
             <div className="mt-4 flex gap-2 justify-end">
               <button
@@ -571,7 +571,7 @@ export default function UnderwriterCaseDetail({ params }: { params: Promise<{ id
               <button
                 onClick={sendDocRequest}
                 disabled={busy || !reqLabel.trim()}
-                className="px-3 py-2 rounded-lg bg-gradient-to-r from-[#D4A574] via-[#C4956A] to-[#8B6247] text-white text-xs font-semibold disabled:opacity-40 inline-flex items-center gap-1.5"
+                className="px-3 py-2 rounded-lg bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#4338CA] text-white text-xs font-semibold disabled:opacity-40 inline-flex items-center gap-1.5"
               >
                 <Send className="w-3.5 h-3.5" /> Send request
               </button>
@@ -604,7 +604,7 @@ function DocGroup({
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
       <div className="flex items-center gap-2 mb-2">
-        <Icon className="w-3.5 h-3.5 text-[#C4956A]" />
+        <Icon className="w-3.5 h-3.5 text-[#6366F1]" />
         <div className="text-xs font-semibold text-slate-900">{title}</div>
         <span className="ml-auto text-[10px] text-slate-500">({docs.length})</span>
       </div>
@@ -619,7 +619,7 @@ function DocGroup({
                 <div className="text-[11px] text-slate-900 truncate">{d.name}</div>
                 <div className="text-[9px] text-slate-500">{(d.size / 1024).toFixed(1)} KB</div>
               </div>
-              <a href={d.dataUrl} download={d.name} className="text-slate-400 hover:text-[#C4956A]">
+              <a href={d.dataUrl} download={d.name} className="text-slate-400 hover:text-[#6366F1]">
                 <Download className="w-3.5 h-3.5" />
               </a>
             </li>

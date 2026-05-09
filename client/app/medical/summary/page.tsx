@@ -225,7 +225,7 @@ export default function MedicalSummaryPage() {
         {/* Left: case picker */}
         <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-            <ClipboardList className="w-4 h-4 text-[#C4956A]" />
+            <ClipboardList className="w-4 h-4 text-[#6366F1]" />
             <h2 className="text-sm font-semibold text-slate-900">Select a case</h2>
           </div>
           <div className="p-3 border-b border-slate-100">
@@ -235,7 +235,7 @@ export default function MedicalSummaryPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name or ID..."
-                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+                className="w-full pl-10 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
               />
             </div>
           </div>
@@ -251,7 +251,7 @@ export default function MedicalSummaryPage() {
                     <li key={a.id}>
                       <button
                         onClick={() => setCaseId(a.id)}
-                        className={`w-full text-left px-5 py-3 hover:bg-slate-50 ${isActive ? "bg-[#C4956A]/5" : ""}`}
+                        className={`w-full text-left px-5 py-3 hover:bg-slate-50 ${isActive ? "bg-[#6366F1]/5" : ""}`}
                       >
                         <div className="flex items-center gap-2">
                           <div className="flex-1 min-w-0">
@@ -283,7 +283,7 @@ export default function MedicalSummaryPage() {
         <div className="lg:col-span-2 space-y-4">
           {!selected ? (
             <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-12 text-center">
-              <Sparkles className="w-10 h-10 text-[#C4956A] mx-auto mb-3" />
+              <Sparkles className="w-10 h-10 text-[#6366F1] mx-auto mb-3" />
               <h3 className="text-sm font-semibold text-slate-900">Pick a case to draft a summary</h3>
               <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                 The AI pulls profile, declarations, uploaded documents and contradictions to produce a structured summary.
@@ -294,7 +294,7 @@ export default function MedicalSummaryPage() {
               <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-5">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
-                    <div className="text-xs font-mono text-[#C4956A]">{selected.id}</div>
+                    <div className="text-xs font-mono text-[#6366F1]">{selected.id}</div>
                     <h3 className="text-base font-semibold text-slate-900 mt-1">{selected.customer.name}</h3>
                     <div className="text-xs text-slate-500 mt-0.5">
                       Age {selected.customer.age} · {selected.plan?.name} · Risk {selected.riskScore}
@@ -302,7 +302,7 @@ export default function MedicalSummaryPage() {
                   </div>
                   <Link
                     href={`/medical/cases/${selected.id}`}
-                    className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247]"
+                    className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA]"
                   >
                     Open full review <ArrowRight className="w-3 h-3" />
                   </Link>
@@ -315,16 +315,16 @@ export default function MedicalSummaryPage() {
                 </div>
               </div>
 
-              <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#C4956A]/30 p-5">
+              <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-[#6366F1]/30 p-5">
                 <div className="flex items-center gap-2 mb-3">
-                  <Sparkles className="w-4 h-4 text-[#C4956A]" />
+                  <Sparkles className="w-4 h-4 text-[#6366F1]" />
                   <h3 className="text-sm font-semibold text-slate-900">AI Summary</h3>
                   <div className="ml-auto flex items-center gap-2">
                     <div className="relative">
                       <select
                         value={recommendation}
                         onChange={(e) => setRecommendation(e.target.value as typeof recommendation)}
-                        className="appearance-none pl-3 pr-8 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+                        className="appearance-none pl-3 pr-8 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
                       >
                         <option value="standard">Rec: Standard</option>
                         <option value="loading">Rec: With Loading</option>
@@ -335,7 +335,7 @@ export default function MedicalSummaryPage() {
                     </div>
                     <button
                       onClick={regenerate}
-                      className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#D4A574] via-[#C4956A] to-[#8B6247] text-white text-[11px] font-semibold inline-flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#4338CA] text-white text-[11px] font-semibold inline-flex items-center gap-1"
                     >
                       <Sparkles className="w-3 h-3" />
                       {output ? "Regenerate" : "Generate"}
@@ -351,7 +351,7 @@ export default function MedicalSummaryPage() {
                       setEdited(true);
                     }}
                     rows={18}
-                    className="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs font-mono text-slate-700 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs font-mono text-slate-700 focus:outline-none focus:border-[#6366F1]/40"
                   />
                 ) : (
                   <div className="rounded-xl bg-slate-50 border border-dashed border-slate-200 p-8 text-center">
@@ -379,7 +379,7 @@ export default function MedicalSummaryPage() {
                     <button
                       onClick={sendToUnderwriter}
                       disabled={busy}
-                      className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4A574] via-[#C4956A] to-[#8B6247] text-white text-xs font-semibold disabled:opacity-40"
+                      className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#4338CA] text-white text-xs font-semibold disabled:opacity-40"
                     >
                       <Send className="w-3.5 h-3.5" /> Send to Underwriter
                     </button>

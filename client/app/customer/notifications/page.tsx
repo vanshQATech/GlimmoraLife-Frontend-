@@ -81,7 +81,7 @@ export default function NotificationsPage() {
               onClick={() => setActiveTab(tab.value)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
                 active
-                  ? "bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-white shadow-sm shadow-[#C4956A]/25"
+                  ? "bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white shadow-sm shadow-[#6366F1]/25"
                   : "text-slate-600 hover:bg-slate-100"
               }`}
             >
@@ -104,13 +104,13 @@ export default function NotificationsPage() {
               }`}
             >
               <div className="flex items-start gap-3">
-                {!n.read && <div className="w-2 h-2 rounded-full bg-[#C4956A] mt-1.5 shrink-0" />}
+                {!n.read && <div className="w-2 h-2 rounded-full bg-[#6366F1] mt-1.5 shrink-0" />}
                 <div className="flex-1">
                   <h3 className="text-sm font-bold text-slate-900">{n.title}</h3>
                   <p className="text-sm text-slate-600 mt-1">{n.description}</p>
                   <div className="flex items-center justify-between mt-2">
                     <span className="text-[11px] text-slate-400">{n.time}</span>
-                    <span className="flex items-center gap-1 text-[12px] text-[#8B6247] font-medium">
+                    <span className="flex items-center gap-1 text-[12px] text-[#4338CA] font-medium">
                       {n.cta} <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>

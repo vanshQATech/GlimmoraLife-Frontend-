@@ -87,13 +87,13 @@ export default function TeamWorkloadPage() {
         </p>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl border border-[#C4956A]/30 bg-gradient-to-br from-[#C4956A]/15 via-[#C4956A]/5 to-white p-5">
+      <div className="relative overflow-hidden rounded-2xl border border-[#6366F1]/30 bg-gradient-to-br from-[#6366F1]/15 via-[#6366F1]/5 to-white p-5">
         <div className="relative flex items-start gap-3">
-          <div className="p-2 rounded-xl bg-gradient-to-br from-[#D4A574] to-[#8B6247]">
+          <div className="p-2 rounded-xl bg-gradient-to-br from-[#818CF8] to-[#4338CA]">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div className="flex-1">
-            <div className="text-[10px] uppercase tracking-wider text-[#8B6247] font-semibold">AI Workload Balancer</div>
+            <div className="text-[10px] uppercase tracking-wider text-[#4338CA] font-semibold">AI Workload Balancer</div>
             <p className="text-sm text-slate-900 font-medium mt-0.5">
               The heatmap below ranks by active load. Red = overloaded, amber = approaching limit, green = capacity available. Use the Reassign screen to auto-balance.
             </p>
@@ -199,21 +199,21 @@ export default function TeamWorkloadPage() {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <div className="flex items-center gap-2 mb-3">
-          <Activity className="w-4 h-4 text-[#C4956A]" />
+          <Activity className="w-4 h-4 text-[#6366F1]" />
           <h3 className="text-sm font-semibold text-slate-900">How AI balances workload</h3>
         </div>
         <ul className="text-xs text-slate-600 space-y-1.5">
           <li className="flex items-start gap-2">
-            <ArrowRight className="w-3 h-3 mt-0.5 text-[#C4956A] shrink-0" /> Prefers underwriters with matching plan expertise (Elite / Term / Health / Senior / Critical).
+            <ArrowRight className="w-3 h-3 mt-0.5 text-[#6366F1] shrink-0" /> Prefers underwriters with matching plan expertise (Elite / Term / Health / Senior / Critical).
           </li>
           <li className="flex items-start gap-2">
-            <ArrowRight className="w-3 h-3 mt-0.5 text-[#C4956A] shrink-0" /> Breaks ties by current in-progress count — the lightest load wins.
+            <ArrowRight className="w-3 h-3 mt-0.5 text-[#6366F1] shrink-0" /> Breaks ties by current in-progress count — the lightest load wins.
           </li>
           <li className="flex items-start gap-2">
-            <ArrowRight className="w-3 h-3 mt-0.5 text-[#C4956A] shrink-0" /> Skips Analysts for high-risk (≥ 70) cases; they only go to Senior / Associate.
+            <ArrowRight className="w-3 h-3 mt-0.5 text-[#6366F1] shrink-0" /> Skips Analysts for high-risk (≥ 70) cases; they only go to Senior / Associate.
           </li>
           <li className="flex items-start gap-2">
-            <ArrowRight className="w-3 h-3 mt-0.5 text-[#C4956A] shrink-0" /> Falls back on skill score when multiple candidates tie on load.
+            <ArrowRight className="w-3 h-3 mt-0.5 text-[#6366F1] shrink-0" /> Falls back on skill score when multiple candidates tie on load.
           </li>
         </ul>
       </div>

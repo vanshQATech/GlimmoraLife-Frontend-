@@ -68,14 +68,14 @@ export default function AllocationBoard() {
           const overloaded = loadPct >= 90;
           return (
             <div key={u.id} className="rounded-2xl bg-[#0a0f1e] border border-slate-200 overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-100 bg-gradient-to-br from-[#C4956A]/10 to-transparent">
+              <div className="px-4 py-3 border-b border-slate-100 bg-gradient-to-br from-[#6366F1]/10 to-transparent">
                 <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] flex items-center justify-center text-xs font-bold text-slate-900 shadow-md shadow-[#C4956A]/30">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] flex items-center justify-center text-xs font-bold text-slate-900 shadow-md shadow-[#6366F1]/30">
                     {u.initials}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-bold text-slate-900 truncate">{u.name}</div>
-                    <div className="text-[9px] text-[#C4956A] font-semibold">{u.role}</div>
+                    <div className="text-[9px] text-[#6366F1] font-semibold">{u.role}</div>
                   </div>
                   <div className="text-right">
                     <div className={`text-lg font-bold ${overloaded ? "text-red-600" : "text-slate-900"}`}>{cases.length}</div>
@@ -100,7 +100,7 @@ export default function AllocationBoard() {
                   cases.map((a) => (
                     <div key={a.id} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-mono text-[#C4956A]">{a.id}</span>
+                        <span className="text-[10px] font-mono text-[#6366F1]">{a.id}</span>
                         {a.riskScore >= 60 && (
                           <span className="text-[8px] text-red-700 bg-red-50 border border-red-500/30 px-1 rounded-full font-bold">
                             HIGH
@@ -115,7 +115,7 @@ export default function AllocationBoard() {
                         <select
                           value={a.id in assignments ? assignments[a.id] : u.id}
                           onChange={(e) => reassign(a.id, e.target.value)}
-                          className="flex-1 text-[10px] rounded bg-slate-50 border border-slate-200 px-1.5 py-1 text-slate-900 focus:outline-none focus:border-[#C4956A]/40"
+                          className="flex-1 text-[10px] rounded bg-slate-50 border border-slate-200 px-1.5 py-1 text-slate-900 focus:outline-none focus:border-[#6366F1]/40"
                         >
                           {TEAM.map((t) => (
                             <option key={t.id} value={t.id}>

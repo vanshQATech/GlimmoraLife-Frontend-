@@ -119,7 +119,7 @@ export default function AccessReviewPage() {
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="pl-10 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#C4956A]/40"
+            className="pl-10 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#6366F1]/40"
           >
             <option value="">All Roles</option>
             {roles.map((r) => (
@@ -133,7 +133,7 @@ export default function AccessReviewPage() {
         <select
           value={deptFilter}
           onChange={(e) => setDeptFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#C4956A]/40"
+          className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#6366F1]/40"
         >
           <option value="">All Departments</option>
           {departments.map((d) => (
@@ -146,7 +146,7 @@ export default function AccessReviewPage() {
         <select
           value={loginFilter}
           onChange={(e) => setLoginFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#C4956A]/40"
+          className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:border-[#6366F1]/40"
         >
           <option value="">Last Login</option>
           <option value="7d">Last 7 days</option>
@@ -159,7 +159,7 @@ export default function AccessReviewPage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <input
             placeholder="Search users..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C4956A]/40"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6366F1]/40"
           />
         </div>
       </div>
@@ -198,7 +198,7 @@ export default function AccessReviewPage() {
           <div className="w-full max-w-lg mx-4 rounded-2xl bg-[#0a0f1e] border border-slate-200 shadow-2xl">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
               <div className="flex items-center gap-2">
-                <UserCheck className="w-5 h-5 text-[#C4956A]" />
+                <UserCheck className="w-5 h-5 text-[#6366F1]" />
                 <h3 className="text-lg font-semibold text-slate-900">Access Review</h3>
               </div>
               <button
@@ -263,7 +263,7 @@ export default function AccessReviewPage() {
                 <Lock className="w-4 h-4" />
                 Modify
               </button>
-              <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4A574] to-[#8B6247] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
+              <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#818CF8] to-[#4338CA] text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity">
                 <CheckCircle2 className="w-4 h-4" />
                 Approve
               </button>

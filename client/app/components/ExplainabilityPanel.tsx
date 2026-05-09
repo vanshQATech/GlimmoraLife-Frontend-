@@ -69,7 +69,7 @@ function computeBuckets(app: Application): Bucket[] {
   return [
     { name: "Medical", icon: Heart, color: "#ef4444", score: medicalScore, factors: medicalFactors },
     { name: "Financial", icon: Wallet, color: "#10b981", score: financialScore, factors: financialFactors },
-    { name: "Lifestyle", icon: Activity, color: "#C4956A", score: lifestyleScore, factors: lifestyleFactors },
+    { name: "Lifestyle", icon: Activity, color: "#6366F1", score: lifestyleScore, factors: lifestyleFactors },
   ];
 }
 

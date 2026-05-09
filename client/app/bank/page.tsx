@@ -79,8 +79,8 @@ export default function BankDashboard() {
         </div>
       </div>
 
-      <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-xl p-5 border border-[#C4956A]/10">
-        <div className="flex items-center gap-2 mb-2"><Bot className="w-4 h-4 text-[#C4956A]" /><span className="text-xs font-semibold text-[#C4956A]">AI Payment Intelligence</span></div>
+      <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-xl p-5 border border-[#6366F1]/10">
+        <div className="flex items-center gap-2 mb-2"><Bot className="w-4 h-4 text-[#6366F1]" /><span className="text-xs font-semibold text-[#6366F1]">AI Payment Intelligence</span></div>
         <p className="text-xs text-slate-700">TXN-44817 (Premium payment by Anil Sharma) failed due to insufficient funds. Auto-retry scheduled for tomorrow. 2 claim payouts worth ₹52.45L are pending bank clearance — expected settlement by EOD.</p>
       </div>
     </div>

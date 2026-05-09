@@ -122,7 +122,7 @@ export default function DecisionHistoryPage() {
       {/* Filters */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-[#C4956A]" />
+          <Filter className="w-4 h-4 text-[#6366F1]" />
           <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Filters</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -132,14 +132,14 @@ export default function DecisionHistoryPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search..."
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40"
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <div className="relative">
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as typeof status)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All decisions</option>
               <option value="Approved">Approved</option>
@@ -152,7 +152,7 @@ export default function DecisionHistoryPage() {
             <select
               value={period}
               onChange={(e) => setPeriod(e.target.value as typeof period)}
-              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#C4956A]/40 cursor-pointer"
+              className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#6366F1]/40 cursor-pointer"
             >
               <option value="all">All time</option>
               <option value="today">Today</option>
@@ -167,7 +167,7 @@ export default function DecisionHistoryPage() {
       {/* Table */}
       <div className="bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] rounded-2xl border border-slate-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-          <History className="w-4 h-4 text-[#C4956A]" />
+          <History className="w-4 h-4 text-[#6366F1]" />
           <h2 className="text-sm font-semibold text-slate-900">Decisions</h2>
           <span className="text-[10px] text-slate-500">({decided.length})</span>
         </div>
@@ -192,7 +192,7 @@ export default function DecisionHistoryPage() {
                   <tr key={a.id} className="hover:bg-slate-50/60">
                     <td className="px-5 py-3">
                       <Link href={`/underwriter/cases/${a.id}`} className="block group">
-                        <div className="text-slate-900 font-medium group-hover:text-[#8B6247]">{a.customer.name}</div>
+                        <div className="text-slate-900 font-medium group-hover:text-[#4338CA]">{a.customer.name}</div>
                         <div className="text-[11px] text-slate-500 font-mono">{a.id}</div>
                       </Link>
                     </td>
@@ -226,7 +226,7 @@ export default function DecisionHistoryPage() {
                     <td className="px-5 py-3 text-right">
                       <Link
                         href={`/underwriter/cases/${a.id}`}
-                        className="inline-flex items-center gap-1 text-xs text-[#C4956A] hover:text-[#8B6247] font-semibold"
+                        className="inline-flex items-center gap-1 text-xs text-[#6366F1] hover:text-[#4338CA] font-semibold"
                       >
                         View <ArrowRight className="w-3 h-3" />
                       </Link>

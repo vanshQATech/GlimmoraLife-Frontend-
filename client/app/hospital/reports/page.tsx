@@ -12,8 +12,8 @@ export default function HospitalReports() {
         <p className="text-sm text-slate-900 font-medium">Drop medical documents here</p>
         <p className="text-xs text-slate-500 mt-1">Lab reports, discharge summaries, prescriptions, diagnostic images</p>
         <div className="flex items-center justify-center gap-1 mt-3">
-          <Bot className="w-3 h-3 text-[#C4956A]" />
-          <span className="text-[10px] text-[#C4956A]">AI auto-extracts diagnoses, procedures, and ICD codes</span>
+          <Bot className="w-3 h-3 text-[#6366F1]" />
+          <span className="text-[10px] text-[#6366F1]">AI auto-extracts diagnoses, procedures, and ICD codes</span>
         </div>
       </div>
 

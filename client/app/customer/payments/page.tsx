@@ -29,7 +29,7 @@ const methods: { key: PayMethod; label: string; sub: string; icon: React.Compone
   { key: "GPay", label: "Google Pay", sub: "UPI · Instant", icon: Smartphone, tile: "bg-[#E7F4EE] text-[#0f4a3a]" },
   { key: "PhonePe", label: "PhonePe", sub: "UPI · Instant", icon: Smartphone, tile: "bg-[#EEEAFB] text-[#3a2f66]" },
   { key: "Paytm", label: "Paytm", sub: "UPI / Wallet", icon: Wallet, tile: "bg-[#E4F2FC] text-[#1d547c]" },
-  { key: "UPI ID", label: "Other UPI", sub: "BHIM / any UPI app", icon: Smartphone, tile: "bg-[#F6EBDC] text-[#8B6247]" },
+  { key: "UPI ID", label: "Other UPI", sub: "BHIM / any UPI app", icon: Smartphone, tile: "bg-[#F6EBDC] text-[#4338CA]" },
   { key: "Credit Card", label: "Credit Card", sub: "Visa / Mastercard / Rupay", icon: CreditCard, tile: "bg-[#FCF2D8] text-[#5a3f00]" },
   { key: "Debit Card", label: "Debit Card", sub: "All Indian banks", icon: CreditCard, tile: "bg-[#E4F2FC] text-[#1d547c]" },
   { key: "Net Banking", label: "Net Banking", sub: "50+ banks", icon: Building2, tile: "bg-[#E7F4EE] text-[#0f4a3a]" },
@@ -102,7 +102,7 @@ export default function PaymentsPage() {
 
       <div className={`${cardCls} p-5 bg-gradient-to-br from-white to-[#F6EBDC]/60`}>
         <div className="flex items-start gap-2.5">
-          <Bot className="w-4 h-4 text-[#8B6247] mt-0.5 shrink-0" />
+          <Bot className="w-4 h-4 text-[#4338CA] mt-0.5 shrink-0" />
           <p className="text-sm text-slate-700">
             <span className="font-semibold text-slate-900">AI Tip:</span> Set up auto-pay so your policies never lapse. A lapsed Term Life policy stops coverage immediately. Takes 2 minutes.
           </p>
@@ -172,7 +172,7 @@ export default function PaymentsPage() {
                         <div className="text-[10px] text-slate-500">Due date</div>
                         <div className="text-xs text-slate-800 font-medium">{paying.due}</div>
                       </div>
-                      <div className="text-3xl font-black text-[#8B6247]">{paying.amount}</div>
+                      <div className="text-3xl font-black text-[#4338CA]">{paying.amount}</div>
                     </div>
                   </div>
 
@@ -187,7 +187,7 @@ export default function PaymentsPage() {
                             key={m.key}
                             onClick={() => setSelectedMethod(m.key)}
                             className={`flex items-center gap-3 p-3 rounded-2xl text-left transition-all ${
-                              active ? "bg-[#FDF6ED] ring-2 ring-[#C4956A]/40" : "bg-slate-50 hover:bg-slate-100"
+                              active ? "bg-[#FDF6ED] ring-2 ring-[#6366F1]/40" : "bg-slate-50 hover:bg-slate-100"
                             }`}
                           >
                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${m.tile}`}>
@@ -197,7 +197,7 @@ export default function PaymentsPage() {
                               <div className="text-sm text-slate-900 font-semibold">{m.label}</div>
                               <div className="text-[11px] text-slate-500">{m.sub}</div>
                             </div>
-                            {active && <CheckCircle2 className="w-4 h-4 text-[#8B6247]" />}
+                            {active && <CheckCircle2 className="w-4 h-4 text-[#4338CA]" />}
                           </button>
                         );
                       })}
@@ -207,7 +207,7 @@ export default function PaymentsPage() {
                   <button
                     onClick={confirmPay}
                     disabled={!selectedMethod || processing}
-                    className="w-full py-3 rounded-full bg-gradient-to-br from-[#D4A574] via-[#C4956A] to-[#8B6247] text-white text-sm font-semibold disabled:opacity-40 shadow-sm shadow-[#C4956A]/25 hover:shadow-md transition-shadow"
+                    className="w-full py-3 rounded-full bg-gradient-to-br from-[#818CF8] via-[#6366F1] to-[#4338CA] text-white text-sm font-semibold disabled:opacity-40 shadow-sm shadow-[#6366F1]/25 hover:shadow-md transition-shadow"
                   >
                     {processing ? "Processing…" : selectedMethod ? `Pay ${paying.amount} via ${selectedMethod}` : "Select a method"}
                   </button>

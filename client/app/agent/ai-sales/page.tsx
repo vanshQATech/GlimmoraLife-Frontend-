@@ -198,7 +198,7 @@ export default function AISalesWorkspace() {
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className={`${cardCls} p-5 lg:col-span-2 space-y-4`}>
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#8B6247]" />
+            <Users className="w-4 h-4 text-[#4338CA]" />
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Customer profile</h3>
           </div>
 
@@ -213,7 +213,7 @@ export default function AISalesWorkspace() {
                     key={n}
                     type="button"
                     onClick={() => prefillFromApp(n)}
-                    className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#C4956A]/20 text-[11px] text-slate-700 hover:text-[#8B6247]"
+                    className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#6366F1]/20 text-[11px] text-slate-700 hover:text-[#4338CA]"
                   >
                     {n}
                   </button>
@@ -258,7 +258,7 @@ export default function AISalesWorkspace() {
                   onClick={() => set("smoker", o.k)}
                   className={`flex-1 px-3 py-2 rounded-xl text-sm font-medium ${
                     i.smoker === o.k
-                      ? "bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-white"
+                      ? "bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white"
                       : "bg-slate-50 text-slate-700 hover:bg-slate-100"
                   }`}
                 >
@@ -273,13 +273,13 @@ export default function AISalesWorkspace() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className={`${cardCls} p-5`}>
               <div className="flex items-center gap-2 mb-3">
-                <Target className="w-4 h-4 text-[#8B6247]" />
+                <Target className="w-4 h-4 text-[#4338CA]" />
                 <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Conversion probability</h3>
               </div>
               <div className="text-4xl font-black text-slate-900">{conv}%</div>
               <div className="relative mt-2 h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className={`h-full ${conv >= 70 ? "bg-emerald-500" : conv >= 45 ? "bg-[#C4956A]" : "bg-red-400"}`}
+                  className={`h-full ${conv >= 70 ? "bg-emerald-500" : conv >= 45 ? "bg-[#6366F1]" : "bg-red-400"}`}
                   style={{ width: `${conv}%` }}
                 />
               </div>
@@ -317,7 +317,7 @@ export default function AISalesWorkspace() {
           <div className={`${cardCls} p-5`}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-[#8B6247]" />
+                <Shield className="w-4 h-4 text-[#4338CA]" />
                 <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">AI — Best-fit plans</h3>
               </div>
               <span className="text-[11px] text-slate-500">ranked by goal, age, income, lifestyle</span>
@@ -335,20 +335,20 @@ export default function AISalesWorkspace() {
                     href={`/agent/proposals/new?plan=${plan.slug}`}
                     className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 hover:bg-slate-100 transition-colors"
                   >
-                    <div className="shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-[#D4A574] to-[#8B6247] text-white flex items-center justify-center text-xs font-bold">
+                    <div className="shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-[#818CF8] to-[#4338CA] text-white flex items-center justify-center text-xs font-bold">
                       {idx + 1}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-bold text-slate-900 truncate">
                         {plan.name}
-                        {plan.popular && <span className="ml-2 text-[10px] text-[#8B6247] bg-[#F6EBDC] rounded-full px-1.5 py-0.5 align-middle">POPULAR</span>}
+                        {plan.popular && <span className="ml-2 text-[10px] text-[#4338CA] bg-[#F6EBDC] rounded-full px-1.5 py-0.5 align-middle">POPULAR</span>}
                       </div>
                       <div className="text-[11px] text-slate-500 truncate">
                         {plan.category} · Cover {plan.cover} · {plan.premium} · {plan.tagline || plan.targetUsers}
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className={`text-sm font-black ${score >= 75 ? "text-emerald-700" : score >= 50 ? "text-[#8B6247]" : "text-slate-600"}`}>
+                      <div className={`text-sm font-black ${score >= 75 ? "text-emerald-700" : score >= 50 ? "text-[#4338CA]" : "text-slate-600"}`}>
                         {score}
                       </div>
                       <div className="text-[10px] text-slate-500">match</div>
@@ -362,7 +362,7 @@ export default function AISalesWorkspace() {
 
           <div className={`${cardCls} p-5`}>
             <div className="flex items-center gap-2 mb-4">
-              <MessageSquare className="w-4 h-4 text-[#8B6247]" />
+              <MessageSquare className="w-4 h-4 text-[#4338CA]" />
               <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Auto-generated messages</h3>
               <span className="text-[10px] text-slate-500">tap to copy · paste into WhatsApp/email</span>
             </div>
@@ -378,7 +378,7 @@ export default function AISalesWorkspace() {
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-[11px] font-bold text-slate-900">{m.title}</span>
-                      <span className={`text-[10px] font-semibold uppercase tracking-wider ${copied === key ? "text-emerald-700" : "text-[#8B6247]"}`}>
+                      <span className={`text-[10px] font-semibold uppercase tracking-wider ${copied === key ? "text-emerald-700" : "text-[#4338CA]"}`}>
                         <Copy className="w-3 h-3 inline mr-1" />
                         {copied === key ? "Copied!" : "Copy"}
                       </span>
@@ -392,7 +392,7 @@ export default function AISalesWorkspace() {
 
           <div className={`${cardCls} p-4 bg-gradient-to-br from-white to-[#F6EBDC]/60`}>
             <div className="flex items-start gap-2.5">
-              <Bot className="w-4 h-4 text-[#8B6247] mt-0.5 shrink-0" />
+              <Bot className="w-4 h-4 text-[#4338CA] mt-0.5 shrink-0" />
               <p className="text-sm text-slate-700">
                 <span className="font-semibold text-slate-900">How this works:</span> All scores are client-side
                 heuristics over the live plan catalog. Prefill from a recent customer to turn this into
@@ -407,7 +407,7 @@ export default function AISalesWorkspace() {
 }
 
 const inputCls =
-  "w-full px-3 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30";
+  "w-full px-3 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (

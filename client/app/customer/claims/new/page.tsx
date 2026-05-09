@@ -294,7 +294,7 @@ function FileClaimInner() {
 
       <div className="glass rounded-2xl p-6">
         <div className="flex items-center gap-3 mb-2">
-          <HeartPulse className="w-5 h-5 text-[#C4956A]" />
+          <HeartPulse className="w-5 h-5 text-[#6366F1]" />
           <h1 className="text-xl font-bold text-white">File a New Claim</h1>
         </div>
         <p className="text-xs text-slate-400">Your claim will be sent to the insurance company for review.</p>
@@ -308,18 +308,18 @@ function FileClaimInner() {
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold border ${
                     current
-                      ? "bg-[#C4956A] text-white border-[#C4956A]"
+                      ? "bg-[#6366F1] text-white border-[#6366F1]"
                       : done
-                      ? "bg-[#C4956A]/20 text-[#C4956A] border-[#C4956A]/40"
+                      ? "bg-[#6366F1]/20 text-[#6366F1] border-[#6366F1]/40"
                       : "bg-white/5 text-slate-500 border-white/10"
                   }`}
                 >
                   {done ? <CheckCircle2 className="w-3.5 h-3.5" /> : s.n}
                 </div>
-                <span className={`ml-2 text-[10px] hidden sm:inline ${done || current ? "text-[#C4956A]" : "text-slate-600"}`}>
+                <span className={`ml-2 text-[10px] hidden sm:inline ${done || current ? "text-[#6366F1]" : "text-slate-600"}`}>
                   {s.label}
                 </span>
-                {i < steps.length - 1 && <div className={`flex-1 h-px mx-2 ${done ? "bg-[#C4956A]/40" : "bg-white/10"}`} />}
+                {i < steps.length - 1 && <div className={`flex-1 h-px mx-2 ${done ? "bg-[#6366F1]/40" : "bg-white/10"}`} />}
               </div>
             );
           })}
@@ -347,7 +347,7 @@ function FileClaimInner() {
                 <select
                   value={policyId}
                   onChange={(e) => setPolicyId(e.target.value)}
-                  className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#C4956A]/40"
+                  className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#6366F1]/40"
                 >
                   {POLICIES.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -359,7 +359,7 @@ function FileClaimInner() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] text-slate-500 uppercase tracking-wider">Policy number (auto)</label>
-                  <div className="mt-1 w-full rounded-xl bg-white/[0.03] border border-white/5 p-3 text-sm font-mono text-[#C4956A]">
+                  <div className="mt-1 w-full rounded-xl bg-white/[0.03] border border-white/5 p-3 text-sm font-mono text-[#6366F1]">
                     {policy.id}
                   </div>
                 </div>
@@ -381,7 +381,7 @@ function FileClaimInner() {
                   onClick={() => setClaimType(t)}
                   className={`px-3 py-2.5 rounded-xl text-xs font-medium border text-left ${
                     claimType === t
-                      ? "bg-[#C4956A]/15 text-[#C4956A] border-[#C4956A]/40"
+                      ? "bg-[#6366F1]/15 text-[#6366F1] border-[#6366F1]/40"
                       : "text-slate-400 border-white/10 hover:bg-white/5"
                   }`}
                 >
@@ -391,8 +391,8 @@ function FileClaimInner() {
             </div>
 
             {claimType === "Other" && (
-              <div className="mt-3 rounded-xl bg-[#C4956A]/5 border border-[#C4956A]/30 p-3">
-                <label className="text-[10px] text-[#C4956A] uppercase tracking-wider font-semibold">
+              <div className="mt-3 rounded-xl bg-[#6366F1]/5 border border-[#6366F1]/30 p-3">
+                <label className="text-[10px] text-[#6366F1] uppercase tracking-wider font-semibold">
                   Tell us what this claim is about *
                 </label>
                 <textarea
@@ -400,7 +400,7 @@ function FileClaimInner() {
                   onChange={(e) => setOtherTypeLabel(e.target.value.slice(0, 200))}
                   rows={3}
                   placeholder="e.g., Maternity benefit, OPD consultation refund, ambulance reimbursement…"
-                  className="mt-1.5 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+                  className="mt-1.5 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
                 />
                 <div className="mt-1 flex items-center justify-between text-[10px]">
                   <span className={otherTypeLabel.trim().length >= 3 ? "text-emerald-400" : "text-slate-500"}>
@@ -425,7 +425,7 @@ function FileClaimInner() {
               <select
                 value={relationship}
                 onChange={(e) => setRelationship(e.target.value)}
-                className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#C4956A]/40"
+                className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white focus:outline-none focus:border-[#6366F1]/40"
               >
                 <option>Self</option>
                 <option>Spouse</option>
@@ -462,13 +462,13 @@ function FileClaimInner() {
                     }
                   }}
                   placeholder="+91 98765 43210"
-                  className="flex-1 rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40 disabled:opacity-60"
+                  className="flex-1 rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40 disabled:opacity-60"
                 />
                 {!phoneVerified && !phoneOtpSent && (
                   <button
                     type="button"
                     onClick={sendPhoneOtp}
-                    className="px-3 py-2 rounded-xl bg-[#C4956A]/15 text-[#C4956A] border border-[#C4956A]/40 text-xs font-semibold whitespace-nowrap"
+                    className="px-3 py-2 rounded-xl bg-[#6366F1]/15 text-[#6366F1] border border-[#6366F1]/40 text-xs font-semibold whitespace-nowrap"
                   >
                     Send OTP
                   </button>
@@ -476,7 +476,7 @@ function FileClaimInner() {
               </div>
               {phoneOtpSent && !phoneVerified && (
                 <div className="mt-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
-                  <div className="text-[10px] text-[#C4956A] uppercase tracking-wider">
+                  <div className="text-[10px] text-[#6366F1] uppercase tracking-wider">
                     Demo OTP: {phoneOtpDemo} (SMS not wired — enter this code)
                   </div>
                   <div className="flex gap-2">
@@ -485,7 +485,7 @@ function FileClaimInner() {
                       onChange={(e) => setPhoneOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                       placeholder="6-digit code"
                       maxLength={6}
-                      className="flex-1 rounded-xl bg-white/5 border border-white/10 p-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+                      className="flex-1 rounded-xl bg-white/5 border border-white/10 p-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
                     />
                     <button
                       type="button"
@@ -626,7 +626,7 @@ function FileClaimInner() {
                       setBillRows((rows) => rows.map((x, idx) => (idx === i ? { ...x, description: e.target.value } : x)))
                     }
                     placeholder="e.g., Room charges"
-                    className="flex-1 rounded-xl bg-white/5 border border-white/10 p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+                    className="flex-1 rounded-xl bg-white/5 border border-white/10 p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
                   />
                   <input
                     type="number"
@@ -636,7 +636,7 @@ function FileClaimInner() {
                       setBillRows((rows) => rows.map((x, idx) => (idx === i ? { ...x, amount: e.target.value.replace(/\D/g, "") } : x)))
                     }
                     placeholder="Amount"
-                    className="w-32 rounded-xl bg-white/5 border border-white/10 p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+                    className="w-32 rounded-xl bg-white/5 border border-white/10 p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
                   />
                   <button
                     type="button"
@@ -651,7 +651,7 @@ function FileClaimInner() {
               <button
                 type="button"
                 onClick={() => setBillRows((rows) => [...rows, { description: "", amount: "" }])}
-                className="flex items-center gap-1 text-[11px] text-[#C4956A] hover:text-[#D4A574]"
+                className="flex items-center gap-1 text-[11px] text-[#6366F1] hover:text-[#818CF8]"
               >
                 <Plus className="w-3.5 h-3.5" /> Add line item
               </button>
@@ -671,7 +671,7 @@ function FileClaimInner() {
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
               placeholder="Brief description of what happened..."
-              className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+              className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
             />
           </div>
           <Nav onBack={() => setStep(2)} onNext={() => setStep(4)} canNext={!!canNext3} />
@@ -699,7 +699,7 @@ function FileClaimInner() {
             </ul>
           </div>
 
-          <label className="block mt-4 border-2 border-dashed border-white/10 rounded-xl p-6 text-center cursor-pointer hover:border-[#C4956A]/40">
+          <label className="block mt-4 border-2 border-dashed border-white/10 rounded-xl p-6 text-center cursor-pointer hover:border-[#6366F1]/40">
             <Upload className="w-6 h-6 mx-auto text-slate-400" />
             <div className="text-sm text-white mt-2">Click or drop files here</div>
             <div className="text-[11px] text-slate-500">You can upload multiple files at once</div>
@@ -760,7 +760,7 @@ function FileClaimInner() {
                 className={`mt-1 w-full rounded-xl bg-white/5 border p-3 text-sm text-white placeholder-slate-500 focus:outline-none ${
                   ifsc && !ifscValid
                     ? "border-red-500/50 focus:border-red-500/70"
-                    : "border-white/10 focus:border-[#C4956A]/40"
+                    : "border-white/10 focus:border-[#6366F1]/40"
                 }`}
               />
               {ifsc && !ifscValid && (
@@ -841,7 +841,7 @@ function FileClaimInner() {
               type="checkbox"
               checked={declarationAccepted}
               onChange={(e) => setDeclarationAccepted(e.target.checked)}
-              className="mt-0.5 w-4 h-4 accent-[#C4956A]"
+              className="mt-0.5 w-4 h-4 accent-[#6366F1]"
             />
             <span className="text-[11px] text-slate-300 leading-relaxed">
               <span className="font-semibold text-white">Declaration &amp; Consent:</span> I hereby declare that all information
@@ -857,7 +857,7 @@ function FileClaimInner() {
             <button
               disabled={submitting || !canSubmit}
               onClick={submit}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#8B6247] to-[#C4956A] text-white text-sm font-semibold disabled:opacity-40"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#4338CA] to-[#6366F1] text-white text-sm font-semibold disabled:opacity-40"
             >
               {submitting ? "Submitting..." : "Submit Claim"}
             </button>
@@ -877,7 +877,7 @@ function Card({ title, icon: Icon, children }: { title: string; icon: React.Comp
   return (
     <div className="glass rounded-2xl p-6 space-y-4">
       <div className="flex items-center gap-2 text-sm font-semibold text-white">
-        <Icon className="w-4 h-4 text-[#C4956A]" />
+        <Icon className="w-4 h-4 text-[#6366F1]" />
         {title}
       </div>
       {children}
@@ -910,7 +910,7 @@ function Field({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#C4956A]/40"
+        className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#6366F1]/40"
       />
     </div>
   );
@@ -929,7 +929,7 @@ function Nav({ onBack, onNext, canNext }: { onBack?: () => void; onNext: () => v
       <button
         disabled={!canNext}
         onClick={onNext}
-        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8B6247] to-[#C4956A] text-white text-sm font-medium disabled:opacity-40"
+        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#4338CA] to-[#6366F1] text-white text-sm font-medium disabled:opacity-40"
       >
         Next
       </button>
@@ -1085,7 +1085,7 @@ function TimelineTracker() {
   return (
     <div className="rounded-xl bg-white/[0.03] border border-white/10 p-4 mb-3">
       <div className="flex items-center gap-2 mb-3">
-        <Clock className="w-4 h-4 text-[#C4956A]" />
+        <Clock className="w-4 h-4 text-[#6366F1]" />
         <span className="text-xs font-semibold text-white">What happens after submission</span>
       </div>
       <div className="flex items-start gap-2">
@@ -1095,7 +1095,7 @@ function TimelineTracker() {
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold border ${
                   s.active
-                    ? "bg-[#C4956A] text-white border-[#C4956A]"
+                    ? "bg-[#6366F1] text-white border-[#6366F1]"
                     : "bg-white/5 text-slate-500 border-white/10"
                 }`}
               >

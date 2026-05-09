@@ -189,7 +189,7 @@ export default function MissingInfoPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search case ID, customer, or missing item…"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white ring-1 ring-slate-100 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-[#C4956A]/40"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white ring-1 ring-slate-100 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-[#6366F1]/40"
           />
         </div>
         <div className="text-[11px] text-slate-500 flex items-center gap-1.5">
@@ -305,7 +305,7 @@ export default function MissingInfoPage() {
       </div>
 
       <div className="rounded-2xl bg-white ring-1 ring-slate-100 p-4 flex items-start gap-2.5">
-        <Sparkles className="w-4 h-4 text-[#8B6247] mt-0.5 shrink-0" />
+        <Sparkles className="w-4 h-4 text-[#4338CA] mt-0.5 shrink-0" />
         <p className="text-[12px] text-slate-700">
           <span className="font-semibold text-slate-900">AI rule:</span> Rows above{" "}
           <span className="font-semibold">5 days</span> auto-surface in High priority. Escalating adds a red-flag note in the case timeline so the next manager review picks it up.
@@ -335,7 +335,7 @@ function FilterTile({
       type="button"
       onClick={onClick}
       className={`rounded-2xl ring-1 p-4 text-left transition-all ${
-        active ? "ring-[#C4956A]/40 bg-white shadow-sm" : "ring-slate-100 bg-slate-50 hover:bg-white"
+        active ? "ring-[#6366F1]/40 bg-white shadow-sm" : "ring-slate-100 bg-slate-50 hover:bg-white"
       }`}
     >
       <div className={`w-8 h-8 rounded-xl flex items-center justify-center mb-2 ${tone}`}>

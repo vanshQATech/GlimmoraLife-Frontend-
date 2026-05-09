@@ -39,7 +39,7 @@ export default function ApplicationDetailPage({ params }: { params: Promise<{ id
     return (
       <div className="max-w-2xl mx-auto text-center py-16">
         <p className="text-sm text-slate-400">Application not found.</p>
-        <Link href="/customer/applications" className="inline-block mt-4 text-sm text-[#C4956A]">← Back to applications</Link>
+        <Link href="/customer/applications" className="inline-block mt-4 text-sm text-[#6366F1]">← Back to applications</Link>
       </div>
     );
   }
@@ -96,7 +96,7 @@ export default function ApplicationDetailPage({ params }: { params: Promise<{ id
             </div>
             <Link
               href={`/customer/claims/new?fromApp=${app.id}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#8B6247] to-[#C4956A] text-white text-xs font-semibold shrink-0 hover:opacity-90"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#4338CA] to-[#6366F1] text-white text-xs font-semibold shrink-0 hover:opacity-90"
             >
               <HeartHandshake className="w-4 h-4" /> File Claim
             </Link>
@@ -126,7 +126,7 @@ export default function ApplicationDetailPage({ params }: { params: Promise<{ id
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="glass rounded-2xl p-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-white mb-3">
-            <User className="w-4 h-4 text-[#C4956A]" /> Customer Details
+            <User className="w-4 h-4 text-[#6366F1]" /> Customer Details
           </div>
           <dl className="text-xs space-y-2">
             <Row k="Name" v={app.customer.name} />
@@ -139,7 +139,7 @@ export default function ApplicationDetailPage({ params }: { params: Promise<{ id
 
         <div className="glass rounded-2xl p-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-white mb-3">
-            <HeartPulse className="w-4 h-4 text-[#C4956A]" /> Medical Info
+            <HeartPulse className="w-4 h-4 text-[#6366F1]" /> Medical Info
           </div>
           <dl className="text-xs space-y-2">
             <Row k="Height" v={`${app.medical.height} cm`} />
@@ -153,7 +153,7 @@ export default function ApplicationDetailPage({ params }: { params: Promise<{ id
       <div className="glass rounded-2xl p-5">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-white">
-            <FileText className="w-4 h-4 text-[#C4956A]" /> Documents ({app.documents.length})
+            <FileText className="w-4 h-4 text-[#6366F1]" /> Documents ({app.documents.length})
           </div>
           {(app.status === "Need Info" || app.status === "Pending") && (
             <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white cursor-pointer">

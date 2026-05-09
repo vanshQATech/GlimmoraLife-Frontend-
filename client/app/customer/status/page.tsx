@@ -33,7 +33,7 @@ export default function StatusTrackerPage() {
               onChange={(e) => { setCaseId(e.target.value); if (!e.target.value.trim()) setIsTracking(false); }}
               onKeyDown={(e) => e.key === "Enter" && handleTrack()}
               placeholder="e.g. APP-AX12K"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#C4956A]/30"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6366F1]/30"
             />
           </div>
           <PrimaryButton onClick={handleTrack}>Track</PrimaryButton>
@@ -52,7 +52,7 @@ export default function StatusTrackerPage() {
         <div className={`${cardCls} p-6`}>
           <div className="flex items-center gap-2 mb-6">
             <span className="text-xs text-slate-500">Tracking:</span>
-            <span className="text-sm font-mono text-[#8B6247] font-semibold">{caseId}</span>
+            <span className="text-sm font-mono text-[#4338CA] font-semibold">{caseId}</span>
           </div>
           <div className="relative pl-8">
             <div className="absolute left-[15px] top-0 bottom-0 w-0.5 bg-slate-100" />
